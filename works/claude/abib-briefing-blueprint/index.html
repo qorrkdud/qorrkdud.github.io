@@ -1,0 +1,87 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>아비브 어성초 브리핑 설계도</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<style>
+/* Layout: input · process · output left→right with a loop-back strip; stacks under 900px. White page, one leaf-green accent for AI boxes, heavy ink border for human points. */
+:root{--bg:#fff;--ink:#1d2420;--muted:#5b665f;--line:#c9d1cb;--accent:#3d7a2f;--accent-soft:#eaf3e5;--font:"Noto Sans KR","Malgun Gothic",sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.45;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px}
+.wrap{max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font-size:clamp(22px,2.4vw,30px);font-weight:800;margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:4px 0 0;font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--muted);align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:18px;height:14px;border-radius:3px;border:1px solid var(--line);display:inline-block}
+.sw.ai{background:var(--accent-soft);border-color:var(--accent)}
+.sw.hu{border:3px solid var(--ink)}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 60px minmax(0,1.9fr) 60px minmax(0,1fr)}
+.zone{display:flex;flex-direction:column;gap:12px;min-width:0}
+.zh{font-size:15px;font-weight:800;letter-spacing:.12em;color:var(--muted);border-bottom:2px solid var(--ink);padding-bottom:6px}
+.zb{display:flex;flex-direction:column;gap:12px;flex:1;justify-content:center}
+.proc{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;align-content:center;flex:1}
+.box{border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg);display:flex;flex-direction:column;gap:6px;min-width:0}
+.box h2{font-size:20px;font-weight:800;margin:0;line-height:1.25}
+.box p{margin:0;font-size:14.5px;color:var(--muted)}
+.box .tool{font-size:13px;font-weight:700;color:var(--accent)}
+.box.ai{background:var(--accent-soft);border-color:var(--accent)}
+.box.ai p{color:var(--ink)}
+.box.hu{border:3px solid var(--ink)}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:12.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--ink);color:var(--bg)}
+.tag.ai{background:var(--accent)}
+.mine{font-size:12.5px;font-weight:800;padding:1px 8px;border-radius:999px;border:2px solid var(--ink);color:var(--ink);background:var(--bg)}
+.note{font-size:13px;color:var(--ink);border-top:1px dashed var(--line);padding-top:6px}
+.link{font-size:13px;color:var(--muted);text-align:center}
+.full{grid-column:1/-1}
+.arrow{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding-top:34px}
+.arrow .g{font-size:30px;line-height:1}
+.arrow .l{font-size:12.5px;color:var(--muted);text-align:center;line-height:1.3}
+.loop{border:2px dashed var(--line);border-radius:10px;padding:10px 14px;font-size:15px;color:var(--muted)}
+.loop b{color:var(--ink)}
+.say{border-top:2px solid var(--ink);padding-top:12px;font-size:17px;font-weight:500;text-wrap:pretty}
+@media (max-width:900px){.flow{grid-template-columns:minmax(0,1fr)}.arrow{padding:8px 0;flex-direction:row}.arrow .g{transform:rotate(90deg)}}
+@media (max-width:520px){.proc{grid-template-columns:1fr}body{font-size:16px}}
+</style>
+<div class="wrap">
+  <header>
+    <h1>어성초 카테고리 경쟁사 광고 모니터링 자동화와 콘텐츠 기획 루프 (아비브 기준)</h1>
+    <p class="sub">설계도 · 입력 → 처리 → 출력 · 12/02 기준</p>
+  </header>
+  <div class="legend">
+    <span><i class="sw ai"></i>AI 도구가 하는 곳 (받는 것 → 내놓는 것)</span>
+    <span><i class="sw hu"></i>사람이 판단·확인하는 곳</span>
+    <span><span class="mine">★ 내 판단</span> 두 안을 견줘 내가 고른 곳</span>
+  </div>
+  <div class="flow">
+    <section class="zone" aria-label="입력">
+      <div class="zh">입력</div>
+      <div class="zb">
+        <div class="box"><h2>매일 볼 공개 광고 자료</h2><p>메타 광고 라이브러리 · 올리브영 랭킹·검색창 자동완성 · 구글 광고 투명성 센터 · brand_domains.csv (자사몰 주소)</p></div>
+        <div class="box"><h2>비교할 브랜드 4곳</h2><p>아비브 · 구달 · 믹순 · 아누아 (X·트위터는 공개 도구가 없어 제외)</p></div>
+      </div>
+    </section>
+    <div class="arrow" aria-hidden="true"><span class="g">→</span><span class="l">매일 아침<br>예약 실행</span></div>
+    <section class="zone" aria-label="처리">
+      <div class="zh">처리</div>
+      <div class="proc">
+        <div class="box ai"><div class="tags"><span class="tag ai">AI</span></div><h2>아침 자동 조사</h2><p>예약 시각 → 광고 19~24건을 같은 9칸(게재 시작일·카피·소구 포인트 등)으로 정리한 research.csv</p><span class="tool">research-agent</span></div>
+        <div class="box"><h2>날짜별로 쌓기</h2><p>build.ps1 · history 폴더(11/16~) · 전날과 비교해 새 광고·끝난 광고 표시</p></div>
+        <div class="box hu"><div class="tags"><span class="tag">사람</span><span class="mine">★ 내 판단</span><span class="tag">🚧 병목</span></div><h2>먹히는지 판단</h2><p>후보 기준: 오래 집행 · 여러 버전 · 순위 오른 때와 겹침</p><p class="note">★ AI가 고른 "근거 광고 찾기" 대신 이 단계를 병목으로 정함</p></div>
+        <div class="box ai"><div class="tags"><span class="tag ai">AI</span></div><h2>오늘 결과물 초안</h2><p>오늘 조사표 → 카피 3안 · 장면 · AI 생성 프롬프트 · 주의 (creatives.csv)</p></div>
+      </div>
+    </section>
+    <div class="arrow" aria-hidden="true"><span class="g">→</span><span class="l">mvp.html로<br>묶어 보여 줌</span></div>
+    <section class="zone" aria-label="출력">
+      <div class="zh">출력</div>
+      <div class="zb">
+        <div class="box"><h2>아침 브리핑 페이지</h2><p>요약 카드 · 오늘 달라진 점 · 🌿 어성초만 필터 · 네 브랜드 비교 · 날짜별 추이</p></div>
+        <div class="box hu"><span class="tag" style="align-self:flex-start">사람</span><h2>게시 전 확인</h2><p>결과물 고르기 · 순위 날짜·AI 인물 고지 확인 → 게시 (예정)</p></div>
+      </div>
+    </section>
+  </div>
+  <div class="loop">↺ <b>루프로 돌아오는 길 (아직 없음)</b> · 게시한 콘텐츠의 조회·저장(feedback.csv, 예정)이 "먹히는지 판단"의 기준이 되어 다음 날 조사로 돌아가야 한다.</div>
+  <p class="say"><b>30초 설명</b> · 매일 아침 AI가 네 브랜드의 공개 광고를 같은 칸으로 모으고 날짜별로 쌓아 한 페이지 브리핑과 오늘 콘텐츠 초안을 만들면, 저는 무엇이 먹히는지 판단하고 게시 전에 확인합니다. 아직 반응 숫자가 돌아오는 길이 없어 그 판단이 병목입니다.</p>
+</div>
+
+</body></html>

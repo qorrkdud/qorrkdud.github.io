@@ -26,12 +26,13 @@ footer{padding:48px 0;color:var(--sub);font-size:14px}
 #lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;cursor:zoom-out;z-index:9}
 #lb img{max-width:92vw;max-height:92vh;border-radius:8px}
 .vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:24px}.vids video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;background:#000}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:22px}.cards a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;text-decoration:none;color:var(--ink);font-weight:700;transition:border-color .2s}.cards a:hover{border-color:var(--acc)}.cards b{display:block;font-size:12px;color:var(--acc);margin-bottom:4px}.cards span{display:block;font-weight:400;font-size:14px;color:var(--sub);margin-top:4px}
 @media(max-width:720px){.grid3{grid-template-columns:1fr}}
 </style></head><body>
 <header><div class="wrap"><p class="k">AI CONTENT CREATOR · PORTFOLIO</p>
 <h1>AI로 기획부터 제작까지,<br>뷰티 콘텐츠를 만듭니다</h1>
 <p class="d">Claude Code로 정보 수집, 문구 작성, 이미지 렌더링을 자동화하고, 페르소나와 광고 분석으로 콘텐츠 방향을 잡습니다.</p>
-<nav><a href="#cardnews">카드뉴스 봇</a><a href="#carousel">아비브 캐러셀</a><a href="#whipped">휩드 분석·기획</a><a href="#hersteller">허스텔러</a><a href="#numbuzin">넘버즈인</a><a href="#menokin">메노킨</a><a href="#abib">아비브 포트폴리오</a></nav></div></header>
+<nav><a href="#cardnews">카드뉴스 봇</a><a href="#carousel">아비브 캐러셀</a><a href="#whipped">휩드 분석·기획</a><a href="#hersteller">허스텔러</a><a href="#numbuzin">넘버즈인</a><a href="#menokin">메노킨</a><a href="#claude">기획·분석</a><a href="#abib">아비브 포트폴리오</a></nav></div></header>
 
 <section id="cardnews"><div class="wrap"><p class="num">01</p><h2>뷰티 카드뉴스 자동 생성 봇</h2>
 <div class="tags"><span>Claude Code</span><span>HTML 템플릿 렌더링</span><span>PowerShell 자동화</span><span>페르소나 분석</span></div>
@@ -130,7 +131,22 @@ footer{padding:48px 0;color:var(--sub);font-size:14px}
 <video src="works/menokin/b2.mp4" controls muted playsinline preload="metadata"></video>
 <video src="works/menokin/b3.mp4" controls muted playsinline preload="metadata"></video>
 </div></div></section>
-<section id="abib"><div class="wrap"><p class="num">07</p><h2>아비브 AI 콘텐츠 크리에이터 포트폴리오</h2>
+<section id="claude"><div class="wrap"><p class="num">08</p><h2>Claude로 만든 기획·분석 작업</h2>
+<p style="color:var(--sub)">Claude와 함께 만든 브리핑, 설계도, 전략 리포트입니다. 각 카드를 누르면 전체 페이지가 열립니다.</p>
+<div class="cards">
+<a href="works/claude/abib-briefing-deck/index.html"><b>아비브</b>어성초 브리핑 발표<span>경쟁사 광고 모니터링 결과 발표 덱 (영상 A/B 포함)</span></a>
+<a href="works/claude/abib-briefing-blueprint/index.html"><b>아비브</b>어성초 브리핑 설계도<span>입력 → 처리 → 출력 자동화 구조와 내 판단 지점</span></a>
+<a href="works/claude/abib-briefing-loop/index.html"><b>아비브</b>어성초 광고 브리핑 루프<span>매일 광고 리서치 → 분석 → 제작 루프 설계</span></a>
+<a href="works/claude/hersteller-essence-deck/index.html"><b>허스텔러</b>에센스 발표<span>리뷰 753건 분석 기반 시딩·SNS 운영 기획 발표</span></a>
+<a href="works/claude/hersteller-essence-blueprint/index.html"><b>허스텔러</b>에센스 설계도<span>"속건조" 메시지 도출과 제작 흐름 설계도</span></a>
+<a href="works/claude/menokin-portfolio/index.html"><b>메노킨</b>국내마케팅 인턴 포트폴리오<span>메노킨 지원용 상세 포트폴리오</span></a>
+<a href="works/claude/menokin-briefing-loop/index.html"><b>메노킨</b>버블팩 브리핑 루프<span>버블팩 경쟁 광고 브리핑 MVP와 2주 진행표</span></a>
+<a href="works/claude/whipped-agent-company/index.html"><b>휩드</b>AI 에이전트 컴퍼니<span>콘텐츠 제작 AI 에이전트 팀 구성안</span></a>
+<a href="works/claude/cleansing-recipe/index.html"><b>휩드</b>세안 레시피 시리즈<span>올바른 세안법 O/X 콘텐츠 시리즈</span></a>
+<a href="works/claude/realbarrier/index.html"><b>리얼베리어</b>홈쇼핑 전략<span>시장·페르소나·오퍼·방송 구성까지 담은 전략 덱</span></a>
+<a href="works/claude/bringgreen-persona/index.html"><b>브링그린</b>고객 페르소나<span>리뷰 기반 고객 페르소나 정리</span></a>
+</div></div></section>
+<section id="abib"><div class="wrap"><p class="num">09</p><h2>아비브 AI 콘텐츠 크리에이터 포트폴리오</h2>
 <p style="color:var(--sub)">아비브 지원을 위해 만든 상세 포트폴리오입니다. 파일이 커서 여는 데 시간이 조금 걸릴 수 있어요.</p>
 <div class="links"><a href="works/abib/portfolio.html">상세 포트폴리오 보기</a></div></div></section>
 

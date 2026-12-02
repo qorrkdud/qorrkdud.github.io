@@ -1,0 +1,334 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>브링그린 고객 페르소나</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one centered report column; summary first, then one card per persona */
+:root{
+  --bg:#f3f5f1; --card:#ffffff; --text:#1b1d1a; --sub:#5b605a; --line:#e0e4dc;
+  --brand:#2f8f6b; --brand-bg:#e4f3ec;
+  --c1:#1f8a8a; --c2:#3b7bbf; --c3:#c2426b; --c4:#7d7f7b;
+  --c1-bg:#e1f3f3; --c2-bg:#e8f1fb; --c3-bg:#fcebf1; --c4-bg:#eeefec;
+  --red:#b3402a; --red-bg:#fbe9e5; --warn:#8a6514; --warn-bg:#fbf2dc;
+  --on:#ffffff;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141614; --card:#202321; --text:#eef1ed; --sub:#adb3ab; --line:#363a36;
+    --brand:#6fd1a8; --brand-bg:#1c3229;
+    --c1:#6fd0d0; --c2:#7fb2ea; --c3:#f08fb0; --c4:#a9aca6;
+    --c1-bg:#1a3030; --c2-bg:#1e2d3d; --c3-bg:#3a2430; --c4-bg:#2c2e2b;
+    --red:#f09a86; --red-bg:#3b2420; --warn:#f0c766; --warn-bg:#3a321c;
+    --on:#141614; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141614; --card:#202321; --text:#eef1ed; --sub:#adb3ab; --line:#363a36;
+  --brand:#6fd1a8; --brand-bg:#1c3229;
+  --c1:#6fd0d0; --c2:#7fb2ea; --c3:#f08fb0; --c4:#a9aca6;
+  --c1-bg:#1a3030; --c2-bg:#1e2d3d; --c3-bg:#3a2430; --c4-bg:#2c2e2b;
+  --red:#f09a86; --red-bg:#3b2420; --warn:#f0c766; --warn-bg:#3a321c;
+  --on:#141614; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:16px;line-height:1.6;word-break:keep-all}
+.wrap{max-width:1000px;margin:0 auto;padding-block:48px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{text-align:center;margin-bottom:28px}
+.top .eyebrow{display:inline-block;font-size:13px;font-weight:700;color:var(--brand);background:var(--brand-bg);padding:4px 12px;border-radius:999px;margin-bottom:10px;letter-spacing:.02em}
+.top h1{font-size:clamp(26px,5vw,38px);font-weight:900;margin:0 0 8px;line-height:1.3;text-wrap:balance}
+.top p{margin:0;color:var(--sub);font-size:17px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px}
+.kpi{background:var(--card);border-radius:16px;padding:18px 12px;text-align:center}
+.kpi b{display:block;font-size:26px;font-weight:900;color:var(--brand);line-height:1.3;font-variant-numeric:tabular-nums}
+.kpi span{font-size:14px;color:var(--sub)}
+.block{background:var(--card);border-radius:20px;padding:28px;margin-bottom:20px}
+.block-title{display:flex;align-items:center;gap:10px;margin:0 0 18px;font-size:21px;font-weight:900}
+.block-title .n{width:30px;height:30px;border-radius:8px;background:var(--brand);color:var(--on);font-size:15px;display:grid;place-items:center;flex:none}
+.sub-title{font-size:16px;font-weight:700;margin:24px 0 8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.info th{color:var(--sub);font-weight:500;width:130px}
+.note{background:var(--warn-bg);border-radius:12px;padding:14px 16px;font-size:14px;margin-top:16px}
+.note b{color:var(--warn)}
+.note ul{margin:6px 0 0;padding-left:18px}
+.callout{background:var(--red-bg);border-radius:12px;padding:12px 16px;font-size:14.5px;margin-top:12px}
+.callout b{color:var(--red)}
+.share{display:flex;height:36px;border-radius:10px;overflow:hidden;margin-bottom:6px;font-size:13px;font-weight:700;color:var(--on)}
+.share div{display:flex;align-items:center;justify-content:center}
+.share-note{font-size:13px;color:var(--sub);margin:0 0 18px}
+.sum td:first-child{font-weight:900;width:34px}
+.sum td:last-child{text-align:right;font-weight:900;white-space:nowrap}
+.mix th,.mix td{text-align:center;padding:7px 6px}
+.mix th{color:var(--sub);font-weight:500}
+.mix th:first-child,.mix td:first-child{text-align:left}
+.hl{background:var(--brand-bg);font-weight:700}
+.p{background:var(--card);border-radius:20px;padding:24px;margin-bottom:20px;border:2px solid var(--line)}
+.p-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.p-head > div:nth-child(2){min-width:0}
+.av{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:900;flex:none}
+.p-head b{display:block;font-size:20px;line-height:1.3}
+.p-head span{font-size:14px;color:var(--sub)}
+.pct{margin-left:auto;text-align:right;font-size:26px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+.pct small{display:block;font-size:12px;font-weight:500;color:var(--sub)}
+.q{border-radius:12px;padding:12px 16px;font-size:16px;font-weight:700;margin-bottom:16px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cols > div{min-width:0}
+.p h4{margin:0 0 8px;font-size:15px}
+.p dl{display:grid;grid-template-columns:92px 1fr;gap:6px 10px;margin:0;font-size:15px}
+.p dt{color:var(--sub)}
+.p dd{margin:0}
+.ev{margin:0;padding:0;list-style:none;font-size:14.5px}
+.ev li{padding:7px 0;border-bottom:1px dashed var(--line)}
+.ev li:last-child{border-bottom:0}
+.ev cite{display:block;font-style:normal;font-size:12.5px;color:var(--sub)}
+.ev .ch{display:inline-block;font-size:11px;font-weight:700;padding:0 6px;border-radius:4px;margin-right:4px;background:var(--bg);color:var(--sub)}
+.mk{margin-top:16px;border-radius:12px;padding:14px 16px;background:var(--bg);font-size:15px}
+.mk ul{margin:0;padding-left:18px}
+.mk li{margin:3px 0}
+.est{font-size:12px;color:var(--sub)}
+.p1{border-color:var(--c1)} .p1 .av,.p1 .q{background:var(--c1-bg)} .p1 .pct,.p1 .av{color:var(--c1)}
+.p2{border-color:var(--c2)} .p2 .av,.p2 .q{background:var(--c2-bg)} .p2 .pct,.p2 .av{color:var(--c2)}
+.p3{border-color:var(--c3)} .p3 .av,.p3 .q{background:var(--c3-bg)} .p3 .pct,.p3 .av{color:var(--c3)}
+.p4{border-color:var(--c4);border-style:dashed} .p4 .av,.p4 .q{background:var(--c4-bg)} .p4 .pct,.p4 .av{color:var(--c4)}
+.tag-out{font-size:12px;font-weight:700;color:var(--red);background:var(--red-bg);padding:1px 7px;border-radius:5px;margin-left:4px;vertical-align:middle}
+.ins{margin:0;padding:0;list-style:none;counter-reset:i}
+.ins li{counter-increment:i;display:grid;grid-template-columns:32px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ins li > div{min-width:0}
+.ins li:last-child{border-bottom:0}
+.ins li::before{content:counter(i);width:28px;height:28px;border-radius:50%;background:var(--brand-bg);color:var(--brand);font-weight:900;display:grid;place-items:center}
+.ins b{display:block}
+.ins span{color:var(--sub);font-size:15px}
+.foot{font-size:13px;color:var(--sub);text-align:center;margin-top:24px}
+@media (max-width:760px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .cols{grid-template-columns:1fr}
+  .block,.p{padding:20px}
+  .info th{width:96px}
+  .p-head{flex-wrap:wrap}
+}
+</style>
+
+<div class="wrap">
+
+<header class="top">
+  <span class="eyebrow">티트리 시카 라인 · 리뷰 기반</span>
+  <h1>브링그린 고객 페르소나</h1>
+  <p>올리브영·글로우픽·언니의파우치 실제 리뷰 261개로 나눈 충성 고객 3명과 이탈 고객 1명</p>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><b>261</b><span>분석한 리뷰</span></div>
+  <div class="kpi"><b>3</b><span>리뷰 채널</span></div>
+  <div class="kpi"><b>4.8</b><span>올리브영 토너 평점 (44,449건)</span></div>
+  <div class="kpi"><b>3 + 1</b><span>충성 + 이탈</span></div>
+</div>
+
+<section class="block">
+  <h2 class="block-title"><span class="n">1</span>분석 개요</h2>
+  <div class="tw"><table class="info">
+    <tr><th>분석 범위</th><td><b>티트리 시카 라인 전체</b> (제품별 비중을 정하지 않음)</td></tr>
+    <tr><th>채널</th><td>글로우픽 150개 · 언니의파우치 60개 · 올리브영 51개 (최신순 25, 평점 낮은순 26)</td></tr>
+    <tr><th>제품</th><td>수딩 토너 177 · 수딩 크림 59 (플러스 49, 기존 10) · 프레시 마스크 19 · 트러블 수딩 토너 패드 6</td></tr>
+    <tr><th>리뷰 기간</th><td>2022.08 ~ 2026.11</td></tr>
+    <tr><th>수집 못 한 곳</th><td><b>쿠팡</b> (상품 페이지 접속 차단), 화해 (접속 차단), 네이버 블로그 (수집 도구 차단), 인스타그램·유튜브 (이번엔 시도하지 않음)</td></tr>
+    <tr><th>수집 못 한 제품</th><td>센시티브 클렌징 워터, 포어 코팩, 올리브영의 토너 외 제품</td></tr>
+    <tr><th>분류 방법</th><td>리뷰마다 피부 타입·구매 이유·사용법·만족/불만·재구매 의사를 뽑아 묶음. 별점 3.5 이하이거나 불만이 중심인 리뷰는 이탈 그룹. 중복, 광고성 도배, 배송·포장 불만은 뺐어요.</td></tr>
+  </table></div>
+  <div class="note">
+    <b>이 결과를 볼 때 주의할 점</b>
+    <ul>
+      <li><b>불만 리뷰를 일부러 모았어요</b> (글로우픽 "보습감이 별로예요" 28개, 올리브영 "평점 낮은순" 26개). 그래서 이탈 그룹(D) 비중은 실제보다 높아요. 올리브영 최신순 25개만 보면 D는 16%예요.</li>
+      <li>올리브영 "유용한 순" 상위 리뷰는 체험·선물 표시가 붙은 정형화된 장문이 많아 쓰지 않았어요.</li>
+      <li>올리브영·언니의파우치 리뷰에는 나이가 없어 나이대는 글로우픽으로만 정했어요.</li>
+      <li>토너가 리뷰의 68%예요. 실제 판매 비중과 같다는 뜻은 아니에요.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="block">
+  <h2 class="block-title"><span class="n">2</span>고객 유형 한눈에 보기</h2>
+  <div class="share" role="img" aria-label="A 36.4%, B 29.5%, C 11.9%, D 22.2%">
+    <div style="width:36.4%;background:var(--c1)">A 36%</div>
+    <div style="width:29.5%;background:var(--c2)">B 30%</div>
+    <div style="width:11.9%;background:var(--c3)">C 12%</div>
+    <div style="width:22.2%;background:var(--c4)">D 22%</div>
+  </div>
+  <p class="share-note">티트리 시카 라인 리뷰 261개 중 각 유형의 비중</p>
+  <div class="tw"><table class="sum">
+    <tr><td style="color:var(--c1)">A</td><td><b>지수 · 여름 쿨링 진정형</b><br><span class="est">수부지·지성, 열감과 트러블을 가볍게 진정</span></td><td style="color:var(--c1)">36.4%</td></tr>
+    <tr><td style="color:var(--c2)">B</td><td><b>하린 · 가성비 데일리 레이어링형</b><br><span class="est">대용량을 닦토·미스트·화장솜팩으로 넉넉하게</span></td><td style="color:var(--c2)">29.5%</td></tr>
+    <tr><td style="color:var(--c3)">C</td><td><b>은서 · 순한 진정 추구형</b><br><span class="est">민감·붉은기 피부, 자극 없는 게 최우선</span></td><td style="color:var(--c3)">11.9%</td></tr>
+    <tr><td style="color:var(--c4)">D</td><td><b>유나 · 자극·건조 이탈형</b><br><span class="est">따갑고 뒤집어지거나, 금방 말라서 떠남</span></td><td style="color:var(--c4)">22.2%</td></tr>
+  </table></div>
+
+  <h3 class="sub-title">페르소나별로 리뷰를 남긴 제품</h3>
+  <div class="tw"><table class="mix">
+    <tr><th></th><th>토너</th><th>크림</th><th>마스크</th><th>패드</th><th>합계</th></tr>
+    <tr><td style="color:var(--c1);font-weight:900">A</td><td>55</td><td>29</td><td>9</td><td>2</td><td><b>95</b></td></tr>
+    <tr><td style="color:var(--c2);font-weight:900">B</td><td>54</td><td>16</td><td>5</td><td>2</td><td><b>77</b></td></tr>
+    <tr><td style="color:var(--c3);font-weight:900">C</td><td>23</td><td>6</td><td>2</td><td>0</td><td><b>31</b></td></tr>
+    <tr><td style="color:var(--c4);font-weight:900">D</td><td>45</td><td>8</td><td>3</td><td>2</td><td><b>58</b></td></tr>
+  </table></div>
+
+  <h3 class="sub-title">채널별 비중</h3>
+  <div class="tw"><table class="mix">
+    <tr><th></th><th>글로우픽<br>(150)</th><th>언니의파우치<br>(60)</th><th>올리브영 최신순<br>(25)</th><th>올리브영 낮은 평점<br>(26)</th></tr>
+    <tr><td style="color:var(--c1);font-weight:900">A 쿨링 진정</td><td>38.7%</td><td>45.0%</td><td>32%</td><td>2개</td></tr>
+    <tr><td style="color:var(--c2);font-weight:900">B 가성비 데일리</td><td>32.0%</td><td>31.7%</td><td class="hl">40%</td><td>0개</td></tr>
+    <tr><td style="color:var(--c3);font-weight:900">C 순한 진정</td><td>10.7%</td><td class="hl">20.0%</td><td>12%</td><td>0개</td></tr>
+    <tr><td style="color:var(--c4);font-weight:900">D 자극·건조 이탈</td><td>18.7%</td><td>3.3%</td><td>16%</td><td class="hl">24개</td></tr>
+  </table></div>
+  <div class="callout"><b>D가 떠나는 이유는 채널마다 달라요.</b> 글로우픽 불만은 대부분 "보습 부족·빨리 마름"이고, 올리브영 불만 리뷰 28개 중 24개는 따가움·붉어짐·여드름·접촉성 피부염 같은 자극·트러블 악화예요.</div>
+</section>
+
+<h2 class="block-title" style="margin:32px 0 16px"><span class="n">3</span>페르소나 카드</h2>
+
+<article class="p p1">
+  <div class="p-head"><div class="av">A</div><div><b>지수 · 여름 쿨링 진정형</b><span>10대 후반~30대 초반 · 수부지/지성 · 주로 토너·크림·마스크</span></div><div class="pct">36.4%<small>95 / 261개</small></div></div>
+  <div class="q">"여름에 얼굴에 열 오르고 뾰루지 올라올 때, 바르자마자 시원해지는 게 좋아요."</div>
+  <div class="cols">
+    <div>
+      <h4>프로필</h4>
+      <dl>
+        <dt>피부·고민</dt><dd>수부지·지성·복합성. 피지, 열감, 여드름·좁쌀, 여름 트러블</dd>
+        <dt>원하는 효과</dt><dd>쿨링, 트러블 진정, 유분 없는 수분</dd>
+        <dt>구매 동기</dt><dd>티트리 진정, 끈적이지 않는 가벼움, 어성초가 안 맞았던 사람의 대안</dd>
+        <dt>재구매 이유</dt><dd>트러블 없이 유지, 2~3통째 재구매, 토너+크림 함께 쓸 때 효과</dd>
+        <dt>이탈 요인</dt><dd>겨울엔 건조해서 다른 크림으로, 강한 티트리 향</dd>
+        <dt>가격 민감도</dt><dd>보통 (효과가 먼저)</dd>
+        <dt>생활</dt><dd>출근 전 메이크업, 여름 야외 활동 <span class="est">(추정)</span></dd>
+      </dl>
+    </div>
+    <div>
+      <h4>실제 리뷰</h4>
+      <ul class="ev">
+        <li>"쿨링효과만큼은 브링그린을 따라올 브랜드는 없는 것 같아요"<cite><span class="ch">글로우픽</span>수딩 크림 플러스 · 21세 지성</cite></li>
+        <li>"진정하면 티트리 티트리하면 브링그린"<cite><span class="ch">글로우픽</span>프레시 마스크 · 25세 복합성</cite></li>
+        <li>"전 지금 3번째 재구매이에요" (붉은기·피지 감소)<cite><span class="ch">언니의파우치</span>수딩 토너 · 수부지</cite></li>
+        <li>"얘쓰고 여드름이 확줄었어요"<cite><span class="ch">올리브영</span>수딩 토너 · 복합성</cite></li>
+      </ul>
+    </div>
+  </div>
+  <div class="mk"><ul>
+    <li><b>통하는 메시지</b> "바르는 순간 쿨링", "여름 트러블 진정", "유분 없는 수분"</li>
+    <li><b>채널</b> 여름 올리브영 기획전, 인스타 릴스 (쿨링 체감 영상)</li>
+    <li><b>콘텐츠</b> 냉장 보관 팁, 토너+크림+마스크 여름 진정 루틴, 메이크업 전 밀림 테스트</li>
+  </ul></div>
+</article>
+
+<article class="p p2">
+  <div class="p-head"><div class="av">B</div><div><b>하린 · 가성비 데일리 레이어링형</b><span>10대 중후반~20대 초반 · 지성/복합성 · 주로 토너</span></div><div class="pct">29.5%<small>77 / 261개</small></div></div>
+  <div class="q">"물처럼 가벼워서 몇 번을 덧발라도 부담 없고, 양이 많고 싸서 매일 막 써도 돼요."</div>
+  <div class="cols">
+    <div>
+      <h4>프로필</h4>
+      <dl>
+        <dt>피부·고민</dt><dd>지성·복합성이 많고 건성도 있음. 기본 수분</dd>
+        <dt>원하는 효과</dt><dd>레이어링, 기초 첫 단계 결 정리</dd>
+        <dt>구매 동기</dt><dd>500ml 대용량, 잦은 할인·1+1, 미스트 용기 기획, 유튜버·릴스 추천</dd>
+        <dt>재구매 이유</dt><dd>닦토·미스트 공병·화장솜팩·데일리 마스크로 넉넉하게 활용</dd>
+        <dt>이탈 요인</dt><dd>"무난하다"에 그쳐 다른 토너로 갈아탐, 큰 병 입구에서 흘러나옴</dd>
+        <dt>가격 민감도</dt><dd><b>높음</b> ("대용량", "가성비", "행사 자주 해 주세요")</dd>
+        <dt>생활</dt><dd>학생 <span class="est">(추정)</span>, 가족과 나눠 쓰기도 함</dd>
+      </dl>
+    </div>
+    <div>
+      <h4>실제 리뷰</h4>
+      <ul class="ev">
+        <li>"대용량이라 닦토로 아낌없이 팍팍 쓰기 좋아요"<cite><span class="ch">올리브영</span>수딩 토너</cite></li>
+        <li>"가격에 비해 용량이 커서 막 쓰기에 좋아요"<cite><span class="ch">언니의파우치</span>수딩 토너 · 극지성</cite></li>
+        <li>"물토너라 여러번 발라도 부담없고"<cite><span class="ch">글로우픽</span>수딩 토너 · 33세 복합성</cite></li>
+        <li>"가성비 갑 데일리 마스크팩"<cite><span class="ch">글로우픽</span>프레시 마스크 · 25세 지성</cite></li>
+      </ul>
+    </div>
+  </div>
+  <div class="mk"><ul>
+    <li><b>통하는 메시지</b> "500ml 하나로 닦토·미스트·팩까지", "부담 없는 1일1팩"</li>
+    <li><b>채널</b> 올리브영 세일·기획 상품 (미스트 용기 증정), 틱톡·숏폼</li>
+    <li><b>콘텐츠</b> 티트리 라인 활용법 카드뉴스 (닦토, 화장솜팩, 미스트 공병, 레이어링), 10ml당 가격</li>
+  </ul></div>
+</article>
+
+<article class="p p3">
+  <div class="p-head"><div class="av">C</div><div><b>은서 · 순한 진정 추구형</b><span>20대 후반~30대 · 민감성/붉은기 · 주로 토너</span></div><div class="pct">11.9%<small>31 / 261개</small></div></div>
+  <div class="q">"붉은기 올라온 날에도 따갑지 않은 게 제일 중요해요."</div>
+  <div class="cols">
+    <div>
+      <h4>프로필</h4>
+      <dl>
+        <dt>피부·고민</dt><dd>민감성, 붉은기, 환절기 예민함. 건성도 포함</dd>
+        <dt>원하는 효과</dt><dd>자극 없음, 붉은기 진정</dd>
+        <dt>구매 동기</dt><dd>순한 사용감, 무알코올·피부 자극 테스트 (리뷰 언급)</dd>
+        <dt>재구매 이유</dt><dd>예민한 날에도 안심, 화장솜팩으로 바로 진정</dd>
+        <dt>이탈 요인</dt><dd>처음에 살짝 따가움, 티트리가 안 맞으면 D로 넘어감</dd>
+        <dt>가격 민감도</dt><dd>보통</dd>
+        <dt>생활</dt><dd>직장인 <span class="est">(추정)</span>, 40·50대 리뷰도 있음</dd>
+      </dl>
+    </div>
+    <div>
+      <h4>실제 리뷰</h4>
+      <ul class="ev">
+        <li>"붉은기 올라온 날 쓰면 피부가 바로 안정되는 느낌이에요"<cite><span class="ch">글로우픽</span>수딩 토너 · 40세 복합성</cite></li>
+        <li>"바르는 순간 즉각적으로 피부가 편안해지는 느낌을 받았어요"<cite><span class="ch">언니의파우치</span>수딩 토너 · 민감성</cite></li>
+        <li>"피부가 예민한 편이라 아무거나 못쓰는데 순해서 좋아요"<cite><span class="ch">올리브영</span>수딩 토너</cite></li>
+        <li>"자극이 없고 순해요"<cite><span class="ch">글로우픽</span>수딩 크림 플러스 · 55세 건성</cite></li>
+      </ul>
+    </div>
+  </div>
+  <div class="mk"><ul>
+    <li><b>통하는 메시지</b> "예민한 날에도 OK", 피부 자극 테스트 결과</li>
+    <li><b>채널</b> 상세페이지 신뢰 정보, 언니의파우치·블로그 장문 후기</li>
+    <li><b>콘텐츠</b> 저자극 테스트·성분 설명, 붉은기 진정 화장솜팩 방법, 티트리 패치 테스트 안내</li>
+  </ul></div>
+</article>
+
+<article class="p p4">
+  <div class="p-head"><div class="av">D</div><div><b>유나 · 자극·건조 이탈형 <span class="tag-out">이탈</span></b><span>10대 후반~30대 · 극민감·트러블성 또는 건성 · 주로 토너</span></div><div class="pct">22.2%<small>58 / 261개</small></div></div>
+  <div class="q">"순하다고 해서 샀는데 따갑고 뒤집어졌어요. 아니면 금방 말라서 당기거나요. 둘 다 다시는 안 사요."</div>
+  <div class="cols">
+    <div>
+      <h4>프로필</h4>
+      <dl>
+        <dt>피부·고민</dt><dd>두 갈래: ① 극민감·트러블성 (자극 반응) ② 건성·복합성, 속건조</dd>
+        <dt>원하는 효과</dt><dd>자극 없는 진정, 오래 가는 촉촉함</dd>
+        <dt>구매 동기</dt><dd>"순하다"는 평, 릴스·지인 추천, 높은 평점</dd>
+        <dt>재구매 안 하는 이유</dt><dd>① 자극·트러블 악화 (올리브영에서 가장 많음) ② 보습 부족 (글로우픽에서 가장 많음) ③ 효과 없음 ④ 리뉴얼 후 사용감 ⑤ 강한 향</dd>
+        <dt>아쉬운 점</dt><dd>500ml를 다 못 쓰고 버리게 됨</dd>
+        <dt>가격 민감도</dt><dd>보통 (가격보다 "피부가 뒤집어진 경험"이 큼)</dd>
+      </dl>
+    </div>
+    <div>
+      <h4>실제 리뷰</h4>
+      <ul class="ev">
+        <li>"순하다고해서 산건데 음.. 민감하신분들은 고려하셔야될듯?"<cite><span class="ch">올리브영</span>수딩 토너 · 낮은 평점</cite></li>
+        <li>"따갑고 간지럽고 붉게 피어올라 티트리 ㅃㅃ"<cite><span class="ch">올리브영</span>수딩 토너 · 낮은 평점</cite></li>
+        <li>"큰 통이어서 용량도 많은데 조금밖에 못 써서 아쉬울 따름이네요"<cite><span class="ch">올리브영</span>수딩 토너 · 낮은 평점</cite></li>
+        <li>"가을부터는 피부가 건조해져서 보습력이 조금 아쉽더라고요"<cite><span class="ch">글로우픽</span>수딩 토너 · 26세 복합성 · 2.5점</cite></li>
+      </ul>
+    </div>
+  </div>
+  <div class="mk"><ul>
+    <li><b>통하는 메시지</b> "처음엔 250ml로 테스트해 보세요", "가을·겨울엔 크림·세럼과 함께"</li>
+    <li><b>채널</b> 올리브영 상세페이지·리뷰 답변, 환절기 CRM 메시지</li>
+    <li><b>콘텐츠</b> 티트리 패치 테스트 방법, 계절별 루틴, 보습 라인(대나무 히알루) 함께 추천</li>
+    <li><b>개선할 점</b> "순한 토너" 기대와 실제 반응의 차이, 첫 구매자용 소용량·샘플, "가벼운 수분·진정용" 명시, 리뉴얼 내용 설명</li>
+  </ul></div>
+</article>
+
+<section class="block">
+  <h2 class="block-title"><span class="n">4</span>핵심 인사이트</h2>
+  <ol class="ins">
+    <li><div><b>같은 "가벼움"이 장점이자 이탈 이유예요.</b><span>A·B는 가벼워서 좋아하고, D의 한쪽은 가벼워서 떠나요. → 티트리 시카 라인을 "여름·수부지용 진정 라인"으로 분명히 하고, 가을·겨울엔 보습 라인(대나무 히알루)을 함께 제안하세요.</span></div></li>
+    <li><div><b>가장 큰 채널(올리브영)의 불만은 보습이 아니라 자극이에요.</b><span>올리브영 불만 리뷰 28개 중 24개가 따가움·붉어짐·여드름·피부염이고, "순하다고 해서 샀다"는 말이 반복돼요. → "순한" 표현은 조심스럽게 쓰고, 첫 구매자에게 250ml·샘플과 패치 테스트를 안내하세요.</span></div></li>
+    <li><div><b>사용법이 곧 재구매 이유예요.</b><span>B는 토너를 닦토·미스트·화장솜팩으로, 마스크를 1일1팩으로 써요. 올리브영의 미스트 용기 기획이 이 행동을 그대로 따라가요. → 라인 활용법 카드뉴스가 가장 좋은 콘텐츠 소재예요.</span></div></li>
+    <li><div><b>라인을 같이 쓰면 만족도가 올라가요.</b><span>크림 리뷰에 "같은 라인 토너와 함께"가 반복돼요. → 토너+크림+마스크 "여름 진정 키트" 기획. 단, 토너와 크림 모두에서 자극을 겪었다는 리뷰도 있어 키트에도 테스트 안내가 필요해요.</span></div></li>
+    <li><div><b>채널마다 고객 목소리가 달라요.</b><span>자극 불만은 올리브영, 보습 불만은 글로우픽, 민감 피부 만족 후기는 언니의파우치에 모여요. → 채널별로 다른 리뷰 답변과 콘텐츠를 준비하세요.</span></div></li>
+  </ol>
+  <p class="est" style="margin:12px 0 0">경쟁 브랜드 비교는 생략했어요. 경쟁 제품 이름은 "어성초가 안 맞았던 사람에게 대안" 정도만 나왔어요.</p>
+</section>
+
+<p class="foot">출처: 올리브영 (수딩 토너), 글로우픽 (수딩 토너·수딩 크림 플러스·프레시 마스크·트러블 수딩 토너 패드), 언니의파우치 (수딩 토너·수딩 크림) · 2026-11-10 수집</p>
+
+</div>
+
+</body></html>

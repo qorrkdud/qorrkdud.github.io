@@ -1,0 +1,290 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>허스텔러 에센스 발표</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap">
+<style>
+/* Layout: one 16:9 slide on screen, sized by container units; print = one slide per page, scripts hidden. White, black ink, one sage accent. */
+:root{--bg:#fff;--ink:#141414;--muted:#5e5e5e;--line:#d6d6d6;--accent:#2f7a55;--accent-soft:#e6f2eb;--font:"Noto Sans KR","Malgun Gothic",sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px}
+.deck{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.slide{display:none;container-type:inline-size;width:100%;aspect-ratio:16/9;border:1px solid var(--line);background:var(--bg);position:relative;overflow:hidden}
+.slide.on{display:block}
+.in{position:absolute;inset:0;padding:4.5cqw 5.5cqw;display:flex;flex-direction:column;gap:2cqw}
+.min{font-size:1.25cqw;color:var(--accent);font-weight:800;letter-spacing:.05em}
+h1{font-size:3.4cqw;line-height:1.25;margin:0;font-weight:900;text-wrap:balance;letter-spacing:-.01em}
+.body{font-size:2.1cqw;line-height:1.6;margin:0}
+.body li{margin:.3cqw 0}
+.muted{color:var(--muted)}
+.hl{color:var(--accent);font-weight:800}
+.tagG{display:inline-block;font-size:1.2cqw;font-weight:800;padding:.2cqw .8cqw;border-radius:99px;background:var(--ink);color:var(--bg)}
+.tagA{background:var(--accent)}
+.foot{position:absolute;left:5.5cqw;right:5.5cqw;bottom:2.4cqw;font-size:1.15cqw;color:var(--muted);display:flex;justify-content:space-between}
+/* cover */
+.cover h1{font-size:4cqw}
+.cover .one{font-size:2.6cqw;color:var(--accent);font-weight:800}
+/* tables */
+table{border-collapse:collapse;width:100%;font-size:1.55cqw}
+th,td{border-bottom:1px solid var(--line);padding:.7cqw .8cqw;text-align:left;vertical-align:top}
+th{font-weight:800;border-bottom:2px solid var(--ink)}
+tr.star td{background:var(--accent-soft);font-weight:700}
+/* journey band */
+.band{display:grid;grid-template-columns:repeat(6,1fr);gap:.6cqw}
+.st{border:2px solid var(--line);border-radius:.8cqw;padding:1cqw;font-size:1.45cqw;display:flex;flex-direction:column;gap:.5cqw;min-width:0}
+.st b{font-size:1.8cqw}
+.st.fix{border-color:var(--accent);background:var(--accent-soft)}
+.st .mk{font-weight:800;font-size:1.3cqw}
+.st.fix .mk{color:var(--accent)}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:1.2cqw;font-size:1.6cqw}
+.ba div{border-left:.4cqw solid var(--accent);padding-left:1cqw}
+/* diagram */
+.flow{display:grid;grid-template-columns:1fr 3cqw 1.9fr 3cqw 1fr;font-size:1.2cqw;align-items:center}
+.zh{font-weight:800;color:var(--muted);border-bottom:2px solid var(--ink);margin-bottom:.8cqw;letter-spacing:.1em}
+.col{display:flex;flex-direction:column;gap:.8cqw}
+.proc{display:grid;grid-template-columns:1fr 1fr;gap:.8cqw}
+.bx{border:1.5px solid var(--line);border-radius:.7cqw;padding:.8cqw 1cqw;display:flex;flex-direction:column;gap:.35cqw}
+.bx h3{margin:0;font-size:1.65cqw;font-weight:800}
+.bx p{margin:0;color:var(--muted)}
+.bx.ai{background:var(--accent-soft);border-color:var(--accent)}
+.bx.ai p{color:var(--ink)}
+.bx.hu{border:3px solid var(--ink)}
+.mine{display:inline-block;font-size:1.05cqw;font-weight:800;padding:.1cqw .6cqw;border:2px solid var(--ink);border-radius:99px}
+.arr{text-align:center;font-size:2.4cqw}
+.span2{grid-column:1/-1;text-align:center;color:var(--muted)}
+/* big number */
+.big{font-size:11cqw;font-weight:900;line-height:1;color:var(--accent);letter-spacing:-.03em}
+.big small{font-size:4cqw;color:var(--ink)}
+.play{font-size:8cqw;font-weight:900;line-height:1}
+.demo{display:grid;grid-template-columns:1.7fr 1fr;gap:2cqw;align-items:start;flex:1;min-height:0}
+.demo img{width:100%;border:1px solid var(--line);border-radius:.8cqw;display:block}
+.dsteps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1.2cqw;font-size:1.6cqw;line-height:1.45}
+.dsteps b{display:block;color:var(--accent)}
+.dbtn{display:inline-block;font-size:1.8cqw;font-weight:900;color:var(--bg);background:var(--ink);padding:.8cqw 1.4cqw;border-radius:.7cqw;text-decoration:none;margin-bottom:.4cqw}
+.dbtn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.vids{display:flex;gap:2.4cqw;justify-content:center;align-items:flex-start;flex:1;min-height:0}
+.vids figure{margin:0;display:flex;flex-direction:column;gap:.6cqw;align-items:center}
+.vids video{height:30cqw;aspect-ratio:9/16;background:#000;border-radius:.8cqw;display:block}
+.vids figcaption{font-size:1.4cqw;text-align:center;max-width:20cqw}
+.vside{font-size:1.5cqw;line-height:1.7;align-self:center;max-width:24cqw}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3cqw;align-items:start}
+/* scripts */
+details{border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:15px;line-height:1.6}
+summary{cursor:pointer;font-weight:700}
+.nav{display:flex;gap:10px;align-items:center;justify-content:center;font-size:15px}
+.nav button{font:inherit;font-weight:700;padding:8px 18px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:8px;cursor:pointer}
+.nav button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.scripts details{display:none}.scripts details.on{display:block}
+@media print{
+  @page{size:1600px 900px;margin:0}
+  body{padding:0}
+  .nav,.scripts{display:none!important}
+  .deck{max-width:none;gap:0}
+  .slide{display:block!important;width:1600px;height:900px;border:0;break-after:page}
+}
+@media (max-width:600px){details{font-size:14px}}
+</style>
+
+<div class="deck">
+<div class="slides">
+
+<!-- 1 cover -->
+<section class="slide cover"><div class="in" style="justify-content:center">
+  <div class="min">표지 · 시간 제외</div>
+  <h1>허스텔러 트리트먼트 에센스 신규 고객 유입을 위한 리뷰 분석 기반 시딩·SNS 운영 기획</h1>
+  <p class="one">에센스를 처음 써 볼 고객을 늘리기 위한 2주 운영안 (허스텔러 마케터용)</p>
+  <p class="body">백가영<br><span class="muted">K-뉴딜 아카데미 · CJ올리브네트웍스 AX Native Bootcamp 1기(대전)</span></p>
+  <p class="body muted" style="font-size:1.5cqw">공개 자료 기반, 해당 기업(허스텔러)과 협업 아님 · 영상·이미지는 AI 장면이 포함된 지원용 시안</p>
+</div></section>
+
+<!-- 2 persona -->
+<section class="slide"><div class="in">
+  <div class="min">2분</div>
+  <h1>세안 10분 뒤 당기는데, 확신이 없어 밤 10시 반 장바구니에서 멈춘다</h1>
+  <div class="two">
+    <div class="body">
+      <b>김도연(가명) · 28세 · 속건조 직장인</b> <span class="muted">(가정)</span><br>
+      "세안하고 10분이면 벌써 당겨요"<br>
+      근거: 써 본 사람 <span class="hl">10명 중 6명</span>이 속건조 해결을 꼽음 <span class="muted">(731건 중 61%)</span>
+    </div>
+    <table>
+      <tr><th>시각 (가정)</th><th>하는 일</th><th>불편</th></tr>
+      <tr><td>07:00</td><td>아침 세안</td><td>10분 뒤 당김</td></tr>
+      <tr><td>12:30</td><td>인스타 탐색</td><td>공식 계정에 에센스 0개</td></tr>
+      <tr class="star"><td>★ 22:30</td><td>검색·리뷰 비교</td><td>"정말 달라질까?" 가격 경쟁 토너의 약 3배 → 구매 미룸</td></tr>
+    </table>
+  </div>
+</div><div class="foot"><span>발표 재료 B</span><span>2</span></div></section>
+
+<!-- 3 journey -->
+<section class="slide"><div class="in">
+  <div class="min">2분</div>
+  <h1>여섯 단계 중 '찾고 망설이는' 자리를 콘텐츠로 고쳤다</h1>
+  <div class="band">
+    <div class="st"><span class="mk">X</span><b>1 고민 인식</b>세안 후 당김</div>
+    <div class="st fix"><span class="mk">일부 · 고침</span><b>2 탐색</b>에센스 게시물 0개</div>
+    <div class="st fix"><span class="mk">일부 · 고침</span><b>3 망설임</b>"정말 달라질까?"</div>
+    <div class="st"><span class="mk">X</span><b>4 구매</b>올리브영 미입점</div>
+    <div class="st"><span class="mk">일부</span><b>5 사용</b>맞는 피부 안내 부족</div>
+    <div class="st"><span class="mk">일부</span><b>6 재구매·후기</b>리그램 0개</div>
+  </div>
+  <div class="ba">
+    <div><b>2 탐색</b> 전: 에센스 게시물 0개<br>후: 2주 시안에 7개 (계획)</div>
+    <div><b>3 망설임</b> 전: 리뷰를 하나씩 읽음<br>후: "리뷰 731건 중 61%" 캐러셀</div>
+  </div>
+  <p class="body muted" style="font-size:1.45cqw">"일부" = 시안까지만 만들고 게시 전 · 1·4단계는 피부 상태·유통 결정이라 손대지 않음 · 여정 단계는 가정</p>
+</div><div class="foot"><span>발표 재료 B</span><span>3</span></div></section>
+
+<!-- 4 diagram -->
+<section class="slide"><div class="in" style="gap:1.4cqw">
+  <div class="min">2분</div>
+  <h1>리뷰로 내가 메시지를 정하고, 시안 초안은 AI가 만들었다</h1>
+  <div class="flow">
+    <div><div class="zh">입력</div><div class="col">
+      <div class="bx"><h3>고객 리뷰 753건</h3><p>공식몰 439 · 쿠팡 260 · 무신사 52 · 에이블리 2 (어사이드로 수집)</p></div>
+      <div class="bx"><h3>견줘 볼 비교 자료</h3><p>경쟁 토너 3종(라운드랩·아누아·토리든) 리뷰 · 허스텔러 공식 인스타 최근 게시물 49개 · 올리브영 상품 안내문</p></div>
+    </div></div>
+    <div class="arr">→</div>
+    <div><div class="zh">처리</div><div class="proc">
+      <div class="bx hu"><div><span class="tagG">사람</span> <span class="mine">★ 내 판단</span></div><h3>망설임 이유 찾기</h3><p>장점·불만 분류 → 속건조 61% · 퍼소나 3명 · 기회 5가지</p></div>
+      <div class="bx hu"><div><span class="tagG">사람</span> <span class="mine">★ 내 판단</span></div><h3>알릴 계획 세우기</h3><p>크리에이터 22명 3티어 · 콘텐츠 기둥 3개 · 2주 캘린더</p></div>
+      <div class="span2">↓ 대표 퍼소나 A · 메시지 "속건조"가 정해진 뒤 두 갈래로 제작</div>
+      <div class="bx ai"><div><span class="tagG tagA">AI</span> <span class="tagG">사람: 표지 A/B 고르기</span></div><h3>인스타 카드 만들기</h3><p>제품명 + "확인한 정보만 쓰기" 규칙 → 표지 2안 · 본문 이미지(1080×1350) · 영상 생성용 지시문 3종</p><p style="color:var(--accent);font-weight:700">Claude Code · /hersteller-carousel</p></div>
+      <div class="bx ai"><div><span class="tagG tagA">AI</span></div><h3>영상 장면 만들기</h3><p>장면 설명 + 공식 제품 사진 → 15초 릴스용 장면</p><p style="color:var(--accent);font-weight:700">Google Flow</p></div>
+    </div></div>
+    <div class="arr">→</div>
+    <div><div class="zh">출력</div>
+      <div class="bx hu"><span class="tagG">사람</span><h3>검수 마친 시안</h3><p>릴스 A/B 2쌍 · 캐러셀 2세트 · 스토리 3장 · 시딩 관리 시트 · 캐러셀 웹 체험판</p><p style="color:var(--ink)">주스병 모양·색·라벨 대조 · 효능 과장 삭제 · CapCut 편집</p></div>
+    </div>
+  </div>
+</div><div class="foot"><span>발표 재료 C · 설계도</span><span>4</span></div></section>
+
+<!-- 4b videos -->
+<section class="slide"><div class="in" style="gap:1.4cqw">
+  <div class="min">1.5분</div>
+  <h1>기둥 ①은 장면은 같게, 첫 2초 자막만 바꾼 15초 릴스 두 편으로 만들었다</h1>
+  <div class="vids">
+    <figure><video src="media/essence_a.mp4" poster="media/essence_a_poster.jpg" controls preload="none" playsinline></video><figcaption><b>A · 공감형</b> "세안하고 10분, 벌써 당긴다면"</figcaption></figure>
+    <figure><video src="media/essence_b.mp4" poster="media/essence_b_poster.jpg" controls preload="none" playsinline></video><figcaption><b>B · 패키지형</b> "주스병에 담긴 이거, 에센스예요"</figcaption></figure>
+    <div class="vside">장면: Google Flow<br>훅·스토리보드·자막·CapCut 편집·검수: 직접<br><span class="muted">AI로 제작된 장면 포함 · 지원용 시안 · 게시 전</span></div>
+  </div>
+</div><div class="foot"><span>발표 재료 C · 만든 것</span><span>5</span></div></section>
+
+<!-- 5 demo -->
+<section class="slide"><div class="in" style="gap:1.2cqw">
+  <div class="min">4분 · 시연</div>
+  <h1>제품 하나를 고르면 표지 두 안과 본문 카드, 영상 지시문까지 나온다</h1>
+  <div class="demo">
+    <img src="media/demo_carousel.png" alt="캐러셀 체험판 화면: 왼쪽에서 제품을 고르고 캐러셀 만들기를 누르면 오른쪽에 표지 A·B와 본문 카드 3장, 영상 프롬프트가 나온다">
+    <ol class="dsteps">
+      <li><b>① 제품 고르기</b> 4종 중 하나 (화면: 젤 크림)</li>
+      <li><b>② 캐러셀 만들기</b> 버튼 한 번</li>
+      <li><b>③ 결과</b> 표지 A/B + 본문 3장 + 영상 프롬프트, 장마다 PNG 저장</li>
+      <li><a class="dbtn" href="https://claude.ai/artifact/GFTohHPQ6BgfQxGNzAu58W" target="_blank" rel="noopener">▶ 실제 화면에서 시연 ↗</a><span class="muted" style="font-size:1.2cqw">포트폴리오의 "캐러셀 체험판"</span></li>
+    </ol>
+  </div>
+</div><div class="foot"><span>발표 재료 C · 기능 1</span><span>6</span></div></section>
+
+<!-- 6 result -->
+<section class="slide"><div class="in" style="justify-content:center">
+  <div class="min">2분</div>
+  <h1>지금은 한 번도 안 보이는 에센스가, 시안대로면 2주에 7번 보인다</h1>
+  <div class="big">0 → 7<small> 개</small></div>
+  <p class="body">비교: 공식 계정 최근 게시물 49개 중 에센스 0개 → 2주 캘린더 시안<br><span class="muted">계획 기준 시안이며 실제 게시 결과 아님 · 근거: 써 본 사람 10명 중 6명이 속건조 해결 (61%)</span></p>
+</div><div class="foot"><span>발표 재료 D</span><span>7</span></div></section>
+
+<!-- 7 failure -->
+<section class="slide"><div class="in">
+  <div class="min">1.5분</div>
+  <h1>다만 내 계정에서 해 본 A/B는, 어느 훅이 나았는지 가려내지 못했다</h1>
+  <ul class="body">
+    <li>내 계정 휩드 릴스 A/B: 조회 <b>117 대 92</b> (A안 대 B안)</li>
+    <li>게시 시간·길이가 달라 훅의 효과만 따로 볼 수 없었다</li>
+    <li>허스텔러 시안은 첫 2초 자막만 다르게 바꿨지만 아직 게시 전</li>
+    <li>리뷰 비율은 키워드로 센 참고값, 퍼소나는 인터뷰 없는 가정</li>
+  </ul>
+</div><div class="foot"><span>발표 재료 D</span><span>8</span></div></section>
+
+<!-- 8 decisions -->
+<section class="slide"><div class="in">
+  <div class="min">2분</div>
+  <h1>그래서 방향을 정한 세 번의 선택은, 모두 리뷰 숫자로 두 안을 견줬다</h1>
+  <table style="font-size:1.75cqw">
+    <tr><th>종류</th><th>A 대신 B</th><th>이유</th></tr>
+    <tr><td>주제</td><td>립밤(리뷰 약 5,800건) 대신 <b>에센스</b></td><td>5점 94%인데 공식 계정 노출 0개</td></tr>
+    <tr><td>타깃</td><td>화장 전 밀림형 대신 <b>속건조형</b></td><td>채널마다 58~66%로 일정 (화장형 6~35%)</td></tr>
+    <tr><td>메시지</td><td>가성비 대신 <b>속건조 해결</b></td><td>가성비 언급 토리든 34% vs 허스텔러 9%, 가격은 약 3배</td></tr>
+  </table>
+</div><div class="foot"><span>발표 재료 E</span><span>9</span></div></section>
+
+<!-- 9 me vs AI -->
+<section class="slide"><div class="in">
+  <div class="min">1.5분</div>
+  <h1>분류·판단·검수는 내가, 수집·생성·렌더링은 도구가 했다</h1>
+  <table style="font-size:1.65cqw">
+    <tr><th>작업</th><th>내가 직접</th><th>AI·도구</th></tr>
+    <tr><td>리뷰 분석</td><td>분류 기준, 비율, 해석</td><td>수집: 어사이드</td></tr>
+    <tr><td>기획</td><td>퍼소나 3명, 시딩 22명 설계</td><td class="muted">(확인 필요)</td></tr>
+    <tr><td>릴스</td><td>훅·스토리보드·자막, CapCut 편집</td><td>장면: Google Flow</td></tr>
+    <tr><td>캐러셀·도구</td><td>구성·카피, 디자인 틀, 문구 규칙, 검수</td><td>렌더링: Claude Code</td></tr>
+  </table>
+</div><div class="foot"><span>발표 재료 E · 개인 작업</span><span>10</span></div></section>
+
+<!-- 10 next + learned -->
+<section class="slide"><div class="in" style="gap:1.4cqw">
+  <div class="min">1.5분</div>
+  <h1>다음은 '써 볼 곳'을 만들어 구매 단계를 고친다</h1>
+  <p class="body" style="font-size:1.8cqw">다음 할 일: 처음 사는 고객용 체험(샘플 신청 또는 소용량) 안 + 캐러셀 마지막 장에서 연결 <span class="muted">(가능 여부 확인 필요)</span><br>
+  <b>한 줄 정리: 써 본 사람의 말로, 처음 써 볼 사람을 만든다.</b></p>
+  <table style="font-size:1.3cqw">
+    <tr><th>방법</th><th>배운 날과 수업</th></tr>
+    <tr><td>퍼소나, 불편 장면</td><td>10/27 퍼소나 설정 · 11/3 고객 페르소나 · 11/10~12 불편 순간을 장면으로 · 12/2~3 퍼소나 시간표</td></tr>
+    <tr><td>고객 여정 지도, 페인포인트</td><td>10/27 여정 지도·페인포인트 · 11/9 여정 지도 분석</td></tr>
+    <tr><td>교차검증, 출처 등급</td><td>10/27 교차검증 · 10/28 출처 등급</td></tr>
+    <tr><td>한 줄 정체성</td><td>11/3 한 줄 정체성</td></tr>
+    <tr><td>스킬 파일로 자동화</td><td>11/6 스킬 파일 · 11/10~12 스킬 파일, 에이전트 구축</td></tr>
+    <tr><td>벤치마킹</td><td>11/13 벤치마킹과 시장 검증</td></tr>
+    <tr><td>A/B 테스트 설계</td><td>수업 밖에서 익힘</td></tr>
+  </table>
+  <p class="muted" style="font-size:1.2cqw;margin:0">K-뉴딜 아카데미 · CJ올리브네트웍스 AX Native Bootcamp 1기(대전) · 강사 박기정</p>
+</div><div class="foot"><span>발표 재료 E</span><span>11</span></div></section>
+
+</div>
+
+<div class="nav">
+  <button id="prev" type="button">← 이전</button>
+  <span id="count">1 / 10</span>
+  <button id="next" type="button">다음 →</button>
+</div>
+
+<div class="scripts">
+<details><summary>발표 대본 · 표지</summary>안녕하세요, 백가영입니다. 오늘은 허스텔러 에센스를 처음 써 볼 고객을 늘리는 2주 운영안을 말씀드리겠습니다. 허스텔러와 협업한 것이 아니라, 공개된 리뷰와 공식 인스타그램을 직접 모아 만든 지원용 기획입니다.</details>
+<details><summary>발표 대본 · 2</summary>이분은 리뷰 수치로 그린 가상의 고객입니다. 실제 인터뷰를 하지는 않아서 가정이라고 적었습니다. 문제가 가장 크게 터지는 건 밤 10시 반, 리뷰를 비교하다 가격과 확신 때문에 구매를 미루는 순간입니다. 써 본 사람 열 명 중 여섯 명은 속건조가 풀렸다고 말하는데, 이분은 그 말을 찾지 못합니다.</details>
+<details><summary>발표 대본 · 3</summary>구매까지 여섯 단계를 놓고 보면, 제가 손댈 수 있는 건 찾고 망설이는 두 단계였습니다. 공식 계정에는 에센스 게시물이 하나도 없어서, 찾는 단계부터 막혀 있었습니다. 아직 게시 전이라 '일부'로 표시했고, 입점 같은 유통 문제는 제 범위 밖이라 그대로 두었습니다.</details>
+<details><summary>발표 대본 · 4</summary>왼쪽의 리뷰와 비교 자료를 제가 직접 분류해서, 어떤 고객에게 어떤 말을 할지 정했습니다. 굵은 테두리가 사람이 판단한 곳, 초록 상자가 AI가 초안을 만든 곳입니다. AI가 만든 장면은 주스병 모양과 라벨을 공식 사진과 한 컷씩 대조해서 검수했습니다.</details>
+<details><summary>발표 대본 · 5 영상</summary>설계도의 영상 장면 상자에서 나온 결과물입니다. 두 편은 길이·장면·마지막 문구가 같고, 첫 2초 자막만 다릅니다. 하나는 대표 고객의 말 그대로, 하나는 주스병 패키지로 멈추게 합니다. 같은 시간대에 올려 3초 유지율과 저장 수로 어느 쪽이 더 멈추게 하는지 비교할 계획이고, 아직 게시 전입니다.</details>
+<details><summary>발표 대본 · 6 시연</summary>지금부터 캐러셀 체험판을 직접 열어 보여 드리겠습니다. 제품을 하나 고르고 캐러셀 만들기를 누르면 표지 A와 B, 본문 카드가 바로 나옵니다. 표지 제목은 후보 중에서 제가 고를 수 있습니다. 문구는 확인한 정보만 쓰도록 규칙을 걸어 두어서, 효능 과장이 들어가지 않습니다. 마지막으로 영상 생성용 지시문까지 함께 나오는 것을 보시겠습니다. 인터넷이 안 될 때는 이 화면 캡처로 설명하겠습니다.</details>
+<details><summary>발표 대본 · 7</summary>지금 공식 계정 최근 49개 게시물에 이 에센스는 한 번도 나오지 않습니다. 시안대로 2주를 운영하면 일곱 번 나옵니다. 다만 이건 계획 기준이고, 실제로 올려서 얻은 결과는 아직 없습니다.</details>
+<details><summary>발표 대본 · 8</summary>같은 방식으로 제 계정에 A/B 영상을 올려 본 적이 있습니다. 117 대 92로 차이는 났지만, 올린 시간과 길이까지 달라서 무엇 때문인지 말할 수 없었습니다. 그래서 허스텔러 시안은 첫 2초 자막만 다르게 만들었습니다. 리뷰 비율도 키워드로 센 값이라 흐름으로 봐 주시면 됩니다.</details>
+<details><summary>발표 대본 · 9</summary>세 결정 모두 같은 리뷰 데이터에서 두 안을 견줘 골랐습니다. 가장 중요한 건 메시지입니다. 가격이 약 3배인 제품이 가성비로 싸우면 지기 때문에, 허스텔러가 가장 높은 속건조 해결을 앞세웠습니다.</details>
+<details><summary>발표 대본 · 10</summary>혼자 한 작업입니다. 무엇을 셀지, 누구를 대표로 할지, 어떤 표현을 뺄지는 제가 정했습니다. 수집과 장면 생성, 이미지 렌더링은 도구에 맡겼습니다.</details>
+<details><summary>발표 대본 · 11</summary>아직 손대지 못한 단계 중 효과가 가장 클 곳은 구매입니다. 비싼데 안 맞으면 어쩌나 하는 망설임은 써 볼 기회로 줄일 수 있다고 봅니다. 써 본 사람의 말로, 처음 써 볼 사람을 만드는 것이 이 기획의 한 줄입니다. 감사합니다.</details>
+</div>
+</div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const notes=[...document.querySelectorAll('.scripts details')];
+let i=0;
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+  notes.forEach((d,k)=>d.classList.toggle('on',k===i));
+  document.getElementById('count').textContent=(i+1)+' / '+slides.length;}
+document.getElementById('prev').onclick=()=>show(i-1);
+document.getElementById('next').onclick=()=>show(i+1);
+document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('summary'))return;
+  if(e.key==='ArrowRight'||e.key==='PageDown')show(i+1);
+  if(e.key==='ArrowLeft'||e.key==='PageUp')show(i-1);});
+show(0);
+</script>
+
+</body></html>
