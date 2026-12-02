@@ -1,0 +1,421 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>휩드 콘텐츠 AI 크루</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: one reading column of stacked bands; the agent pipeline is the one interactive centrepiece. */
+:root{
+  --bg:#FAF8FB; --surface:#FFFFFF; --ink:#221E28; --muted:#6B6475; --line:#E7E1EC;
+  --whip:#A8467A; --whip-soft:#F6E6EF; --leaf:#2F7D6B; --leaf-soft:#E2F1EC; --gate:#3B5BA9; --gate-soft:#E5EBF8;
+  --f-display:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-body:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#17141B; --surface:#201C25; --ink:#F1ECF4; --muted:#ABA2B5; --line:#352F3C;
+  --whip:#E58AB8; --whip-soft:#3A2331; --leaf:#6CC7AF; --leaf-soft:#1E3530; --gate:#93AEF0; --gate-soft:#232D45; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17141B; --surface:#201C25; --ink:#F1ECF4; --muted:#ABA2B5; --line:#352F3C;
+  --whip:#E58AB8; --whip-soft:#3A2331; --leaf:#6CC7AF; --leaf-soft:#1E3530; --gate:#93AEF0; --gate-soft:#232D45; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin:0 auto;padding-block:40px 64px;display:flex;flex-direction:column;gap:56px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.3}
+h1{font-size:clamp(28px,5vw,42px);font-weight:700;letter-spacing:-.01em}
+h2{font-size:22px;font-weight:700}
+h3{font-size:16px;font-weight:600}
+p{margin:0}
+.eyebrow{font-family:var(--f-display);font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--whip)}
+.lead{color:var(--muted);max-width:62ch}
+.sec{display:flex;flex-direction:column;gap:18px}
+.sec-head{display:flex;flex-direction:column;gap:6px}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font-size:12px;font-weight:500;padding:2px 10px;border-radius:999px;background:var(--whip-soft);color:var(--whip)}
+.pill.leaf{background:var(--leaf-soft);color:var(--leaf)}
+.pill.gate{background:var(--gate-soft);color:var(--gate)}
+
+/* hero */
+.hero{display:flex;flex-direction:column;gap:20px}
+.hero .msg{font-family:var(--f-display);font-size:18px;font-weight:500;border-left:3px solid var(--whip);padding-left:14px;max-width:60ch}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-block:1px solid var(--line)}
+.stat{padding:14px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat b{font-family:var(--f-display);font-size:22px;font-weight:700}
+.stat span{font-size:12px;color:var(--muted)}
+
+/* persona */
+.persona{display:grid;grid-template-columns:220px 1fr;gap:24px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.avatar{display:flex;flex-direction:column;gap:8px}
+.avatar .who{font-family:var(--f-display);font-size:20px;font-weight:700}
+.avatar .need{font-size:14px;color:var(--whip);font-weight:500}
+.traits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;margin:0}
+.traits div{min-width:0}
+.traits dt{font-size:12px;color:var(--muted)}
+.traits dd{margin:0;font-size:14px}
+
+.subs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.sub{border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px;background:var(--surface);min-width:0}
+.sub-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.share{font-size:12px;color:var(--muted)}
+.sub .who{font-family:var(--f-display);font-size:17px;font-weight:700}
+.sub .need{font-size:14px;color:var(--muted)}
+.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;margin:0}
+.mini div{min-width:0}
+.mini dt{font-size:12px;color:var(--muted)}
+.mini dd{margin:0;font-size:14px}
+.warn{font-size:13px;color:var(--whip);border-top:1px solid var(--line);padding-top:8px}
+.neg{font-size:14px;color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:10px 14px;display:flex;gap:12px;flex-wrap:wrap}
+.neg b{color:var(--ink);font-family:var(--f-display)}
+.extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.extra{display:flex;flex-direction:column;gap:10px;min-width:0}
+.flow{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.flow li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;font-size:14px;padding:8px 12px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.flow b{font-family:var(--f-display);font-size:13px;color:var(--whip)}
+@media (max-width:760px){.subs,.mini,.extras{grid-template-columns:1fr}}
+
+/* content mix */
+.mix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pillar{border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px;background:var(--surface);min-width:0}
+.slots{display:flex;gap:8px;flex-wrap:wrap}
+.slot{width:54px;height:68px;border-radius:8px;display:flex;align-items:flex-end;justify-content:center;font-size:11px;padding-bottom:6px;font-weight:500}
+.slot.card{background:var(--whip-soft);color:var(--whip);border:1px solid color-mix(in srgb,var(--whip) 30%,transparent)}
+.slot.reel{width:40px;height:68px;background:var(--leaf-soft);color:var(--leaf);border:1px solid color-mix(in srgb,var(--leaf) 30%,transparent)}
+.pillar ul{margin:0;padding-left:18px;font-size:14px;color:var(--muted)}
+.tone{display:grid;grid-template-columns:1fr 3fr 1fr;border-radius:10px;overflow:hidden;font-size:13px;border:1px solid var(--line)}
+.tone div{padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.tone div:nth-child(odd){background:var(--whip-soft)}
+.tone div:nth-child(2){background:var(--surface)}
+.tone b{font-family:var(--f-display);font-size:13px}
+.tone span{color:var(--muted)}
+
+/* pipeline */
+.pipe{display:flex;flex-direction:column;gap:12px}
+.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;position:relative}
+.node{position:relative;text-align:left;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-width:0}
+.node:hover{border-color:var(--whip)}
+.node:focus-visible{outline:2px solid var(--whip);outline-offset:2px}
+.node[aria-pressed="true"]{border-color:var(--whip);box-shadow:0 0 0 2px var(--whip-soft)}
+.node b{font-family:var(--f-display);font-size:15px}
+.node span{font-size:12px;color:var(--muted)}
+.node.gate{background:var(--gate-soft);border-color:color-mix(in srgb,var(--gate) 45%,transparent)}
+.node.gate span{color:var(--gate)}
+.row .node:not(:last-child)::after{content:"";position:absolute;right:-22px;top:50%;width:16px;height:2px;background:var(--muted);opacity:.5}
+.row .node:not(:last-child)::before{content:"";position:absolute;right:-24px;top:calc(50% - 4px);border:5px solid transparent;border-left-color:var(--muted);opacity:.5}
+.turn{font-size:12px;color:var(--muted);text-align:center}
+.detail{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--whip);border-radius:10px;padding:16px 18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.detail h3{grid-column:1/-1}
+.detail dt{font-size:12px;color:var(--muted)}
+.detail dd{margin:0;font-size:14px}
+.legend{font-size:12px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+
+/* schedule */
+.week{display:flex;flex-direction:column;gap:8px}
+.day{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:center}
+.day>b{font-family:var(--f-display)}
+.bar{background:var(--whip-soft);border-radius:8px;padding:8px 12px;font-size:13px;min-width:0;display:flex;justify-content:space-between;gap:12px}
+.bar span:last-child{font-family:var(--f-mono);color:var(--whip);white-space:nowrap}
+
+/* competitors */
+.comp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.group{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:10px;min-width:0}
+.group .why{font-size:13px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;padding:4px 10px;border-radius:8px;border:1px solid var(--line)}
+.chip.us{border-color:var(--whip);color:var(--whip);font-weight:500}
+.cand{font-size:13px;color:var(--muted)}
+.opps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:o}
+.opp{padding-top:12px;border-top:2px solid var(--leaf);display:flex;flex-direction:column;gap:4px;min-width:0}
+.opp b{font-family:var(--f-display)}
+.opp span{font-size:14px;color:var(--muted)}
+.note{font-size:13px;color:var(--muted)}
+.note a{color:var(--whip)}
+
+/* tables */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:500}
+tr:last-child td{border-bottom:0}
+td.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.phase{padding:16px;display:flex;flex-direction:column;gap:6px;background:var(--surface);min-width:0}
+.phase+.phase{border-left:1px solid var(--line)}
+.phase .when{font-family:var(--f-mono);font-size:12px;color:var(--whip)}
+.phase ul{margin:0;padding-left:18px;font-size:14px}
+.later{display:flex;gap:12px;flex-wrap:wrap;font-size:14px}
+.later div{flex:1 1 200px;border-left:2px solid var(--line);padding-left:12px}
+.later b{font-family:var(--f-display);display:block}
+
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.kpi-col{display:flex;flex-direction:column;gap:8px;min-width:0}
+.kpi{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.kpi span:last-child{color:var(--muted);text-align:right}
+
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+footer a{color:var(--whip)}
+
+@media (max-width:760px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat+.stat{border-left:0}
+  .stat{border-bottom:1px solid var(--line)}
+  .persona,.mix,.comp,.opps,.kpis,.road{grid-template-columns:1fr}
+  .phase+.phase{border-left:0;border-top:1px solid var(--line)}
+  .traits{grid-template-columns:1fr}
+  .row{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .row .node::after,.row .node::before{display:none}
+  .detail{grid-template-columns:1fr}
+  .tone{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:no-preference){.node{transition:border-color .15s,box-shadow .15s}}
+</style>
+
+<div class="wrap">
+
+  <header class="hero">
+    <span class="eyebrow">WHIPPED · 콘텐츠 AI 크루 구축 계획</span>
+    <h1>마케터 1명과 AI 6명으로<br>휩드 인스타그램을 매주 5개씩</h1>
+    <p class="msg">바쁜 날에도 팩 클렌저 하나로, 모공·각질을 간단하지만 제대로.</p>
+    <div class="stats">
+      <div class="stat"><b>6명</b><span>AI 에이전트</span></div>
+      <div class="stat"><b class="num">3 + 2</b><span>주간 카드뉴스 + 릴스</span></div>
+      <div class="stat"><b>3~4시간</b><span>하루 운영 시간</span></div>
+      <div class="stat"><b>약 $40</b><span>월 구독료 (Claude + ChatGPT)</span></div>
+      <div class="stat"><b>3주</b><span>포트폴리오 완성</span></div>
+    </div>
+  </header>
+
+  <section class="sec">
+    <div class="sec-head"><span class="eyebrow">타겟</span><h2>메인 1명, 서브 2명</h2>
+      <p class="lead">콘텐츠마다 대상은 한 명만 정합니다. 지수가 한 주 5개 중 3.5~4개를 맡아요.</p></div>
+    <div class="persona">
+      <div class="avatar">
+        <div class="who">지수, 28세</div>
+        <div class="need">"간단하지만 제대로 관리하고 싶다"</div>
+        <div class="chips"><span class="pill">모공</span><span class="pill">각질</span><span class="pill leaf">비건 확인</span></div>
+      </div>
+      <dl class="traits">
+        <div><dt>나이·직업</dt><dd>25~32세 직장인 여성</dd></div>
+        <div><dt>라이프스타일</dt><dd>아침엔 시간이 없고 퇴근 후엔 지쳐 있음</dd></div>
+        <div><dt>구매 기준</dt><dd>비건 여부와 전성분을 직접 확인</dd></div>
+        <div><dt>인스타 행동</dt><dd>저장 위주, 짧고 실용적인 정보 선호</dd></div>
+        <div><dt>메인 제품 (80%)</dt><dd>비건 휘핑 팩클렌저 130g</dd></div>
+        <div><dt>서브 (20%)</dt><dd>나머지 라인업을 루틴 앞뒤 단계로 연결</dd></div>
+      </dl>
+    </div>
+    <div class="subs">
+      <div class="sub">
+        <div class="sub-top"><span class="pill leaf">서브 · 릴스</span><span class="share">주 1개</span></div>
+        <div class="who">가은, 23세</div>
+        <div class="need">"써보는 재미가 있는 제품"</div>
+        <dl class="mini">
+          <div><dt>유형</dt><dd>트렌드형 사회초년생</dd></div>
+          <div><dt>발견 경로</dt><dd>릴스, 틱톡, 친구 태그</dd></div>
+          <div><dt>구매 기준</dt><dd>텍스처·향의 재미, 올영 세일</dd></div>
+          <div><dt>맞는 콘텐츠</dt><dd>거품 ASMR, 향 5종 비교 릴스</dd></div>
+        </dl>
+      </div>
+      <div class="sub">
+        <div class="sub-top"><span class="pill gate">서브 · 성분</span><span class="share">격주 1개</span></div>
+        <div class="who">민서, 31세</div>
+        <div class="need">"순하고 근거 있는 제품"</div>
+        <dl class="mini">
+          <div><dt>유형</dt><dd>성분 깐깐형 민감 피부</dd></div>
+          <div><dt>발견 경로</dt><dd>성분 분석 계정, 전성분 표</dd></div>
+          <div><dt>구매 기준</dt><dd>비건 인증, 저자극, 전성분</dd></div>
+          <div><dt>맞는 콘텐츠</dt><dd>성분 풀이 카드뉴스</dd></div>
+        </dl>
+        <p class="warn">트러블 개선·진정 효과 표현 금지. 비건 인증 기관을 확인하기 전에는 제작을 보류합니다.</p>
+      </div>
+    </div>
+    <p class="neg"><b>타겟이 아닌 사람</b>10단계 스킨케어를 즐기는 루틴 마니아. 단계를 늘리라고 권하는 콘텐츠는 만들지 않아요.</p>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="eyebrow">콘텐츠 믹스</span><h2>한 주에 5개: 카드뉴스 3개, 릴스 2개</h2>
+      <p class="lead">릴스는 휘핑 거품 텍스처를 손과 제품만으로 찍어 보여줍니다. 매일 저녁 9시에 발행해요.</p></div>
+    <div class="mix">
+      <div class="pillar">
+        <h3>루틴·사용법 (How-to) <span class="pill">저장 유도</span></h3>
+        <div class="slots"><div class="slot card">카드</div><div class="slot card">카드</div><div class="slot reel">릴스</div></div>
+        <ul><li>카드 → 지수: 퇴근 후 5분, 팩 클렌저로 모공 루틴 3단계</li><li>릴스 → 가은: 팩도 하고 세안도, 휘핑 거품으로 두 가지 쓰는 법</li></ul>
+        <p class="note">훅: 숫자형 · [상황] + [숫자] + [결과]</p>
+      </div>
+      <div class="pillar">
+        <h3>피부 고민 해결 (공감형) <span class="pill leaf">댓글·공유</span></h3>
+        <div class="slots"><div class="slot card">카드</div><div class="slot reel">릴스</div></div>
+        <ul><li>카드 → 지수 (격주로 민서용 성분 풀이): 세수했는데 코가 까끌? 각질 신호예요</li><li>릴스 → 지수: 야근한 날 세안 3단계 다 못 하겠더라</li></ul>
+        <p class="note">훅: 공감 고백형 · [솔직한 고백] + [나만의 해결]</p>
+      </div>
+    </div>
+    <div class="tone" aria-label="장별 톤 구조">
+      <div><b>훅 · 1~2장</b><span>친근한 언니 말투</span></div>
+      <div><b>본문 · 3~7장</b><span>깔끔한 정보형 · STEP 1. 마른 얼굴에 도톰하게</span></div>
+      <div><b>CTA · 마지막</b><span>저장해두고 오늘 밤 해봐요</span></div>
+    </div>
+    <div class="extras">
+      <div class="extra">
+        <h3>팩 클렌저 다음 단계 (서브 20%)</h3>
+        <ol class="flow">
+          <li><b>저녁</b><span>팩 클렌저(팩) → 팩 미스트 → 수플레 크림</span></li>
+          <li><b>아침</b><span>팩 클렌저(클렌저) → 팩 미스트 → 톤업 선크림</span></li>
+          <li><b>샤워 후</b><span>바디버터 · 가은의 향 매칭 콘텐츠</span></li>
+        </ol>
+        <p class="note">서브 제품은 한 콘텐츠에 1개만 넣어요. 정식 명칭은 공식몰에서 확인이 필요해요.</p>
+      </div>
+      <div class="extra">
+        <h3>11~12월 시즌 콘텐츠</h3>
+        <ol class="flow">
+          <li><b>카드 · 지수</b><span>찬바람 불면 코가 까끌? 겨울 각질 루틴</span></li>
+          <li><b>릴스 · 지수</b><span>연말 모임 전날, 퇴근 후 5분 팩 루틴</span></li>
+          <li><b>릴스 · 가은</b><span>향으로 고르는 연말 선물, 팩 클렌저 5종</span></li>
+        </ol>
+        <p class="note">해시태그는 큰 태그 2 + 중간 태그 4 + 작은 태그 4개로 구성해요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="eyebrow">에이전트 팀</span><h2>사람은 두 번만 승인하고, 나머지는 AI가 처리합니다</h2>
+      <p class="lead">각 단계를 누르면 입력, 하는 일, 결과물을 볼 수 있어요. 검수관이 문제를 찾으면 카피라이터나 디자이너에게 되돌립니다.</p></div>
+    <div class="pipe">
+      <div class="row">
+        <button class="node" data-k="analyst" aria-pressed="false"><b>경쟁사 분석가</b><span>Claude · 브랜드 7곳</span></button>
+        <button class="node" data-k="research" aria-pressed="true"><b>리서처</b><span>Claude · 소재 10개</span></button>
+        <button class="node" data-k="plan" aria-pressed="false"><b>기획자</b><span>Claude · 기획안 5개</span></button>
+        <button class="node gate" data-k="gate1" aria-pressed="false"><b>주제 승인</b><span>마케터 · 월요일</span></button>
+      </div>
+      <p class="turn">↓ 승인된 주제 5개</p>
+      <div class="row">
+        <button class="node" data-k="copy" aria-pressed="false"><b>카피라이터</b><span>Claude · 카피·자막</span></button>
+        <button class="node" data-k="design" aria-pressed="false"><b>디자이너</b><span>ChatGPT · Canva</span></button>
+        <button class="node" data-k="review" aria-pressed="false"><b>검수관</b><span>Claude · 체크리스트</span></button>
+        <button class="node gate" data-k="gate2" aria-pressed="false"><b>최종 승인·발행</b><span>마케터 · 목요일</span></button>
+      </div>
+      <div class="detail" id="detail" aria-live="polite"></div>
+      <div class="legend"><span><span class="pill gate">파란색</span> 사람이 판단하는 지점</span><span>에이전트끼리는 마케터가 결과물을 복사해 넘깁니다 (수동 릴레이)</span></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="eyebrow">주간 운영</span><h2>한 주 약 15시간</h2></div>
+    <div class="week">
+      <div class="day"><b>월</b><div class="bar" style="width:75%"><span>경쟁사 요약 · 소재 10개 · 기획안 5개 · 주제 승인</span><span>3h</span></div></div>
+      <div class="day"><b>화</b><div class="bar" style="width:100%"><span>카피·자막 5개 · 카드 디자인 2개 · 릴스 2개 촬영</span><span>4h</span></div></div>
+      <div class="day"><b>수</b><div class="bar" style="width:100%"><span>카드 디자인 1개 · 릴스 편집·커버 · 검수</span><span>4h</span></div></div>
+      <div class="day"><b>목</b><div class="bar" style="width:50%"><span>최종 승인 · 예약 발행</span><span>2h</span></div></div>
+      <div class="day"><b>금</b><div class="bar" style="width:50%"><span>성과 기록 · 프롬프트 개선</span><span>2h</span></div></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="eyebrow">경쟁사 관찰</span><h2>팩클렌저 원조인 휩드, 따라오는 브랜드를 매주 봅니다</h2>
+      <p class="lead">ELLE 보도에 따르면 팩클렌저는 휩드가 처음 선보인 카테고리이고, 올리브영 클렌징 카테고리 검색량은 전년 대비 약 1,700% 올랐어요.</p></div>
+    <div class="comp">
+      <div class="group"><h3>팩클렌저 직접 경쟁</h3><p class="why">같은 카테고리의 제품·훅·가격</p>
+        <div class="chips"><span class="chip us">휩드</span><span class="chip">풀리</span><span class="chip">한율</span><span class="chip">아렌시아</span></div></div>
+      <div class="group"><h3>비건 메시지</h3><p class="why">비건을 어떻게 말하는지</p>
+        <div class="chips"><span class="chip">아로마티카</span><span class="chip">멜릭서</span></div></div>
+      <div class="group"><h3>모공 클렌징</h3><p class="why">같은 고민을 푸는 포맷</p>
+        <div class="chips"><span class="chip">마녀공장</span><span class="chip">아누아</span></div></div>
+    </div>
+    <p class="cand">신규 발굴 후보 (매달 1곳 추가): 비플레인 · 바닐라코 · 아이소이 · 티르티르</p>
+    <h3>휩드의 기회 영역 (가설)</h3>
+    <div class="opps">
+      <div class="opp"><b>시간 절약</b><span>오일형 경쟁사는 '더 깨끗하게', 휩드는 '팩까지 한 번에'</span></div>
+      <div class="opp"><b>가벼운 비건</b><span>가치 선언보다 편한 루틴 안에 비건을 자연스럽게</span></div>
+      <div class="opp"><b>감각적인 사용감</b><span>휘핑 거품과 향 5종은 오일·폼에 없는 비주얼 소재</span></div>
+    </div>
+    <p class="note">기록 항목: 반응 좋은 게시물(평균 2배 이상) · 신제품 · 프로모션·올영세일 · 리뷰 새 키워드 · 협업. 뉴스와 세일은 자동 검색, 인스타와 리뷰는 직접 캡처. 출처: <a href="https://www.elle.co.kr/article/1892830" target="_blank" rel="noopener">ELLE, 2025-12-03</a></p>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="eyebrow">도구와 예산</span><h2>유료 구독 2개, 나머지는 무료</h2></div>
+    <div class="tbl"><table>
+      <thead><tr><th>도구</th><th>용도</th><th>요금제</th><th class="r">월 비용 (약)</th></tr></thead>
+      <tbody>
+        <tr><td>Claude</td><td>경쟁사 분석가 · 리서처 · 기획자 · 카피라이터 · 검수관</td><td>Pro</td><td class="r">$20</td></tr>
+        <tr><td>ChatGPT</td><td>디자이너 (이미지 생성)</td><td>Plus</td><td class="r">$20</td></tr>
+        <tr><td>Canva</td><td>실제 제품 사진 합성, 텍스트 마감</td><td>무료</td><td class="r">0</td></tr>
+        <tr><td>CapCut</td><td>릴스 편집</td><td>무료</td><td class="r">0</td></tr>
+        <tr><td>노션</td><td>캘린더 · 가이드 · 성과 · 경쟁사 로그</td><td>무료</td><td class="r">0</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">요금은 기억에 의존한 대략적인 값이라 구독 전에 확인이 필요해요.</p>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="eyebrow">로드맵</span><h2>3주 안에 실제 데이터가 담긴 포트폴리오</h2></div>
+    <div class="road">
+      <div class="phase"><span class="when">1주차 · 11/12–11/18</span><h3>준비</h3>
+        <ul><li>계정 이름, 크리에이터 계정 전환</li><li>팩트 시트 빈칸 채우기</li><li>프로젝트 6개 + 노션 세팅</li><li>경쟁사 분석가 첫 실행</li></ul></div>
+      <div class="phase"><span class="when">2주차 · 11/19–11/25</span><h3>제작·발행</h3>
+        <ul><li>카드뉴스 3개 + 릴스 2개</li><li>테스트 계정에 저녁 9시 발행</li></ul></div>
+      <div class="phase"><span class="when">3주차 · 11/26–12/2</span><h3>성과 정리</h3>
+        <ul><li>게시물별 7일 데이터 기록</li><li>회고, PDF 포트폴리오 마감</li></ul></div>
+    </div>
+    <div class="later">
+      <div><b>입사 후 30일</b>실제 가이드로 프롬프트 교체, 주 3개로 시작</div>
+      <div><b>60일</b>주 5개 발행, 성과 분석 강화</div>
+      <div><b>90일</b>잘된 포맷 템플릿화, 일부 자동화</div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="eyebrow">KPI</span><h2>신규 계정이라 절대 숫자보다 비율로 봅니다</h2></div>
+    <div class="kpis">
+      <div class="kpi-col"><h3>반응</h3>
+        <div class="kpi"><span>저장률 (저장 ÷ 도달)</span><span>How-to가 더 높을 것</span></div>
+        <div class="kpi"><span>공유·댓글률</span><span>공감형이 더 높을 것</span></div>
+        <div class="kpi"><span>비팔로워 도달 비중</span><span>릴스가 더 높을 것</span></div>
+        <div class="kpi"><span>릴스 평균 시청 시간</span><span>다음 릴스 길이·훅에 반영</span></div>
+      </div>
+      <div class="kpi-col"><h3>운영</h3>
+        <div class="kpi"><span>카드 1개 제작 시간</span><span class="num">3h → 2h 이하</span></div>
+        <div class="kpi"><span>1차 검수 통과율</span><span>주차마다 상승</span></div>
+        <div class="kpi"><span>발행 준수율</span><span class="num">100%</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="eyebrow">지키는 원칙</span><h2>리스크와 대응</h2></div>
+    <div class="tbl"><table>
+      <thead><tr><th>리스크</th><th>대응</th></tr></thead>
+      <tbody>
+        <tr><td>AI 이미지의 제품 왜곡, 한글 깨짐</td><td>제품은 실제 사진만 합성, 텍스트는 Canva에서 마감</td></tr>
+        <tr><td>광고 심의 위반 표현 (치료, 재생, 완벽 제거)</td><td>검수관 금지어 리스트 + 마케터 최종 확인</td></tr>
+        <tr><td>없는 제품 정보를 지어냄</td><td>팩트 시트에 있는 정보만 사용, 모르면 [확인 필요]</td></tr>
+        <tr><td>휩드 공식 계정으로 오인</td><td>프로필에 포트폴리오용 개인 작업이라고 명시</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <footer>전체 내용과 에이전트 프롬프트는 <a href="https://claude.ai/artifact/3GRuR4mquryg5vUagzvDyE" target="_blank" rel="noopener">휩드 콘텐츠 AI 에이전트 팀 구축 계획서</a>에 있어요. 작성 기준일 2026-11-11.</footer>
+</div>
+
+<script>
+const D={
+  analyst:["경쟁사 분석가","자동 검색 요약(뉴스·세일·협업) + 인스타·올리브영 리뷰 캡처","브랜드 7곳을 5가지 유형으로 분류하고 휩드에 주는 시사점 정리","주간 관찰 로그 + 5줄 요약, 매달 첫 주 월간 리포트"],
+  research:["리서처","경쟁 브랜드 게시물, 올리브영·자사몰 리뷰, 틱톡 트렌드","리뷰 속 고민 키워드 추출, 반응 좋은 포맷 분석 (문구는 베끼지 않음)","주간 소재 10개 (소재 / 근거 / 연결 제품 / 추천 기둥)"],
+  plan:["기획자","소재 10개 + 브랜드 가이드","카드 3개·릴스 2개 선정, 제품 비율 8:2, 사용법은 팩트 시트대로","카드 장별 구성안 6~8장, 릴스 샷리스트"],
+  gate1:["주제 승인 (마케터)","기획안 5개","이번 주 발행할 주제와 방향을 최종 결정","확정된 주제 5개"],
+  copy:["카피라이터","기획안 + 톤 가이드","훅 후보 3개, 장별 카피(25자 안팎), 릴스 자막(15자 안팎)","카피 표, 캡션, 해시태그 10개 내외"],
+  design:["디자이너","확정 카피 + 비주얼 가이드","파스텔·거품 무드 배경 생성, 제품은 그리지 않음, 릴스 커버 제작","4:5 카드 6~8장, 9:16 릴스 커버"],
+  review:["검수관","완성 카드·자막·캡션","톤, 금지 표현, 팩트 시트 일치, 오탈자, 이미지 속 한글 확인","승인 또는 수정 요청 (되돌릴 단계 지정)"],
+  gate2:["최종 승인·발행 (마케터)","검수 통과 콘텐츠","최종 확인 후 캡션·해시태그 확정","저녁 9시 예약 발행"]
+};
+const box=document.getElementById('detail');
+function show(k){
+  const [t,i,w,o]=D[k];
+  box.innerHTML='<h3>'+t+'</h3><dl><dt>입력</dt><dd>'+i+'</dd></dl><dl><dt>하는 일</dt><dd>'+w+'</dd></dl><dl><dt>결과물</dt><dd>'+o+'</dd></dl>';
+  document.querySelectorAll('.node').forEach(n=>n.setAttribute('aria-pressed',n.dataset.k===k?'true':'false'));
+}
+document.querySelectorAll('.node').forEach(n=>n.addEventListener('click',()=>show(n.dataset.k)));
+show('research');
+</script>
+
+</body></html>
