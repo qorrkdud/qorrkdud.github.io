@@ -14,6 +14,16 @@ Claude Code로 리서치·문구·이미지 제작을 자동화하고, 리뷰·�
 
 ---
 
+## 브랜드별 상세 포트폴리오
+
+| 브랜드 | 포트폴리오 |
+|---|---|
+| 🌿 아비브 | [AI 콘텐츠 크리에이터 포트폴리오](https://qorrkdud.github.io/works/abib/portfolio.html) |
+| 🧃 허스텔러 | [마케팅 인턴 포트폴리오](https://qorrkdud.github.io/works/hersteller/site/index.html) |
+| 🫧 휩드 | [콘텐츠 마케터 포트폴리오](https://qorrkdud.github.io/works/whipped/portfolio.html) |
+| 💧 메노킨 | [국내마케팅 인턴 포트폴리오](https://qorrkdud.github.io/works/claude/menokin-portfolio/index.html) |
+| 🔢 넘버즈인 | [AI 광고 영상 제작 포트폴리오](https://qorrkdud.github.io/works/numbuzin/portfolio.html) |
+
 ## 한눈에 보기
 
 | 카드뉴스 자동 생성 봇 | 아비브 캐러셀 자동화 | 허스텔러 캐러셀 |
