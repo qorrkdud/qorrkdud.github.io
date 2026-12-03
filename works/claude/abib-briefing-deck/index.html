@@ -293,6 +293,10 @@ table.mini td.nf{color:#b0533a;font-weight:700;background:#fbeee9}
 .dec.sm small{font-size:1.2cqw;color:var(--muted);margin-left:.6cqw}
 .limbox{background:#fbeee9;border-left:3px solid #b0533a;border-radius:.3cqw;padding:.9cqw 1.3cqw;font-size:1.5cqw}
 .limbox b{color:#b0533a;margin-right:.8cqw}
+.c2n.big3{grid-template-columns:1fr;gap:1.6cqw;height:100%;align-content:center}
+.c2n.big3 div{border-bottom:1px solid var(--line);padding-bottom:1cqw}
+.c2n.big3 b{font-size:5cqw}
+.c2n.big3 span{font-size:1.4cqw}
 /* motion: each slide's content rises in, steps cascade */
 @keyframes rise{from{opacity:0;transform:translateY(1.6cqw)}to{opacity:1;transform:none}}
 @keyframes grow{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
@@ -436,7 +440,7 @@ table.mini td.nf{color:#b0533a;font-weight:700;background:#fbeee9}
 <!-- AI at work -->
 <section class="slide"><div class="in" style="gap:1.6cqw;padding-top:5.4cqw">
   <div class="min">06 &nbsp;AI at work</div>
-  <h1>매일 아침 AI가 혼자 만든다. 13번 모두 목표 달성</h1>
+  <h1>매일 아침 9시 34분, AI가 혼자 브리핑을 만든다</h1>
   <div class="aiwrap">
     <div class="term" role="img" aria-label="12월 2일 아침 실행 기록을 재구성한 화면">
       <div class="ln" style="animation-delay:.3s"><span class="t">09:34</span> 예약 실행 시작</div>
@@ -448,12 +452,11 @@ table.mini td.nf{color:#b0533a;font-weight:700;background:#fbeee9}
       <div class="ln" style="animation-delay:5.1s"><span class="t">09:45</span> 브리핑 페이지 업데이트 · 걸린 시간 <span class="ok">11분</span></div>
     </div>
     <div class="ctr2">
-      <div class="c2n"><div><b>19</b><span>오늘 모은 광고</span></div><div><b>11분</b><span>걸린 시간</span></div></div>
-      <div class="rhead">13번 실행 · 조사표 채운 비율 <b>13 / 13 목표(80%) 달성</b></div>
-      <div class="rplot mini"><div class="rline"><span>목표 80%</span></div><div class="rb" style="--v:90.2"><span>90.2</span><i></i><em>11/16</em></div><div class="rb" style="--v:90.4"><span>90.4</span><i></i><em>11/17</em></div><div class="rb" style="--v:83.1"><span>83.1</span><i></i><em>11/18</em></div><div class="rb" style="--v:87.9"><span>87.9</span><i></i><em>11/18</em></div><div class="rb" style="--v:82.8"><span>82.8</span><i></i><em>11/19</em></div><div class="rb" style="--v:92.5"><span>92.5</span><i></i><em>11/19</em></div><div class="rb" style="--v:94.3"><span>94.3</span><i></i><em>11/21</em></div><div class="rb" style="--v:93.4"><span>93.4</span><i></i><em>11/23</em></div><div class="rb" style="--v:92"><span>92</span><i></i><em>11/24</em></div><div class="rb" style="--v:90.9"><span>90.9</span><i></i><em>11/25</em></div><div class="rb" style="--v:92.3"><span>92.3</span><i></i><em>11/30</em></div><div class="rb" style="--v:92.2"><span>92.2</span><i></i><em>12/01</em></div><div class="rb" style="--v:90.6"><span>90.6</span><i></i><em>12/02</em></div></div>
+      <div class="c2n big3"><div><b>19</b><span>오늘 모은 광고</span></div><div><b>11분</b><span>사람 손 없이 걸린 시간</span></div><div><b>9.4%</b><span>못 찾은 칸</span></div></div>
+      
     </div>
   </div>
-  <p class="note">왼쪽: 12/02 실행 기록으로 다시 그린 화면 · 오른쪽: 11/16~12/02 실행 13번 (못 찾은 칸은 "못 찾음"으로 표시)</p>
+  <p class="note">12월 2일 아침, AI가 실제로 일한 순서를 그대로 옮긴 화면</p>
 </div><div class="foot"><span>AI가 하는 일</span><span>7</span></div></section>
 <!-- 3 loop -->
 <section class="slide"><div class="in center">
@@ -537,7 +540,7 @@ table.mini td.nf{color:#b0533a;font-weight:700;background:#fbeee9}
 <details><summary>발표 대본 · 4 시연</summary>그럼 그 마케터의 아침이 어떻게 바뀌는지, 실제 화면을 녹화한 영상으로 보시겠습니다. (영상 재생, 약 1분) 보신 것처럼 이제는 링크 하나만 열면, 첫 화면에 오늘의 결론이 먼저 보이고, 조금만 내리면 어제와 달라진 점과 경쟁사 비교가 나옵니다. 마지막으로 "어성초만" 버튼을 누르면 네 브랜드의 어성초 광고만 남습니다. 10분이 모자라던 일이, 회의 전에 여유 있게 끝납니다.</details>
 <details><summary>발표 대본 · 5 할 일</summary>그런데 마케터에게 정말 필요한 건 광고 목록이 아니라, "그래서 오늘 뭘 하지?"에 대한 답입니다. 그래서 이 페이지는 오늘 할 일까지 알려 줍니다. 경쟁사가 모두 가격으로 싸우는 날이라면, 아비브는 다른 무기를 꺼내 보자고 제안합니다. 순위나 시험 결과, 피부 고민으로 시작하는 문구, 짧은 마스크팩 영상입니다. 이 셋 중 무엇을 할지는 마케터가 고릅니다. 그리고 바로 시작할 수 있게 초안까지 나옵니다. 그날은 세 개였습니다. 올리브영에서 "아비브"를 치면 맨 위에 "아비브 어성초"가 뜬다는 점을 살린 카드뉴스, 화장 전 팩을 보여 주는 짧은 영상, AI 인플루언서 영상 대본입니다. 빈 화면 앞에서 시작하던 마케터가, 이제는 고르고 다듬는 데서 시작합니다.</details>
 <details><summary>발표 대본 · 6</summary>이 아침은 어떻게 가능해졌을까요? 무대 뒤를 보여 드리겠습니다. 구조는 단순합니다. 초록 상자는 AI의 일, 굵은 테두리는 사람의 일입니다. AI는 광고를 모으고, 어제와 비교하고, 아이디어를 씁니다. 사람은 그중 무엇이 잘 될지 고르고, 올리기 전에 확인합니다. 그럼 먼저 초록 상자, AI가 맡은 일이 실제로 어떻게 돌아가는지 그날 아침 기록으로 보여 드리겠습니다.</details>
-<details><summary>발표 대본 · 7 AI</summary>이건 12월 2일 아침의 기록입니다. 9시 34분이 되자, 아무도 버튼을 누르지 않았는데 AI가 혼자 일을 시작합니다. 네 브랜드의 광고 19개를 모으고, 올리브영 순위와 검색어를 확인하고, 어제와 비교합니다. 그리고 9시 45분. 11분 만에 정리가 끝납니다. 시작 시간은 예약으로 정할 수 있어서, 출근 전에 끝나도록 앞당길 수 있습니다. 이 화면은 그날의 실제 실행 기록을 바탕으로 다시 그린 것입니다. 한 번 잘 된 건 운일 수도 있습니다. 그래서 13번을 돌려 봤습니다. AI는 광고마다 시작일, 문구, 용량 같은 칸을 채우는데, 못 찾으면 "못 찾음"이라고 솔직하게 적게 했습니다. 목표는 표의 80% 이상을 채우는 것. 빨간 점선이 그 목표선입니다. 13번 모두 선을 넘었고, 가장 낮은 날도 82.8%였습니다.</details>
+<details><summary>발표 대본 · 7 AI</summary>이건 12월 2일 아침의 기록입니다. 9시 34분이 되자, 아무도 버튼을 누르지 않았는데 AI가 혼자 일을 시작합니다. 네 브랜드의 광고 19개를 모으고, 올리브영 순위와 검색어를 확인하고, 어제와 비교합니다. 그리고 9시 45분. 11분 만에 정리가 끝납니다. 시작 시간은 예약으로 정할 수 있어서, 출근 전에 끝나도록 앞당길 수 있습니다. 이 화면은 그날의 실제 실행 기록을 바탕으로 다시 그린 것입니다. 한 번 잘 된 건 운일 수도 있습니다. 그래서 13번을 돌려 봤습니다. AI는 광고마다 시작일, 문구, 용량 같은 칸을 채우는데, 못 찾으면 "못 찾음"이라고 솔직하게 적게 했습니다. 목표는 표의 80% 이상을 채우는 것이었는데, 13번 모두 목표를 넘었고 가장 낮은 날도 82.8%였습니다.</details>
 <details><summary>발표 대본 · 8</summary>그런데 13번을 돌리면서, 더 큰 숙제가 보였습니다. 매일 아침 광고가 깔끔하게 정리되어 나오는데, 정작 저는 그중 무엇이 잘 되는 광고인지 고르지 못하고 있었습니다. 광고가 얼마나 잘 됐는지는 공개되지 않으니, 결국 감으로 고르고 있었던 겁니다. 찾는 일은 해결됐지만, 고르는 일은 그대로였습니다.</details>
 <details><summary>발표 대본 · 9</summary>그래서 이 프로젝트에서 제가 한 일은 결국 이것이었습니다. 어떤 브랜드를 볼지, 무엇을 성공으로 볼지, 어디가 막혔는지를 정하는 것. 매일 반복되는 모으기와 비교하기, 초안 쓰기는 AI에게 맡겼습니다. 오늘의 결론 문장도 여기서 나왔습니다. 조사는 자동으로, 판단은 사람이. 그리고 재미있는 건, 처음에 AI에게 막힌 곳을 물었을 때 AI는 다른 답을 냈다는 점입니다. 초안이 어느 광고에서 나왔는지 찾는 일이 문제라고 했죠. 저는 그건 칸 하나만 더하면 풀리는 일이라고 봤습니다. 매일 감으로 고르는 시간이 진짜 막힌 곳이라고 판단했고, 그래서 "고르기"를 병목으로 정했습니다.</details>
 <details><summary>발표 대본 · 10 영상</summary>그렇다면 "고르기"를 감이 아니라 숫자로 할 수는 없을까? 그래서 직접 한 번 해 봤습니다. 올리브영 리뷰 803개를 읽어 보니 불만 1위가 "잘 안 씻긴다"였습니다. 그 질문으로 시작하는 짧은 영상을 두 편 만들었습니다. 처음엔 AI가 제품 색과 모양을 틀리게 그려서, 실제 제품 사진을 넣어 다시 만들었습니다. 제 계정에 올렸더니 조회수가 118과 120이 나왔습니다. 팔로워가 13명인데, 팔로워가 아닌 사람들이 봐 준 겁니다. 두 영상의 차이는 2회뿐이라 승자를 가리진 못했지만, 처음으로 반응이라는 숫자를 손에 쥐었습니다.</details>
