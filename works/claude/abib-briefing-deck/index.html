@@ -310,6 +310,18 @@ table.mini td.nf{color:#b0533a;font-weight:700;background:#fbeee9}
 .prows p{margin:0;font-size:1.8cqw;line-height:1.5}
 .slide.on .prows div{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
 .slide.on .prows div:nth-child(1){animation-delay:.4s}.slide.on .prows div:nth-child(2){animation-delay:.6s}.slide.on .prows div:nth-child(3){animation-delay:.8s}
+.vplayer{display:flex;flex-direction:column;background:#111;border-radius:.4cqw;overflow:hidden;border:1px solid var(--line)}
+.vplayer .demovid{border:0;border-radius:0;aspect-ratio:16/10;width:100%;cursor:pointer;object-fit:contain;background:#111}
+.vbar{display:flex;align-items:center;gap:1cqw;padding:.6cqw 1cqw;background:#1b1b19;color:#eee;font-size:1.2cqw}
+.vbar button{font:inherit;font-size:1.4cqw;background:none;border:0;color:#fff;cursor:pointer;padding:0 .4cqw;line-height:1}
+.vbar button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.vbar input{flex:1;accent-color:#86c96f}
+.vbar span{font-variant-numeric:tabular-nums;white-space:nowrap}
+.vplayer:fullscreen{border:0;border-radius:0;justify-content:center;width:100vw;height:100vh}
+.vplayer:fullscreen .demovid{flex:1;min-height:0;aspect-ratio:auto;height:auto}
+.vplayer:fullscreen .vbar{font-size:16px;padding:10px 18px;gap:14px}
+.vplayer:fullscreen .vbar button{font-size:20px}
+.demo:has(.vplayer){grid-template-columns:1.45fr 1fr}
 /* motion: each slide's content rises in, steps cascade */
 @keyframes rise{from{opacity:0;transform:translateY(1.6cqw)}to{opacity:1;transform:none}}
 @keyframes grow{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
@@ -397,7 +409,15 @@ table.mini td.nf{color:#b0533a;font-weight:700;background:#fbeee9}
   <div class="min">03 &nbsp;Demo</div>
   <h1>링크 하나를 열면, 어제와 달라진 광고가 보인다</h1>
   <div class="demo">
-    <video class="demovid" src="media/demo_video.mp4" controls preload="metadata" playsinline aria-label="오늘의 어성초 광고 브리핑 사용 시연 영상 (59초)"></video>
+    <div class="vplayer" id="vplayer">
+      <video class="demovid" id="demovid" src="media/demo_video.mp4" preload="metadata" playsinline aria-label="오늘의 어성초 광고 브리핑 사용 시연 영상 (59초)"></video>
+      <div class="vbar">
+        <button type="button" id="vpPlay" aria-label="재생">▶</button>
+        <input type="range" id="vpSeek" min="0" max="1000" value="0" aria-label="재생 위치">
+        <span id="vpTime">0:00 / 0:59</span>
+        <button type="button" id="vpFull" aria-label="전체 화면">⛶</button>
+      </div>
+    </div>
     <div>
       <ol class="dsteps static" id="rsteps">
         <li class="on">① 오늘의 결론</li>
@@ -593,7 +613,19 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowRight'||e.key==='PageDown')show(i+1);
   if(e.key==='ArrowLeft'||e.key==='PageUp')show(i-1);});
 show(0);
-const fsBtn=document.getElementById('fs');
+(function(){
+  const box=document.getElementById('vplayer'); if(!box) return;
+  const v=document.getElementById('demovid'), pl=document.getElementById('vpPlay'), sk=document.getElementById('vpSeek'), tm=document.getElementById('vpTime'), fs=document.getElementById('vpFull');
+  const f=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+  const upd=()=>{ tm.textContent=f(v.currentTime)+' / '+f(v.duration||59); if(v.duration) sk.value=Math.round(v.currentTime/v.duration*1000); pl.textContent=v.paused?'▶':'❚❚'; pl.setAttribute('aria-label',v.paused?'재생':'일시정지'); };
+  const toggle=()=>{ v.paused?v.play().catch(()=>{}):v.pause(); };
+  pl.onclick=toggle; v.onclick=toggle;
+  ['timeupdate','play','pause','loadedmetadata','ended'].forEach(e=>v.addEventListener(e,upd));
+  sk.oninput=()=>{ if(v.duration) v.currentTime=sk.value/1000*v.duration; };
+  fs.onclick=()=>{ if(document.fullscreenElement===box){document.exitFullscreen().catch(()=>{});} else if(box.requestFullscreen){box.requestFullscreen().catch(()=>{});} };
+  box.addEventListener('keydown',e=>{ if(e.key===' '){e.preventDefault();toggle();} });
+  upd();
+})();const fsBtn=document.getElementById('fs');
 function togglePresent(){ const on=!document.documentElement.classList.contains('present');
   document.documentElement.classList.toggle('present',on);
   if(on){ const r=document.documentElement.requestFullscreen; if(r) r.call(document.documentElement).catch(()=>{}); }
@@ -601,7 +633,7 @@ function togglePresent(){ const on=!document.documentElement.classList.contains(
 fsBtn.onclick=togglePresent;
 document.addEventListener('fullscreenchange',()=>{ if(!document.fullscreenElement) document.documentElement.classList.remove('present'); });
 document.addEventListener('keydown',e=>{ if(e.key==='f'||e.key==='F') togglePresent(); if(e.key==='Escape') document.documentElement.classList.remove('present'); });
-document.querySelector('.slides').addEventListener('click',e=>{ if(document.documentElement.classList.contains('present')&&!e.target.closest('a,button,video,li')) show(i+1); });
+document.querySelector('.slides').addEventListener('click',e=>{ if(document.documentElement.classList.contains('present')&&!e.target.closest('a,button,video,li,input,.vplayer')) show(i+1); });
 </script>
 
 </body></html>
