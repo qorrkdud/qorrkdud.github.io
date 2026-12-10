@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="오프뷰티 리뷰와 SNS를 직접 분석해 만든 오프뷰티용 시안 8개, 브랜드 5곳 작업을 담은 뷰티 마케터 백가영의 포트폴리오입니다.">
+<meta name="theme-color" content="#5a2be0">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="백가영 × 오프뷰티 | 뷰티 마케터 포트폴리오">
+<meta property="og:description" content="오프뷰티 리뷰와 SNS를 직접 분석해 만든 오프뷰티용 시안 8개, 브랜드 5곳 작업을 담은 뷰티 마케터 백가영의 포트폴리오입니다.">
+<meta property="og:image" content="offbeauty_media/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="오늘 사야 할 이유를 콘텐츠로 만드는 마케터 백가영 · 오프뷰티용 시안 8">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235a2be0'/%3E%3Ccircle cx='32' cy='32' r='21' fill='%23ffe14a' stroke='%231d1433' stroke-width='3'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='28' fill='%231d1433'%3E%25%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="offbeauty_media/icon-180.png">
+<title>백가영 | 오프뷰티 뷰티 마케터 포트폴리오</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Black+Han+Sans&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+<style>
+/* IDEA: 창고형 뷰티 아울렛 — 매대 표지판(AISLE), 가격표(정가 → 오늘 가격), 할인 스티커, 영수증
+   COLOUR: 크라프트 오프화이트 바탕 · 바이올렛 메인 · 세일 옐로 스티커 · 가격 취소선 레드
+   TYPE: Black Han Sans(한글 제목) · Archivo Black(영문·숫자) · Pretendard(본문) */
+:root{color-scheme:light;
+ --bg:#f5f1e8;--paper:#fffdf8;--kraft:#e8dcc4;--ink:#1d1433;--sub:#5f566e;
+ --v:#5a2be0;--v2:#7c4dff;--vsoft:#ece6ff;--y:#ffe14a;--r:#ff3b30;--line:#d9cfbd}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Pretendard,"Pretendard Variable",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:inherit}
+img{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+h1,h2{font-family:"Black Han Sans",Pretendard,sans-serif;font-weight:400;line-height:1.15;text-wrap:balance;margin:0 0 14px}
+h1{font-size:clamp(36px,5.6vw,64px);letter-spacing:-.5px}
+h2{font-size:clamp(28px,3.6vw,42px)}
+h3{font-size:20px;margin:0 0 6px;line-height:1.35}
+p{margin:0 0 12px;max-width:70ch}
+.en{font-family:"Archivo Black",sans-serif;letter-spacing:.5px}
+.lead{font-size:18px;color:var(--sub)}
+.muted{color:var(--sub);font-size:14px}
+.note{font-size:13px;color:var(--sub);margin-top:16px}
+mark{background:linear-gradient(transparent 55%,var(--y) 55%);color:inherit;padding:0 2px}
+
+/* top ticker */
+.ticker{background:var(--ink);color:var(--y);overflow:hidden;white-space:nowrap;font-size:13px;font-weight:700;letter-spacing:.3px}
+.ticker .row{display:inline-flex;gap:28px;padding:8px 0;animation:tick 38s linear infinite}
+.ticker span::before{content:"★ ";color:var(--v2)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:var(--v);color:#fff;box-shadow:0 2px 0 var(--ink)}
+nav .wrap{display:flex;align-items:center;gap:4px;overflow-x:auto;padding:10px max(5vw,16px);scrollbar-width:none}
+nav .logo{flex:none;font-family:"Archivo Black",sans-serif;font-size:15px;margin-right:12px;text-decoration:none}
+nav .logo b{background:var(--y);color:var(--ink);padding:1px 7px;border-radius:4px;margin-left:4px}
+nav a.m{flex:none;text-decoration:none;font-size:14px;font-weight:600;padding:7px 12px;border-radius:999px}
+nav a.m:hover,nav a.m:focus-visible{background:rgba(255,255,255,.18);outline:none}
+
+/* aisle sign */
+.aisle{display:inline-flex;align-items:center;gap:10px;margin-bottom:14px;font-size:13px;font-weight:800;letter-spacing:.5px}
+.aisle .no{font-family:"Archivo Black",sans-serif;background:var(--v);color:#fff;padding:5px 10px;border-radius:6px}
+.aisle .tx{color:var(--v)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,4vw,56px);align-items:center}
+.hero h1 em{font-style:normal;color:var(--v);position:relative;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{font-size:13.5px;font-weight:600;padding:6px 12px;border:1.5px solid var(--ink);border-radius:999px;background:var(--paper)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:28px;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--paper)}
+.stats div{padding:14px 12px;border-right:1px dashed var(--line)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font-family:"Archivo Black",sans-serif;font-size:clamp(22px,2.6vw,30px);color:var(--v);line-height:1.1}
+.stats span{font-size:12.5px;color:var(--sub)}
+
+/* price tags */
+.tags{position:relative;min-height:440px}
+.pt{position:absolute;width:min(310px,82%);background:var(--paper);border:2px solid var(--ink);border-radius:12px;padding:18px 20px 14px 40px;box-shadow:6px 8px 0 var(--v)}
+.pt::before{content:"";position:absolute;left:14px;top:22px;width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:var(--bg)}
+.pt .was{font-size:13.5px;color:var(--sub)}
+.pt .was s{text-decoration-color:var(--r);text-decoration-thickness:2px}
+.pt .now{font-family:"Black Han Sans",sans-serif;font-size:24px;line-height:1.22;margin:2px 0 8px}
+.pt .bc{height:22px;width:120px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 13px)}
+.stk{position:absolute;right:-14px;top:-16px;width:78px;height:78px;border-radius:50%;background:var(--y);border:2px solid var(--ink);display:grid;place-items:center;text-align:center;font-weight:900;font-size:13px;line-height:1.15;transform:rotate(12deg)}
+.pt:nth-child(1){left:0;top:0;transform:rotate(-3deg)}
+.pt:nth-child(2){right:0;top:150px;transform:rotate(2.5deg)}
+.pt:nth-child(3){left:5%;top:300px;transform:rotate(-1.2deg)}
+
+/* boxes */
+.alt{background:var(--paper);border-block:2px solid var(--ink)}
+.violet{background:var(--v);color:#fff}
+.violet .muted,.violet .lead,.violet .note{color:#e2d9ff}
+.violet .aisle .no{background:var(--y);color:var(--ink)}.violet .aisle .tx{color:var(--y)}
+.box{background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:20px}
+.violet .box{color:var(--ink)}
+.big{font-family:"Archivo Black","Black Han Sans",sans-serif;font-size:clamp(28px,3.6vw,40px);color:var(--v);line-height:1.1}
+
+/* fit table */
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px;background:var(--paper);border:2px solid var(--ink);border-radius:14px;overflow:hidden}
+th,td{text-align:left;vertical-align:top;padding:13px 14px;border-bottom:1px dashed var(--line)}
+th{font-size:13px;color:#fff;background:var(--ink);font-weight:700}
+tr:last-child td{border-bottom:0}
+.lv{white-space:nowrap;font-weight:800;font-size:13px}
+.lv span{display:inline-block;padding:3px 9px;border-radius:6px;border:1.5px solid var(--ink)}
+.lv.s span{background:var(--v);color:#fff;border-color:var(--v)}.lv.m span{background:var(--y)}.lv.w span{background:var(--bg);color:var(--sub)}
+td .src{display:block;font-size:12.5px;color:var(--sub);margin-top:3px}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin:22px 0}
+.fact{position:relative;overflow:hidden}
+.fact::after{content:"OFF";position:absolute;right:-6px;bottom:-14px;font-family:"Archivo Black",sans-serif;font-size:56px;color:var(--vsoft);z-index:0}
+.fact>*{position:relative;z-index:1}
+
+/* brand shelf */
+.shelf{display:grid;gap:22px;margin-top:24px}
+.brand{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);background:var(--paper);border:2px solid var(--ink);border-radius:16px;overflow:hidden;box-shadow:6px 6px 0 var(--ink)}
+.brand .ph{position:relative;background:var(--kraft);border-right:2px solid var(--ink)}
+.brand .ph img{width:100%;height:100%;min-height:280px;object-fit:cover;display:block}
+.brand .loc{position:absolute;left:10px;top:10px;background:var(--ink);color:#fff;font-size:11.5px;font-weight:800;padding:4px 8px;border-radius:5px;letter-spacing:.5px}
+.brand .in{padding:22px 24px;display:flex;flex-direction:column;gap:10px}
+.brand .hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.brand .hd h3{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:26px;margin:0}
+.brand .role{font-size:13px;font-weight:700;color:var(--v)}
+.brand .q{font-weight:700;font-size:16.5px}
+.nums{display:flex;flex-wrap:wrap;gap:8px}
+.num{border:1.5px solid var(--ink);border-radius:10px;padding:6px 10px;background:var(--bg);font-size:13px;line-height:1.3}
+.num b{display:block;font-family:"Archivo Black",sans-serif;font-size:19px;color:var(--v)}
+.brand ul{margin:0;padding-left:18px;font-size:15px}.brand li{margin:3px 0}
+.to{margin-top:auto;display:flex;gap:10px;align-items:flex-start;background:var(--vsoft);border-radius:10px;padding:11px 13px;font-size:14.5px}
+.to .tg{flex:none;background:var(--v);color:#fff;font-weight:800;font-size:12px;padding:3px 8px;border-radius:5px;margin-top:2px}
+.btn{display:inline-flex;align-items:center;min-height:44px;font-weight:800;font-size:14px;text-decoration:none;padding:10px 16px;border:2px solid var(--ink);border-radius:10px;background:var(--y);align-self:flex-start}
+.btn:hover,.btn:focus-visible{background:var(--ink);color:#fff;outline:none}
+
+/* lessons */
+.lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:22px}
+.lesson{position:relative;padding-top:26px}
+.lesson .n{position:absolute;top:-14px;left:18px;font-family:"Archivo Black",sans-serif;background:var(--y);border:2px solid var(--ink);border-radius:8px;padding:2px 10px;font-size:14px}
+.lesson .from{font-size:13px;color:var(--sub);margin:6px 0 10px;padding:8px 10px;border-left:3px solid var(--v);background:var(--bg)}
+.lesson .apply{font-weight:700;color:var(--v)}
+
+/* proposals */
+.prop{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin-top:22px}
+.prop .box h3::before{content:"제안 · ";color:var(--v)}
+.prop ul{margin:8px 0 0;padding-left:18px;font-size:14.5px}.prop li{margin:4px 0}
+
+/* works */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:22px}
+.work{background:var(--paper);border:2px solid var(--ink);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.work img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--kraft);display:block;border-bottom:2px solid var(--ink)}
+.work .in{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.work p{font-size:14.5px}
+.work .btn{margin-top:auto}
+
+/* plan */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:22px}
+.steps .box{border-top:8px solid var(--y)}
+.steps h3 .en{color:var(--v);margin-right:6px}
+
+/* receipt footer */
+.receipt{max-width:520px;margin:0 auto;background:var(--paper);color:var(--ink);padding:28px 26px 34px;font-family:ui-monospace,Consolas,"D2Coding",monospace;font-size:14px;line-height:1.75;position:relative;
+ -webkit-mask:radial-gradient(circle 7px at 50% 100%,transparent 98%,#000) 0 0/18px 100% repeat-x;mask:radial-gradient(circle 7px at 50% 100%,transparent 98%,#000) 0 0/18px 100% repeat-x}
+.receipt h2{font-family:"Black Han Sans",sans-serif;text-align:center;font-size:30px;margin-bottom:4px}
+.receipt .c{text-align:center}
+.receipt hr{border:0;border-top:1.5px dashed var(--ink);margin:14px 0}
+.receipt .l{display:flex;justify-content:space-between;gap:12px}
+.receipt .l span:last-child{text-align:right}
+.receipt .tot{font-weight:900;font-size:16px}
+.receipt .bc{height:44px;margin:18px auto 6px;width:80%;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 7px,transparent 7px 9px,var(--ink) 9px 10px,transparent 10px 13px)}
+footer{background:var(--ink);color:#fff}
+footer .note{color:#b8b0c8;text-align:center;max-width:none}
+
+@media(max-width:820px){.brand{grid-template-columns:1fr}.brand .ph{border-right:0;border-bottom:2px solid var(--ink)}.brand .ph img{min-height:0;aspect-ratio:16/10}}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.tags{min-height:430px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px dashed var(--line)}
+ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:10px 12px;border-bottom:1px dashed var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;color:var(--v);font-size:12px;font-weight:800}}
+@media(prefers-reduced-motion:reduce){.ticker .row{animation:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:no-preference){.pt{transition:transform .3s}.pt:hover{transform:rotate(0) scale(1.03)}}
+
+.sec{padding:30px max(4vw,16px);border-bottom:2px dashed var(--line)}
+.sec>h3{display:flex;align-items:center;gap:10px;font-size:21px;margin-bottom:6px}
+.sec>h3 .k{font-family:"Archivo Black",sans-serif;font-size:13px;background:var(--ink);color:#fff;padding:3px 9px;border-radius:6px}
+.sec>p.sub{color:var(--sub);font-size:14.5px;margin-bottom:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.card{background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:16px 18px}
+.card h4{margin:0 0 10px;font-size:15px}
+.bars{display:grid;gap:8px}
+.bars .b{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3.2em;align-items:center;gap:10px;font-size:14px}
+.bars .tk{height:14px;background:var(--bg);border-radius:4px;overflow:hidden;border:1px solid var(--line)}
+.bars .tk i{display:block;height:100%;width:var(--w);background:var(--v)}
+.bars.neg .tk i{background:var(--r)}
+.bars .b b{font-family:"Archivo Black",sans-serif;font-size:13px;text-align:right}
+.bars .tk.d{display:grid;gap:2px;height:auto;border:0;background:none}
+.bars .tk.d i{height:9px;border-radius:3px}.bars .tk.d i+i{background:var(--kraft)}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--sub);margin-bottom:10px}
+.legend i{display:inline-block;width:12px;height:10px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.tw{overflow-x:auto;margin-top:6px}
+.tw table{margin-top:0;min-width:520px;font-size:14px}
+.tw td b{color:var(--v)}
+.take{margin-top:14px;padding:12px 14px;background:var(--vsoft);border-radius:10px;font-size:15px}
+.take b{color:var(--v)}
+.media{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px}
+.media figure{margin:0;background:var(--paper);border:2px solid var(--ink);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.media video{width:100%;aspect-ratio:9/16;max-height:460px;object-fit:cover;background:#111;display:block}
+.media img{width:100%;display:block;background:var(--kraft)}
+.media.wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.media figcaption{padding:10px 12px;font-size:13.5px;border-top:2px solid var(--ink)}
+.media figcaption b{display:block;font-size:14.5px}
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;counter-reset:s}
+.tl div{background:var(--paper);border:2px solid var(--ink);border-radius:12px;padding:12px;font-size:13.5px}
+.tl div b{display:block;font-family:"Archivo Black",sans-serif;color:var(--v);font-size:13px}
+.ads{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}
+.ad{background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px;min-height:220px}
+.ad .br{font-family:"Archivo Black",sans-serif;font-size:12px;color:var(--sub)}
+.ad .hl{font-family:"Black Han Sans",sans-serif;font-size:21px;line-height:1.25}
+.ad .hl em{font-style:normal;color:var(--v)}
+.ad .sb{font-size:13px;color:var(--sub)}
+.ad .ct{margin-top:auto;font-size:12.5px;font-weight:800;background:var(--y);border:1.5px solid var(--ink);border-radius:8px;padding:5px 9px;align-self:flex-start}
+.ad .why{font-size:12.5px;border-top:1px dashed var(--line);padding-top:8px;margin-top:4px}
+.fix{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14.5px}
+.fix dt{font-weight:800;color:var(--r)}.fix dt.ok{color:var(--v)}
+.fix dd{margin:0}
+.chk{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:14.5px}
+.chk li::before{content:"✓ ";color:var(--v);font-weight:900}
+.dt-end{padding:30px max(4vw,16px) 40px;background:var(--v);color:#fff}
+.dt-end .box{color:var(--ink)}
+.dt-end .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.dt-end .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+.note.dk{color:#e2d9ff}
+.open{cursor:pointer;font-family:inherit}
+@media(max-width:600px){.bars .b{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 3em;font-size:13px}}
+
+/* brand cards with work visible */
+.b2{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.b2 .in{gap:9px}
+.loc2{align-self:flex-start;background:var(--ink);color:#fff;font-size:11.5px;font-weight:800;padding:4px 8px;border-radius:5px;letter-spacing:.5px}
+.b2 .show{background:var(--kraft);border-left:2px solid var(--ink);padding:18px;display:grid;gap:14px;align-content:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.b2 .show>.tl,.b2 .show>.media{grid-column:1/-1}
+.b2 .show video{max-height:400px}
+.b2 .show .tl{grid-template-columns:repeat(2,minmax(0,1fr))}
+.b2 .show .ad{min-height:0}
+.more{font-size:13.5px;font-weight:700;color:var(--sub);align-self:flex-start;padding:10px 0;min-height:44px}
+.more:hover,.more:focus-visible{color:var(--v)}
+@media(max-width:820px){.b2 .show{border-left:0;border-top:2px solid var(--ink)}}
+.chk.warn li::before{content:"! ";color:var(--r)}
+.prop .box h3::before{content:""}
+
+/* recipe carousel (scoped) */
+#recipe{background:#2a2140;color:#fff}
+#recipe .muted,#recipe .note{color:#cfc6e4}
+#recipe .aisle .no{background:var(--y);color:var(--ink)}#recipe .aisle .tx{color:var(--y)}
+#recipe .row{padding:20px 4px 28px;max-width:none;margin:0}
+#recipe p{max-width:none}
+#recipe .row{display:flex;gap:24px;overflow-x:auto;padding:20px max(4vw,16px) 36px;scroll-snap-type:x mandatory;max-width:1200px;margin:0 auto}
+#recipe .fr{flex:none;width:min(432px,86vw);aspect-ratio:4/5;scroll-snap-align:center;container-type:inline-size}
+#recipe .s{width:100%;height:100%;position:relative;overflow:hidden;background:var(--bg);border-radius:2cqw;box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex;flex-direction:column;padding:6.5cqw 6.5cqw 5.5cqw}
+#recipe .hdr{display:flex;justify-content:space-between;align-items:center;font-family:"Archivo Black",sans-serif;font-size:2.6cqw;letter-spacing:.2cqw}
+#recipe .hdr .lg{background:var(--v);color:#fff;padding:.8cqw 1.8cqw;border-radius:1cqw}
+#recipe .hdr .lg b{color:var(--y)}
+#recipe .pg{color:var(--sub)}
+#recipe .ft{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;font-size:2.3cqw;color:var(--sub)}
+#recipe h2{font-family:"Black Han Sans",sans-serif;font-weight:400;margin:0;line-height:1.15}
+#recipe .chk{display:inline-block;background:var(--y);border:.3cqw solid var(--ink);padding:.3cqw 1.2cqw;border-radius:1cqw;font-weight:800;font-size:2.2cqw;color:var(--ink)}
+#recipe .tbd{display:inline-block;background:#fff3b0;border:.25cqw dashed var(--r);color:var(--r);font-weight:800;font-size:2cqw;padding:.2cqw 1cqw;border-radius:.8cqw;vertical-align:middle}
+#recipe .cv{background:var(--v);color:#fff}
+#recipe .cv .pg{color:#d9cdff}
+#recipe .cv .ey{margin-top:7cqw;font-family:"Archivo Black",sans-serif;color:var(--y);font-size:3.4cqw;letter-spacing:.3cqw}
+#recipe .cv h2{font-size:12cqw;margin-top:2cqw}
+#recipe .cv h2 em{font-style:normal;color:var(--y)}
+#recipe .cv .sb{font-size:4cqw;margin-top:3cqw;color:#e8e1ff;line-height:1.5}
+#recipe .cv .rc{position:absolute;right:5cqw;bottom:13cqw;width:44cqw;background:var(--paper);color:var(--ink);padding:4cqw 4.5cqw 5cqw;transform:rotate(4deg);font-family:ui-monospace,Consolas,monospace;font-size:2.8cqw;line-height:1.7;box-shadow:1.5cqw 1.5cqw 0 var(--ink)}
+#recipe .cv .rc .l{display:flex;justify-content:space-between}
+#recipe .cv .rc hr{border:0;border-top:.3cqw dashed var(--ink);margin:1.5cqw 0}
+#recipe .cv .rc .t{font-weight:900;font-size:3.6cqw}
+#recipe .cv .stk{position:absolute;left:6cqw;bottom:14cqw;width:24cqw;height:24cqw;border-radius:50%;background:var(--y);color:var(--ink);border:.5cqw solid var(--ink);display:grid;place-items:center;text-align:center;font-family:"Black Han Sans",sans-serif;font-size:4.6cqw;line-height:1.1;transform:rotate(-10deg)}
+#recipe .cv .ft{color:#d9cdff}
+#recipe .no{font-family:"Archivo Black",sans-serif;font-size:3cqw;color:var(--v);margin-top:5cqw}
+#recipe .rp h2{font-size:7.4cqw;margin-top:1cqw}
+#recipe .rp .cat{font-size:3cqw;color:var(--sub);margin-top:1cqw}
+#recipe .tag{position:relative;margin-top:4cqw;background:var(--paper);border:.45cqw solid var(--ink);border-radius:2cqw;padding:3.5cqw 4cqw 3.5cqw 8cqw;box-shadow:1.4cqw 1.6cqw 0 var(--v)}
+#recipe .tag::before{content:"";position:absolute;left:3cqw;top:50%;width:2.4cqw;height:2.4cqw;margin-top:-1.2cqw;border-radius:50%;border:.45cqw solid var(--ink);background:var(--bg)}
+#recipe .tag .was{font-size:3cqw;color:var(--sub)}
+#recipe .tag .was s{text-decoration-color:var(--r);text-decoration-thickness:.4cqw}
+#recipe .tag .now{font-family:"Archivo Black","Black Han Sans",sans-serif;font-size:11cqw;line-height:1.05;color:var(--ink)}
+#recipe .tag .now small{font-family:"Black Han Sans",sans-serif;font-size:5cqw}
+#recipe .tag .bc{position:absolute;right:4cqw;bottom:3.5cqw;width:16cqw;height:5cqw;background:repeating-linear-gradient(90deg,var(--ink) 0 .3cqw,transparent .3cqw .6cqw,var(--ink) .6cqw .8cqw,transparent .8cqw 1.3cqw)}
+#recipe .tag .why{margin-top:1cqw}
+#recipe .rcp{margin-top:4.5cqw;display:grid;gap:2.2cqw}
+#recipe .rcp div{display:grid;grid-template-columns:15cqw 1fr;gap:2cqw;font-size:3.2cqw;line-height:1.45;align-items:start}
+#recipe .rcp b{font-size:2.6cqw;background:var(--ink);color:#fff;text-align:center;border-radius:.8cqw;padding:.6cqw 0}
+#recipe .tag{padding-right:31cqw;min-height:32cqw}
+#recipe .tag .bc{display:none}
+#recipe .ph{position:absolute;right:3cqw;top:50%;transform:translateY(-50%) rotate(3deg);width:25cqw;height:25cqw;border-radius:1.5cqw;border:.4cqw dashed var(--sub);background:var(--bg);display:grid;place-items:center;overflow:hidden;text-align:center;font-size:2.3cqw;color:var(--sub);line-height:1.3}
+#recipe .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
+#recipe .ph:has(img){border:.4cqw solid var(--ink)}
+#recipe .ph .cr{position:absolute;left:0;right:0;bottom:0;background:rgba(29,20,51,.75);color:#fff;font-size:1.7cqw;padding:.4cqw}
+#recipe .tp h2{font-size:8cqw;margin-top:5cqw}
+#recipe .tp .lead{font-size:3.2cqw;color:var(--sub);margin-top:1.5cqw}
+#recipe .tips{margin-top:4cqw;display:grid;gap:2.6cqw}
+#recipe .tip{background:var(--paper);border:.45cqw solid var(--ink);border-radius:2cqw;padding:3cqw 3.5cqw;display:grid;grid-template-columns:9cqw 1fr;gap:2.5cqw;align-items:center}
+#recipe .tip .n{width:9cqw;height:9cqw;border-radius:50%;background:var(--y);border:.4cqw solid var(--ink);display:grid;place-items:center;font-family:"Archivo Black",sans-serif;font-size:3.6cqw}
+#recipe .tip h3{margin:0;font-size:3.8cqw}
+#recipe .tip p{margin:.6cqw 0 0;font-size:2.9cqw;color:var(--sub);line-height:1.45}
+#recipe .ct{background:var(--y)}
+#recipe .ct h2{font-size:9.5cqw;margin-top:6cqw}
+#recipe .ct h2 em{font-style:normal;color:var(--v)}
+#recipe .ct .list{margin-top:4cqw;background:var(--paper);border:.45cqw solid var(--ink);border-radius:2cqw;padding:3.5cqw 4cqw;font-family:ui-monospace,Consolas,monospace;font-size:3cqw;line-height:1.8}
+#recipe .ct .list .l{display:flex;justify-content:space-between}
+#recipe .ct .btns{display:flex;gap:2cqw;margin-top:4cqw;flex-wrap:wrap}
+#recipe .ct .btns span{background:var(--ink);color:#fff;font-weight:800;font-size:3.2cqw;padding:2cqw 3.5cqw;border-radius:1.5cqw}
+#recipe .ct .btns span.o{background:var(--v)}
+#recipe .ct .src{margin-top:3.5cqw;font-size:2.3cqw;color:var(--ink);line-height:1.5}
+#recipe .cv .stk{right:auto;top:auto}
+
+/* one-card viewer */
+#recipe .viewer{position:relative;width:min(432px,86vw);margin:24px auto 0}
+#recipe .viewer .row{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0;border-radius:12px;outline-offset:6px}
+#recipe .viewer .row::-webkit-scrollbar{display:none}
+#recipe .viewer .fr{width:100%;flex:none;scroll-snap-align:center}
+#recipe .viewer .s{border-radius:0;box-shadow:none}
+#recipe .viewer .row{box-shadow:0 14px 36px rgba(0,0,0,.45)}
+#recipe .nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:52px;height:52px;border-radius:50%;border:2px solid var(--ink);background:var(--y);color:var(--ink);font-size:30px;font-weight:900;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 4px}
+#recipe .nav.prev{left:-72px}#recipe .nav.next{right:-72px}
+#recipe .nav:hover,#recipe .nav:focus-visible{background:#fff;outline:none}
+#recipe .nav:disabled{opacity:.3;cursor:default;background:var(--y)}
+#recipe .dots{display:flex;justify-content:center;gap:4px;margin:16px 0 4px}
+#recipe .dots button{width:28px;height:28px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+#recipe .dots button::after{content:"";width:9px;height:9px;border-radius:5px;background:#6e6489;transition:width .2s}
+#recipe .dots button[aria-selected=true]::after{width:24px;background:var(--y)}
+@media(max-width:640px){#recipe .nav{width:44px;height:44px;font-size:26px}#recipe .nav.prev{left:6px}#recipe .nav.next{right:6px}}
+@media(prefers-reduced-motion:reduce){#recipe .dots button::after{transition:none}}
+
+#recipe .ph .pi{position:absolute;inset:0;width:100%;height:100%;display:block}
+#recipe .ph{border:.4cqw solid var(--ink)!important}
+#recipe .ph .ex{position:absolute;left:1cqw;bottom:1cqw;background:rgba(29,20,51,.75);color:#fff;font-size:1.6cqw;padding:.2cqw .8cqw;border-radius:.6cqw;line-height:1.4}
+#recipe .ph img{z-index:1}
+
+#recipe .s.rp,#recipe .s.tp,#recipe .s.ct{color:var(--ink)}
+
+#recipe .rp .ph{width:34cqw;height:34cqw;right:-4cqw;transform:translateY(-50%) rotate(2deg);background:#fff;box-shadow:1cqw 1.2cqw 0 var(--ink);z-index:2}
+#recipe .rp .ph img{object-fit:contain}
+#recipe .rp .ph .cr{z-index:2;font-size:1.8cqw}
+
+#recipe .nav,#recipe .nav.prev,#recipe .nav.next{top:auto;bottom:-62px;transform:none;width:48px;height:48px;font-size:28px}
+#recipe .nav.prev{left:calc(50% - 160px)}#recipe .nav.next{right:calc(50% - 160px)}
+#recipe .dots{margin-top:24px;margin-bottom:14px}
+
+#recipe .ab{margin-top:56px;padding-top:40px;border-top:2px dashed rgba(255,255,255,.25)}
+#recipe .ab h3{font-size:clamp(20px,2.6vw,26px);margin:0 0 8px;color:#fff}
+#recipe .abv{display:grid;grid-template-columns:repeat(2,minmax(0,250px));gap:24px;justify-content:center;margin-top:24px}
+#recipe .abv figure{margin:0;position:relative}
+#recipe .abv video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#000;border-radius:14px;box-shadow:0 14px 36px rgba(0,0,0,.45)}
+#recipe .abl{position:absolute;top:-14px;left:-10px;z-index:2;width:40px;height:40px;border-radius:50%;background:var(--y);color:var(--ink);border:2px solid var(--ink);display:grid;place-items:center;font-family:"Archivo Black",sans-serif;font-size:18px}
+#recipe .abl.b{background:var(--v);color:#fff}
+#recipe .abv figcaption{margin-top:12px;font-size:15px;line-height:1.5;color:#fff}
+#recipe .abv figcaption b{display:block;color:var(--y);font-size:13px;letter-spacing:.02em}
+#recipe .abv figcaption small{display:block;margin-top:4px;color:rgba(255,255,255,.7);font-size:13px}
+@media(max-width:520px){#recipe .abv{gap:14px}#recipe .abv figcaption{font-size:13px}}
+
+#recipe .sub3{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:clamp(20px,2.6vw,26px);margin:18px 0 8px;color:#fff}
+#recipe .sub3 span{font-family:"Archivo Black","Black Han Sans",sans-serif;font-size:13px;background:var(--y);color:var(--ink);padding:3px 10px;border-radius:999px;letter-spacing:.02em}
+#recipe .tr .cv h2{font-size:11cqw}
+#recipe .tr .qs{position:absolute;right:6cqw;bottom:14cqw;display:grid;gap:2.2cqw;justify-items:end}
+#recipe .tr .qs span{background:var(--paper);color:var(--ink);font-weight:800;font-size:3.6cqw;padding:2cqw 3.5cqw;border-radius:3cqw 3cqw .6cqw 3cqw;box-shadow:1cqw 1cqw 0 var(--ink)}
+#recipe .tr .qs span:nth-child(2){margin-right:6cqw;background:var(--y)}
+#recipe .tr .tp .no{margin-top:5cqw}
+#recipe .tr .tp h2{margin-top:1.5cqw;font-size:8.5cqw;line-height:1.15}
+#recipe .tr .flow{margin-top:5cqw;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:1.5cqw}
+#recipe .tr .flow div{background:var(--paper);border:.45cqw solid var(--ink);border-radius:2cqw;padding:2.6cqw 1.5cqw;text-align:center;font-size:2.4cqw;color:var(--sub);line-height:1.35}
+#recipe .tr .flow div b{display:block;font-size:3.6cqw;color:var(--ink);margin-bottom:.6cqw}
+#recipe .tr .flow div.o{background:var(--v);color:#e8e1ff;box-shadow:1cqw 1.2cqw 0 var(--ink)}
+#recipe .tr .flow div.o b{color:#fff}
+#recipe .tr .flow i{font-style:normal;font-weight:900;font-size:4.5cqw;color:var(--v)}
+#recipe .tr .lead{margin-top:5cqw;font-size:3.3cqw;color:var(--ink);font-weight:700}
+#recipe .tr .chips{margin-top:2.5cqw;display:grid;gap:1.8cqw}
+#recipe .tr .chips span{background:var(--y);border:.4cqw solid var(--ink);border-radius:1.5cqw;padding:2cqw 3cqw;font-weight:800;font-size:3.3cqw}
+#recipe .tr .chips span::before{content:"✓ ";color:var(--v)}
+#recipe .tr .lbls{margin-top:4.5cqw;display:grid;grid-template-columns:1fr 1fr;gap:3cqw}
+#recipe .tr .lbl{position:relative;background:#fff;border:.45cqw solid var(--ink);border-radius:2cqw;padding:3cqw;font-family:ui-monospace,Consolas,monospace}
+#recipe .tr .lbl .k{display:inline-block;background:var(--ink);color:#fff;font-family:inherit;font-size:2.4cqw;padding:.4cqw 1.4cqw;border-radius:.8cqw}
+#recipe .tr .lbl b{display:block;font-size:4.6cqw;margin-top:1.6cqw;letter-spacing:-.1cqw}
+#recipe .tr .lbl p{font-family:Pretendard,sans-serif;font-size:2.9cqw;line-height:1.45;margin:2cqw 0 0;color:var(--ink)}
+#recipe .tr .lbl em{font-style:normal;color:var(--v);font-weight:800}
+#recipe .tr .pao{position:absolute;right:2.4cqw;top:2.4cqw;width:8cqw;height:6.5cqw;border:.4cqw solid var(--ink);border-top-width:1.6cqw;border-radius:.6cqw .6cqw 1.4cqw 1.4cqw;display:grid;place-items:center;font-family:"Archivo Black",sans-serif;font-size:2.4cqw}
+#recipe .tr .call{margin-top:4.5cqw;background:var(--paper);border-left:1.4cqw solid var(--y);border-radius:1.5cqw;padding:3cqw 3.5cqw;font-size:3cqw;line-height:1.55;color:var(--ink)}
+#recipe .tr .pt{position:relative;margin-top:4.5cqw;background:#fff;border:.45cqw solid var(--ink);border-radius:2cqw;padding:3.5cqw 4cqw 3.5cqw;box-shadow:1.4cqw 1.6cqw 0 var(--v)}
+#recipe .tr .pt .ex2{position:absolute;right:3cqw;top:3cqw;font-size:2.2cqw;color:var(--sub);border:.25cqw dashed var(--sub);border-radius:.8cqw;padding:.2cqw 1cqw}
+#recipe .tr .pt .nm{font-weight:800;font-size:3.4cqw}
+#recipe .tr .pt .w{margin-top:1.4cqw;font-size:3cqw;color:var(--sub)}
+#recipe .tr .pt .w s{text-decoration-color:var(--r);text-decoration-thickness:.4cqw}
+#recipe .tr .pt .d{display:flex;align-items:center;gap:2.4cqw;margin-top:.6cqw}
+#recipe .tr .pt .d em{font-style:normal;background:var(--r);color:#fff;font-family:"Archivo Black",sans-serif;font-size:4.4cqw;padding:.4cqw 1.8cqw;border-radius:1cqw}
+#recipe .tr .pt .d b{font-family:"Archivo Black","Black Han Sans",sans-serif;font-size:9cqw;line-height:1.1}
+#recipe .tr .pt .u{display:inline-block;margin-top:1cqw;font-size:2.6cqw;font-weight:800;background:var(--y);border:.3cqw solid var(--ink);border-radius:.8cqw;padding:.2cqw 1.2cqw}
+#recipe .tr .c{display:inline-grid;place-items:center;width:4.2cqw;height:4.2cqw;border-radius:50%;background:var(--v);color:#fff;font-family:"Archivo Black",sans-serif;font-size:2.3cqw;margin-right:1.2cqw;vertical-align:middle;flex:none}
+#recipe .tr .steps{margin-top:4.5cqw;display:grid;gap:2cqw}
+#recipe .tr .steps div{display:flex;align-items:center}
+#recipe .tr .steps p{margin:0;font-size:3.2cqw;line-height:1.4;color:var(--ink)}
+#recipe .tr .ct .list{font-family:Pretendard,sans-serif;font-size:3.4cqw;line-height:2;font-weight:700}
+
+#recipe .tr .pt{padding-left:9cqw}
+#recipe .tr .pt::before{content:"";position:absolute;left:3cqw;top:50%;right:auto;width:2.6cqw;height:2.6cqw;margin-top:-1.3cqw;border-radius:50%;border:.45cqw solid var(--ink);background:var(--bg);transform:none}
+
+/* fit one whole card in the screen */
+#recipe .viewer{width:max(240px,min(432px,86vw,calc((100vh - 190px) * .8)));width:max(240px,min(432px,86vw,calc((100svh - 190px) * .8)));scroll-margin-top:80px}
+#recipe .abv{grid-template-columns:repeat(2,minmax(0,min(250px,calc((100svh - 230px) * .5625))))}
+#recipe .s.tp:not(.tr *) .tips{gap:2cqw;margin-top:3.2cqw}
+#recipe .s.tp:not(.tr *) h2{margin-top:4cqw}
+#recipe .tip{padding:2.6cqw 3.5cqw}
+
+/* carousel: a bit bigger */
+#recipe .viewer{width:max(260px,min(460px,88vw,calc((100vh - 150px) * .8)));width:max(260px,min(460px,88vw,calc((100svh - 150px) * .8)))}
+/* brand cards: one card fits one screen */
+.b2 .show{align-items:start}
+.b2 .show video{max-height:min(420px,calc(100svh - 250px))}
+.b2 .show .ad{align-self:stretch}
+.b2 .show .media img{max-height:min(460px,calc(100svh - 260px));object-fit:cover;object-position:top}
+.b2 .show .tl{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.b2 .show .tl div{padding:9px 10px;font-size:12.5px}
+@media(max-width:520px){.b2 .show .tl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+@media(max-height:720px) and (min-width:821px){.b2 .in{padding:16px 20px;gap:6px}.b2 .in .hd h3{font-size:23px}.b2 .in p{line-height:1.5}.b2 .show{padding:14px;gap:10px}}
+
+/* 시안: title beside carousel on wide screens */
+#recipe .sian{display:grid;gap:8px}
+#recipe .sian .sx .note{margin-top:14px}
+@media(min-width:900px){
+ #recipe .sian{grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center}
+ #recipe .sian .sx{max-width:420px}
+ #recipe .sian .sv .viewer{margin-top:0}
+ #recipe .sian .sv{padding-bottom:6px}
+}
+/* brand images: cap height (also when .show itself is .media) */
+.b2 .show img{max-height:min(460px,calc(100svh - 300px));object-fit:cover;object-position:top}
+
+/* 메노킨: a bit smaller */
+.b2.mk .show{padding:14px;gap:12px}
+.b2.mk .show img{max-height:min(330px,calc(100svh - 340px))}
+.b2.mk .show .ad{padding:14px 16px}
+.b2.mk .show .ad .hl{font-size:19px}
+.b2.mk .show figcaption{padding:8px 10px;font-size:12.5px}
+
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:14px 0 4px}
+.go a{background:var(--v);color:#fff;font-weight:800;text-decoration:none;padding:11px 18px;border-radius:10px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.go a:hover,.go a:focus-visible{background:var(--ink)}
+.go span{font-size:13.5px;color:var(--sub);font-weight:700}
+
+/* more Off Beauty mockups */
+#recipe .more2 .muted b{color:var(--y)}
+#recipe .lg2{font-family:"Archivo Black",sans-serif;background:var(--v);color:#fff;padding:3px 9px;border-radius:7px;font-size:13px}
+#recipe .lg2 b{color:var(--y)}
+#recipe .popw{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:32px;align-items:center;margin-top:22px}
+#recipe .pop{background:var(--y);color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:20px 20px 18px;box-shadow:8px 8px 0 #000;aspect-ratio:148/210;display:flex;flex-direction:column;max-height:calc(100svh - 140px);margin:0 auto;width:100%}
+#recipe .pop .pt1{display:flex;align-items:center;gap:8px;font-weight:900;font-size:16px}
+#recipe .pop .pt1 i,#recipe .pop li i,#recipe .qrw i{font-style:normal;color:#5b4a00;font-weight:600}
+#recipe .pop ol{list-style:none;counter-reset:n;margin:18px 0 0;padding:0;display:grid;gap:12px}
+#recipe .pop li{counter-increment:n;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:10px 12px 10px 46px;position:relative;font-size:13px;line-height:1.35}
+#recipe .pop li::before{content:counter(n);position:absolute;left:10px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:var(--v);color:#fff;display:grid;place-items:center;font-family:"Archivo Black",sans-serif;font-size:13px}
+#recipe .pop li b{display:block;font-size:16px}
+#recipe .pop .tbd{font-size:11px}
+#recipe .qrw{margin-top:auto;display:flex;align-items:center;gap:12px;font-weight:800;font-size:14px;line-height:1.3}
+#recipe .qr{width:64px;height:64px;flex:none;background:#fff;border:2px solid var(--ink);border-radius:6px;background-image:linear-gradient(90deg,var(--ink) 50%,transparent 0),linear-gradient(var(--ink) 50%,transparent 0);background-size:10px 10px;background-blend-mode:difference;box-shadow:inset 0 0 0 6px #fff}
+#recipe .where{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+#recipe .where li{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 14px;color:#fff;font-size:15px}
+#recipe .where b{display:block;color:var(--y);font-size:13px;margin-bottom:2px}
+#recipe .cal{margin-top:20px;display:grid;grid-template-columns:88px repeat(3,minmax(0,1fr));gap:6px;font-size:14px}
+#recipe .cal>div{background:var(--paper);color:var(--ink);border-radius:8px;padding:10px 12px;line-height:1.35}
+#recipe .cal .ch{background:var(--v);color:#fff;font-weight:800;font-size:13px}
+#recipe .cal .ch:first-child{background:transparent}
+#recipe .cal .wk{background:var(--y);font-family:"Black Han Sans",sans-serif;font-size:18px}
+#recipe .cal .wk small{display:block;font-family:Pretendard,sans-serif;font-weight:700;font-size:11.5px}
+#recipe .brief{margin-top:20px;background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:14px;box-shadow:8px 8px 0 #000;overflow:hidden}
+#recipe .brief .bh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:14px 18px;border-bottom:2px dashed var(--ink);background:var(--vsoft)}
+#recipe .brief .bh>b{font-size:18px}
+#recipe .brief .bg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#recipe .brief .bg>div{padding:16px 18px}
+#recipe .brief .bg>div+div{border-left:2px solid var(--line)}
+#recipe .brief h4{margin:0 0 8px;font-size:14px;color:var(--v)}
+#recipe .brief ul{margin:0;padding-left:18px;font-size:14.5px;line-height:1.6}
+#recipe .brief .tl2{list-style:none;padding:0}
+#recipe .brief .tl2 b{display:inline-block;width:48px;font-family:"Archivo Black",sans-serif;font-size:12px;color:var(--v)}
+@media(max-width:760px){#recipe .popw{grid-template-columns:1fr}#recipe .brief .bg{grid-template-columns:1fr}#recipe .brief .bg>div+div{border-left:0;border-top:2px solid var(--line)}#recipe .cal{grid-template-columns:64px repeat(3,minmax(0,1fr));font-size:12.5px}#recipe .cal>div{padding:8px}}
+#recipe svg.qr{width:64px;height:64px;flex:none;border:2px solid var(--ink);border-radius:6px;background:#fff;box-shadow:none;background-image:none}
+
+#recipe .cal .ch small{display:block;font-weight:600;font-size:11.5px;color:#d9cdff;margin-top:2px}
+#recipe .cal>div i{display:block;font-style:normal;font-size:12px;color:var(--sub);margin-top:3px}
+#recipe .rule{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+#recipe .rule span{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:10px 12px;color:#fff;font-size:13.5px;line-height:1.45}
+#recipe .rule b{display:block;color:var(--y);font-size:12.5px}
+@media(max-width:760px){#recipe .rule{grid-template-columns:1fr}}
+
+#recipe .trial{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center;margin-top:16px;background:rgba(255,255,255,.06);border:1px dashed rgba(255,225,74,.6);border-radius:14px;padding:14px}
+#recipe .trial video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;background:#000;display:block}
+#recipe .trial .tg2{display:inline-block;background:var(--y);color:var(--ink);font-weight:800;font-size:12.5px;padding:3px 10px;border-radius:999px}
+#recipe .trial p{color:#fff;font-size:15px;line-height:1.55;margin:10px 0 0}
+#recipe .trial p b{color:var(--y)}
+#recipe .trial .sm{font-size:13px;color:rgba(255,255,255,.7)}
+#recipe .trial a{display:inline-block;margin-top:10px;color:var(--y);font-weight:800;font-size:14px}
+#sian3,#sian5{scroll-margin-top:80px}
+@media(max-width:520px){#recipe .trial{grid-template-columns:110px minmax(0,1fr);gap:12px}}
+
+#recipe .brief .bh{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+#recipe .brief .bchips{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px}
+#recipe .brief .bchips span{background:#fff;border:1.5px solid #cfc6e4;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;color:var(--ink)}
+#recipe .brief h4 small{font-weight:600;color:var(--sub);font-size:12px}
+#recipe .brief .bg ul li{margin:4px 0}
+#recipe .brief .bend{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--v);padding:14px 18px;border-top:2px solid var(--ink)}
+#recipe .brief .bend span{background:var(--y);color:var(--ink);font-weight:800;font-size:12.5px;padding:3px 10px;border-radius:999px}
+#recipe .brief .bend b{color:#fff;font-size:15.5px}
+
+#recipe .brief .bg4{grid-template-columns:repeat(4,minmax(0,1fr))}
+#recipe .brief .steps2{list-style:none;counter-reset:k;margin:0;padding:0;display:grid;gap:12px;font-size:14.5px;line-height:1.5}
+#recipe .brief .steps2 li{counter-increment:k;position:relative;padding-left:30px}
+#recipe .brief .steps2 li::before{content:counter(k);position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;background:var(--v);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800}
+#recipe .brief .steps2 small{display:block;color:var(--sub);font-size:12.5px;margin-top:2px}
+#recipe .brief .fn{margin:12px 0 0;font-size:12.5px;color:var(--sub)}
+#recipe .brief .wks{margin:12px 0 0;padding-top:10px;border-top:1.5px dashed var(--line);font-size:13px;line-height:1.6;color:var(--ink)}
+#recipe .brief .wks b{color:var(--v)}
+#recipe .more2 .muted b{color:var(--y)}
+@media(max-width:1000px){#recipe .brief .bg4{grid-template-columns:repeat(2,minmax(0,1fr))}#recipe .brief .bg4>div:nth-child(3){border-left:0}#recipe .brief .bg4>div:nth-child(n+3){border-top:2px solid var(--line)}}
+@media(max-width:760px){#recipe .brief .bg4{grid-template-columns:1fr}#recipe .brief .bg4>div{border-left:0!important}#recipe .brief .bg4>div+div{border-top:2px solid var(--line)}}
+
+#recipe .ct .btns a,#recipe .ct .btns button{font:inherit;font-weight:800;font-size:3.2cqw;padding:2cqw 3.5cqw;border-radius:1.5cqw;border:.4cqw solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:1cqw;line-height:1.2;transition:transform .12s}
+#recipe .ct .btns a.o{background:var(--v)}
+#recipe .ct .btns a:hover,#recipe .ct .btns button:hover{transform:translateY(-.4cqw)}
+#recipe .ct .btns a:focus-visible,#recipe .ct .btns button:focus-visible{outline:.6cqw solid var(--v);outline-offset:.6cqw}
+#recipe .ct .btns button[aria-pressed=true]{background:#fff;color:var(--ink)}
+#recipe .ct .toast{position:absolute;left:50%;bottom:12cqw;transform:translate(-50%,2cqw);background:var(--ink);color:#fff;font-weight:700;font-size:3cqw;padding:2cqw 4cqw;border-radius:5cqw;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;white-space:nowrap}
+#recipe .ct .toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){#recipe .ct .toast,#recipe .ct .btns a,#recipe .ct .btns button{transition:none}}
+#recipe .ct .btns button span{background:none;color:inherit;padding:0;border-radius:0;font-size:inherit}
+
+/* 시안 4 POP v2 */
+#recipe .popw2{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:48px;align-items:start;margin-top:22px}
+#recipe .pop2{background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:14px;box-shadow:10px 10px 0 #000;overflow:hidden;display:flex;flex-direction:column;aspect-ratio:210/297;max-height:calc(100svh - 130px);width:100%;margin:0 auto;container-type:inline-size}
+#recipe .p2top{background:var(--v);color:#fff;padding:6cqw 8cqw 6cqw}
+#recipe .p2top .brandk{font-family:"Archivo Black",sans-serif;color:var(--y);font-size:3.6cqw;letter-spacing:.6cqw}
+#recipe .p2top h4{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:9.4cqw;line-height:1.18;margin:2cqw 0 0;color:#fff}
+#recipe .p2top p{margin:2.4cqw 0 0;font-weight:800;font-size:5cqw;color:#f1ecff}
+#recipe .p2mid{flex:1;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:2cqw;padding:4cqw 6cqw;min-height:0}
+#recipe .p2mid figure{margin:0;text-align:center}
+#recipe .p2mid svg{width:100%;max-height:30cqw;display:block;margin:0 auto}
+#recipe .p2mid figcaption{margin-top:2cqw;font-size:3.4cqw;color:var(--sub);line-height:1.35}
+#recipe .p2mid figcaption b{display:block;color:var(--ink);font-size:4.4cqw}
+#recipe .p2mid .pr{display:inline-block;margin-top:1.6cqw;background:var(--vsoft);color:var(--ink);border-radius:1.4cqw;padding:.8cqw 2cqw;font-size:3.2cqw;font-weight:700;white-space:nowrap}
+#recipe .p2mid .vs{font-family:"Archivo Black",sans-serif;color:var(--v);font-size:5.4cqw}
+#recipe .p2msg{border-top:.5cqw dashed #d9cfbd;padding:3.6cqw 8cqw}
+#recipe .p2msg b{display:block;font-size:4.6cqw}
+#recipe .p2msg span{font-size:3.6cqw;color:var(--sub);font-weight:600}
+#recipe .p2bot{display:grid;grid-template-columns:1fr auto auto;gap:3cqw;align-items:center;background:var(--vsoft);border-top:.6cqw solid var(--ink);padding:3.6cqw 5cqw 3.6cqw 8cqw}
+#recipe .p2bot b{display:block;font-size:3.8cqw;line-height:1.3}
+#recipe .p2bot span{display:block;font-size:3.3cqw;color:var(--sub);font-weight:600;margin-top:.6cqw}
+#recipe .p2bot .r{text-align:right}
+#recipe .p2bot svg.qr{width:19cqw;height:19cqw;border:0;border-radius:0}
+#recipe .spec{margin:0;display:grid}
+#recipe .spec>div{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+#recipe .spec>div:first-child{padding-top:0}
+#recipe .spec dt{color:var(--y);font-weight:800;font-size:14px}
+#recipe .spec dd{margin:8px 0 0;color:#fff;font-size:18px;line-height:1.45}
+#recipe .spec dd small{display:block;color:rgba(255,255,255,.65);font-size:14px;margin-top:4px}
+@media(max-width:820px){#recipe .popw2{grid-template-columns:1fr;gap:28px}#recipe .pop2{max-width:380px}}
+
+#recipe .pop2{aspect-ratio:auto;max-height:none}
+#recipe .p2mid{flex:none;padding:6cqw 6cqw 5cqw}
+#recipe .p2mid svg{max-height:34cqw}
+#recipe .p2bot{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l q" "r q";row-gap:2.4cqw}
+#recipe .p2bot>div:first-child{grid-area:l}
+#recipe .p2bot .r{grid-area:r;text-align:left}
+#recipe .p2bot .r span br{display:none}
+#recipe .p2bot svg.qr{grid-area:q;width:22cqw;height:22cqw}
+
+/* POP: smaller so heading + POP fit one screen */
+#recipe .popw2{grid-template-columns:auto minmax(0,1fr);gap:44px}
+#recipe .pop2{width:max(240px,min(330px,calc((100vh - 220px) / 1.8)));width:max(240px,min(330px,calc((100svh - 220px) / 1.8)))}
+@media(max-width:820px){#recipe .popw2{grid-template-columns:1fr}#recipe .pop2{margin:0 auto}}
+#recipe .pop2{width:max(200px,min(330px,calc((100vh - 250px) / 1.9)));width:max(200px,min(330px,calc((100svh - 250px) / 1.9)))}
+@media(max-height:720px){#recipe .spec>div{padding:9px 0}#recipe .spec dd{font-size:16px;margin-top:4px}#recipe .spec dd small{font-size:13px;margin-top:2px}}
+#recipe .pop2{width:max(230px,min(370px,calc((100vh - 200px) / 1.85)));width:max(230px,min(370px,calc((100svh - 200px) / 1.85)))}
+
+#recipe .mapb .bg4 li small,#recipe .mapb .steps2 li small{display:block;font-size:12.5px;color:#555;font-weight:500;margin-top:2px;line-height:1.4}
+#recipe .mapb .bg4 ul{font-size:14px;line-height:1.45}
+#recipe .mapb .bg4 ul li{margin:0 0 8px}
+#recipe .mapb .steps2{gap:9px;font-size:14px}
+#recipe .mapb .enc{background:#f4f0ff}
+#recipe .mapb .encard{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.5;font-family:inherit}
+#recipe .mapb .encard b{display:block;color:var(--v);font-size:15px;margin-bottom:4px}
+#recipe .mapb .encard p{margin:6px 0 0}
+#recipe .mapb .fn{font-size:12px;color:#666;margin:10px 0 0}
+#recipe .mapb .encard,#recipe .mapb .encard *{font-family:"Pretendard",system-ui,-apple-system,"Segoe UI",sans-serif}
+#recipe .mapb .encard .tbd{font-size:inherit;padding:0 5px;margin:0 1px;display:inline;line-height:inherit;border-width:1.5px}
+#recipe .mapb .bg4 ul,#recipe .mapb .steps2{font-size:14.5px}
+@media(max-height:720px) and (min-width:1001px){#recipe #sian8 .muted{margin-bottom:6px}#recipe .mapb .bh{padding-top:10px;padding-bottom:10px}#recipe .mapb .bg4>div{padding-top:12px;padding-bottom:12px}#recipe .mapb .bg4 h4{margin-bottom:6px}#recipe .mapb .bg4 ul,#recipe .mapb .steps2{font-size:13.5px}#recipe .mapb .bg4 ul li{margin-bottom:5px}#recipe .mapb .steps2{gap:5px}#recipe .mapb .bg4 li small,#recipe .mapb .steps2 li small{font-size:12px}#recipe .mapb .encard{font-size:12.5px;padding:9px 11px}#recipe .mapb .fn{margin-top:6px;font-size:11.5px}#recipe .mapb .bend{padding:9px 16px}}
+#recipe .mapb .mkey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+#recipe .mapb .mkey>div{padding:14px 18px;display:grid;gap:6px;align-content:start}
+#recipe .mapb .mkey>div+div{border-left:2px solid var(--line)}
+#recipe .mapb .mkey span{justify-self:start;background:var(--v);color:#fff;font-weight:800;font-size:12px;padding:2px 9px;border-radius:999px}
+#recipe .mapb .mkey b{font-size:15px;line-height:1.45;color:var(--ink)}
+#recipe .mapb .mmore>summary{cursor:pointer;list-style:none;padding:11px 18px;border-top:2px solid var(--ink);background:#f4f0ff;font-size:13.5px;color:#555;font-weight:600}
+#recipe .mapb .mmore>summary::-webkit-details-marker{display:none}
+#recipe .mapb .mmore>summary .op,#recipe .mapb .mmore>summary .cl{font-weight:800;color:var(--v);font-size:14.5px}
+#recipe .mapb .mmore>summary .op::after{content:" ▾"}#recipe .mapb .mmore>summary .cl::after{content:" ▴"}
+#recipe .mapb .mmore>summary .cl,#recipe .mapb .mmore[open]>summary .op{display:none}
+#recipe .mapb .mmore[open]>summary .cl{display:inline}
+#recipe .mapb .mmore>summary:hover{background:#ebe3ff}
+#recipe .mapb .mmore>.bg4{border-top:2px solid var(--ink)}
+@media(max-width:760px){#recipe .mapb .mkey{grid-template-columns:1fr}#recipe .mapb .mkey>div+div{border-left:0;border-top:2px solid var(--line)}}
+#idea .lead2{margin:-6px 0 22px;font-size:16px;opacity:.92}
+#idea .pmap .box{display:flex;flex-direction:column;gap:8px}
+#idea .pmap .pq{align-self:flex-start;background:var(--y);color:var(--ink);font-weight:800;font-size:13.5px;padding:3px 10px;border-radius:999px}
+#idea .pmap h3{margin:2px 0 0}
+#idea .pmap p{margin:0;flex:1}
+#idea .pmap .pgo{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+#idea .pmap .pgo a{font-size:13px;font-weight:800;text-decoration:none;color:var(--v);background:#fff;border:2px solid var(--ink);border-radius:8px;padding:4px 9px}
+#idea .pmap .pgo a::after{content:" ↓"}
+#idea .pmap .pgo a:hover{background:var(--y)}
+#recipe .fold .mkey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+#recipe .fold .mkey>div{padding:14px 18px;display:grid;gap:6px;align-content:start}
+#recipe .fold .mkey>div+div{border-left:2px solid var(--line)}
+#recipe .fold .mkey span{justify-self:start;background:var(--v);color:#fff;font-weight:800;font-size:12px;padding:2px 9px;border-radius:999px}
+#recipe .fold .mkey b{font-size:15px;line-height:1.45;color:var(--ink)}
+#recipe .fold .mmore>summary{cursor:pointer;list-style:none;padding:11px 18px;border-top:2px solid var(--ink);background:#f4f0ff;font-size:13.5px;color:#555;font-weight:600}
+#recipe .fold .mmore>summary::-webkit-details-marker{display:none}
+#recipe .fold .mmore>summary .op,#recipe .fold .mmore>summary .cl{font-weight:800;color:var(--v);font-size:14.5px}
+#recipe .fold .mmore>summary .op::after{content:" ▾"}#recipe .fold .mmore>summary .cl::after{content:" ▴"}
+#recipe .fold .mmore>summary .cl,#recipe .fold .mmore[open]>summary .op{display:none}
+#recipe .fold .mmore[open]>summary .cl{display:inline}
+#recipe .fold .mmore>summary:hover{background:#ebe3ff}
+#recipe .fold .mmore>.bg4{border-top:2px solid var(--ink)}
+@media(max-width:760px){#recipe .fold .mkey{grid-template-columns:1fr}#recipe .fold .mkey>div+div{border-left:0;border-top:2px solid var(--line)}}
+
+/* motion */
+@keyframes obUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes obPop{0%{transform:scale(.6) rotate(-12deg);opacity:0}70%{transform:scale(1.08) rotate(4deg);opacity:1}100%{transform:none}}
+@keyframes obWob{0%,100%{transform:rotate(0)}50%{transform:rotate(-1.2deg)}}
+.js-mo .rv{opacity:0}
+.js-mo .rv.in{animation:obUp .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+.hero h1{animation:obUp .8s cubic-bezier(.2,.7,.2,1) both}
+.hero .lead,.hero .go{animation:obUp .8s .15s cubic-bezier(.2,.7,.2,1) both}
+.hero .tags .pt{animation:obUp .8s cubic-bezier(.2,.7,.2,1) both}
+.hero .tags .pt:nth-child(2){animation-delay:.15s}.hero .tags .pt:nth-child(3){animation-delay:.3s}
+.hero .tags .stk{animation:obPop .6s .9s both}
+.box,.card,#idea .pmap .box,#recipe .brief{transition:transform .25s ease,box-shadow .25s ease}
+.box:hover,.card:hover,#idea .pmap .box:hover{transform:translateY(-4px)}
+#recipe .pop2:hover{animation:obWob .6s ease}
+#idea .pmap .pgo a{transition:transform .15s}#idea .pmap .pgo a:hover{transform:translateY(-2px)}
+.go a{transition:transform .2s}.go a:hover{transform:translateX(4px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js-mo .rv{opacity:1}}
+
+/* 가격 비교 */
+#price .lead2{margin:-4px 0 16px;color:var(--sub)}
+#price .pkey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--paper);border:2px solid var(--ink);border-radius:14px;overflow:hidden}
+#price .pkey>div{padding:14px 18px;display:grid;gap:6px;align-content:start}
+#price .pkey>div+div{border-left:2px solid var(--line)}
+#price .pkey span{justify-self:start;background:var(--v);color:#fff;font-weight:800;font-size:12px;padding:2px 9px;border-radius:999px}
+#price .pkey>div:last-child span{background:var(--y);color:var(--ink)}
+#price .pkey b{font-size:15px;line-height:1.45}
+#price .pkey a{color:var(--v);white-space:nowrap}
+#price .pcmp{margin-top:14px;background:var(--paper);border:2px solid var(--ink);border-radius:14px}
+#price .pcmp table{min-width:860px;width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.4}
+#price .pcmp th{background:var(--ink);color:#fff;text-align:left;padding:9px 10px;font-size:12.5px;font-weight:700}
+#price .pcmp td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:top}
+#price .pcmp td b{color:var(--ink)}
+#price .pcmp small{display:block;color:var(--sub);font-size:11.5px;margin-top:2px}
+#price .pcmp s{color:var(--sub)}
+#price .pcmp .d{font-weight:800;white-space:nowrap}
+#price .pcmp .lo{color:#0a7d4f}#price .pcmp .hi{color:var(--r)}#price .pcmp .eq{color:var(--sub)}
+#price .tbd{display:inline-block;background:#fff3b0;border:1.5px dashed var(--r);color:var(--r);font-weight:800;font-size:11.5px;padding:1px 7px;border-radius:6px}
+@media(max-width:760px){#price .pkey{grid-template-columns:1fr}#price .pkey>div+div{border-left:0;border-top:2px solid var(--line)}}
+@media(max-height:720px) and (min-width:1001px){#price .lead2{margin-bottom:10px;font-size:14.5px}#price .pkey>div{padding:9px 16px;gap:4px}#price .pcmp{margin-top:10px}#price .pcmp td{padding:6px 10px}#price .pcmp th{padding:7px 10px}#price .note{margin-top:8px;font-size:12px}}
+
+/* 입사 전 채울 칸 */
+#plan .todo{margin:6px 0 22px;background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:18px 20px}
+#plan .todo h3{margin:0 0 4px;font-size:19px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+#plan .todo h3 small{font-size:13px;color:var(--r);font-weight:700}
+#plan .todo>.muted{margin:0 0 12px;font-size:14px}
+#plan .todo .tbd{display:inline-block;background:#fff3b0;border:1.5px dashed var(--r);color:var(--r);font-weight:800;font-size:12px;padding:0 7px;border-radius:6px}
+#plan .tg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#plan .tc{border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;background:#fff}
+#plan .tc h4{margin:0 0 8px;font-size:14.5px;display:flex;align-items:center;gap:8px}
+#plan .tc h4 b{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 6px;border-radius:999px;background:var(--y);border:2px solid var(--ink);font-family:"Archivo Black",sans-serif;font-size:13px}
+#plan .tc ul{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:13.5px;line-height:1.4}
+#plan .tc li{position:relative;padding-left:22px}
+#plan .tc li::before{content:"";position:absolute;left:0;top:2px;width:13px;height:13px;border:2px solid var(--r);border-radius:3px;background:#fff3b0}
+#plan .tc li.x::before{border-color:var(--sub);background:#fff}
+#plan .tc li i{font-style:normal;color:var(--sub);font-size:12px}
+#plan .tc .to{margin:auto 0 0;padding-top:10px;font-size:12.5px;color:var(--sub)}
+#plan .tc .to a{color:var(--v);font-weight:700}
+@media(max-width:1000px){#plan .tg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#plan .tg{grid-template-columns:1fr}}
+
+#plan .todo .tkey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+#plan .todo .tkey a{display:flex;align-items:center;gap:8px;text-decoration:none;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font-weight:700;font-size:14px}
+#plan .todo .tkey a:hover{border-color:var(--v)}
+#plan .todo .tkey b{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 6px;border-radius:999px;background:var(--y);border:2px solid var(--ink);font-family:"Archivo Black",sans-serif;font-size:13px}
+#plan .tmore>summary{cursor:pointer;list-style:none;margin-top:12px;font-size:14px;font-weight:800;color:var(--v)}
+#plan .tmore>summary::-webkit-details-marker{display:none}
+#plan .tmore>summary .op::after{content:" ▾"}#plan .tmore>summary .cl::after{content:" ▴"}
+#plan .tmore>summary .cl,#plan .tmore[open]>summary .op{display:none}#plan .tmore[open]>summary .cl{display:inline}
+#plan .tmore .tg{margin-top:12px}
+@media(max-width:1000px){#plan .todo .tkey{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 실행 순서 2x2 */
+#plan .lead2{margin:-4px 0 14px;color:var(--sub)}
+#plan .mx{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 0 22px 22px;margin-bottom:4px}
+#plan .mx .ya{position:absolute;left:0;top:0;bottom:22px;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-size:12px;font-weight:800;color:var(--sub)}
+#plan .mx .xa{position:absolute;left:22px;right:0;bottom:0;text-align:center;font-size:12px;font-weight:800;color:var(--sub)}
+#plan .q{border:2px solid var(--ink);border-radius:12px;padding:10px 14px;background:var(--paper)}
+#plan .q1{background:var(--y)}
+#plan .q3,#plan .q4{border-color:var(--line);border-width:1.5px}
+#plan .q h4{margin:0 0 8px;font-size:15px}
+#plan .q h4 small{font-weight:600;font-size:12px;color:var(--sub);margin-left:6px}
+#plan .q1 h4 small{color:var(--ink)}
+#plan .cs{display:flex;flex-wrap:wrap;gap:6px}
+#plan .cs a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:#fff;border:1.5px solid var(--ink);border-radius:999px;padding:3px 11px 3px 4px;font-size:13px;font-weight:700}
+#plan .cs a:hover{background:var(--vsoft)}
+#plan .cs b{display:inline-grid;place-items:center;width:21px;height:21px;border-radius:50%;background:var(--v);color:#fff;font-family:"Archivo Black",sans-serif;font-size:11px}
+#plan .mxn{margin:0 0 16px;font-size:12.5px;color:var(--sub)}
+#plan .sx{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+#plan .sx a{font-size:12px;font-weight:800;color:var(--v);background:var(--vsoft);border-radius:999px;padding:2px 9px;text-decoration:none}
+@media(max-width:560px){#plan .mx{grid-template-columns:1fr}}
+
+/* 입사 후 3개월 (월별) */
+#plan .mo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:m}
+#plan .mo .box{border-top:8px solid var(--y);position:relative;display:flex;flex-direction:column}
+#plan .mo .box+.box::before{content:"→";position:absolute;left:-15px;top:22px;font-weight:900;color:var(--v);font-size:16px}
+#plan .mo .mh{display:flex;align-items:baseline;gap:8px}
+#plan .mo .mh .en{color:var(--v);font-size:20px}
+#plan .mo h3{margin:0;font-size:19px}
+#plan .mo .why{margin:6px 0 12px;font-size:14px;color:var(--sub);line-height:1.5}
+#plan .mo ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#plan .mo li{display:grid;gap:2px}
+#plan .mo li a{display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:14.5px;text-decoration:none;color:var(--ink)}
+#plan .mo li a:hover{color:var(--v)}
+#plan .mo li b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--v);color:#fff;font-family:"Archivo Black",sans-serif;font-size:11px}
+#plan .mo li span{font-size:12.5px;color:var(--sub);padding-left:29px}
+@media(max-width:900px){#plan .mo{grid-template-columns:1fr}#plan .mo .box+.box::before{content:"↓";left:50%;top:-17px}}
+
+/* 직접 만든 도구 */
+#works .lead2{margin:-4px 0 0;color:var(--sub)}
+#works .tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+#works .tools .work{flex-direction:row}
+#works .tools .work img{width:38%;height:auto;aspect-ratio:auto;object-fit:contain;align-self:stretch;background:#fff;border-bottom:0;border-right:2px solid var(--ink);flex:none}
+#works .tools .use{font-size:13.5px;color:var(--ink);background:var(--vsoft);border-radius:8px;padding:7px 10px;margin:4px 0 8px}
+#works .tools .use a{color:var(--v);font-weight:800}
+@media(max-width:900px){#works .tools{grid-template-columns:1fr}}
+@media(max-width:520px){#works .tools .work{flex-direction:column}#works .tools .work img{width:100%;aspect-ratio:4/5;border-right:0;border-bottom:2px solid var(--ink)}}
+</style>
+</head>
+<body>
+
+<div class="ticker" aria-hidden="true"><div class="row">
+ <span>THIS WEEK'S PICK · 뷰티 마케터 백가영 입고</span><span>리뷰 약 1.4만 건 분석</span><span>AI 숏폼 27편 제작</span><span>브랜드 5곳 프로젝트</span><span>시딩 22명 3티어 기획</span><span>카드뉴스 1편 약 20분</span><span>입사 가능 2027.01.07~</span>
+ <span>THIS WEEK'S PICK · 뷰티 마케터 백가영 입고</span><span>리뷰 약 1.4만 건 분석</span><span>AI 숏폼 27편 제작</span><span>브랜드 5곳 프로젝트</span><span>시딩 22명 3티어 기획</span><span>카드뉴스 1편 약 20분</span><span>입사 가능 2027.01.07~</span>
+</div></div>
+
+<nav aria-label="목차"><div class="wrap">
+ <a class="logo" href="#top">BAEK GAYOUNG<b>× OFF</b></a>
+ <a class="m" href="#study">오프뷰티 분석</a><a class="m" href="#idea">제안</a><a class="m" href="#recipe">오프뷰티 시안</a><a class="m" href="#lessons">연결</a><a class="m" href="#brands">브랜드 5곳</a><a class="m" href="#works">직접 만든 도구</a><a class="m" href="#plan">입사 후</a><a class="m" href="#contact">연락처</a>
+</div></nav>
+
+<header class="band" id="top"><div class="wrap hero">
+ <div>
+  <div class="aisle"><span class="no">OFF BEAUTY</span><span class="tx">뷰티 마케팅 담당자 지원 · 포트폴리오</span></div>
+  <h1>200개 브랜드 속에서<br><em>"오늘 사야 할 이유"</em>를<br>콘텐츠로 만드는 백가영입니다</h1>
+  <p class="lead">오프뷰티 리뷰와 SNS를 직접 분석하고, <b>오프뷰티용 시안 8개</b>를 만들었습니다. 5개 브랜드에서 고객이 망설이는 이유에 답해 온 경험이 바탕입니다.</p>
+  <div class="go"><a href="#recipe">오프뷰티 시안 먼저 보기 →</a><span>캐러셀 2세트 · 매장 숏폼 A/B · 매대 POP · 틱톡 4주 운영표 · 크리에이터 브리프 · 손님 참여 캠페인 · 지도 정비안</span></div>
+  <div class="chips">
+   <span class="chip">배재대 뷰티케어학과 졸업 (2026.02)</span>
+   <span class="chip">맞춤형화장품상담전문가 2급</span>
+   <span class="chip">숏폼 · CapCut · Claude Code</span>
+   <span class="chip">@weekly.beauty.recipe 운영</span>
+  </div>
+  <div class="stats">
+   <div><b>5</b><span>브랜드 프로젝트</span></div>
+   <div><b>1.4만+</b><span>분석한 리뷰 (건)</span></div>
+   <div><b>27</b><span>AI 숏폼 (편)</span></div>
+   <div><b>22</b><span>시딩 기획 (명)</span></div>
+  </div>
+ </div>
+ <div class="tags" aria-label="공고가 원하는 것과 이미 해 본 것">
+  <div class="pt"><div class="was">공고 · <s>콘텐츠 기획·제작</s></div><div class="now">5개 브랜드<br>AI 숏폼 27편 제작</div><div class="bc"></div><div class="stk">이미<br>해 봄</div></div>
+  <div class="pt"><div class="was">공고 · <s>인플루언서 시딩·체험단</s></div><div class="now">22명 3티어 시딩 +<br>30명 2주 체험단 기획</div><div class="bc"></div><div class="stk">기획<br>완료</div></div>
+  <div class="pt"><div class="was">공고 · <s>바이럴 성과 분석</s></div><div class="now">리뷰 1.4만 건 ·<br>메타 광고 328개 분류</div><div class="bc"></div><div class="stk">숫자로<br>말함</div></div>
+ </div>
+</div></header>
+
+<section class="band alt" id="study"><div class="wrap">
+ <div class="aisle"><span class="no">AISLE 01</span><span class="tx">오프뷰티 직접 분석</span></div>
+ <h2>오프뷰티 리뷰와 SNS를 직접 살펴봤습니다</h2>
+ <div class="facts">
+  <div class="box fact"><div class="big">50여 곳</div><p class="muted">매장 수 (2026.10) · 1호점 출범 1년 반</p></div>
+  <div class="box fact"><div class="big">최대 90%</div><p class="muted">정가 대비 할인 (유통기한 임박 상품)</p></div>
+  <div class="box fact"><div class="big">1.8만</div><p class="muted">인스타그램 팔로워 · 사실상 메인 채널</p></div>
+  <div class="box fact"><div class="big">28명</div><p class="muted">틱톡 팔로워 (2026.12.03 확인) · 거의 운영 안 됨</p></div>
+ </div>
+
+ <div class="two">
+  <div class="card"><h4>손님이 좋아하는 것</h4>
+   <ul class="chk">
+    <li><b>가격</b> · "29,000원 선크림을 9,000원에 샀다"</li>
+    <li><b>보물찾기 재미</b> · 몰랐던 인디 브랜드를 새로 발견</li>
+    <li><b>소모품 쟁이기</b> · 마스크팩·클렌징·구강용품</li>
+    <li><b>편하게 둘러보기·기념품</b> · 외국인 손님 후기</li>
+    <li><b>행사</b> · 바스켓데이에는 매장 앞에 줄</li>
+   </ul></div>
+  <div class="card"><h4>손님이 망설이는 것</h4>
+   <ul class="chk warn">
+    <li><b>체감 할인이 들쭉날쭉</b> · "UP TO 90%"에 비해 덜 싸다, 인터넷이 더 쌌다</li>
+    <li><b>헷갈리는 가격표</b> · 할인율이 박스가 아니라 낱개 기준</li>
+    <li><b>유통기한</b> · 거의 모든 후기가 "꼭 확인하라"</li>
+    <li><b>정품인지 찜찜</b> · "이 가격에 정품이 맞나 싶어 안 사게 된다"</li>
+    <li><b>모르는 브랜드가 많다</b> · 외국인 손님은 빈손으로 나가기도</li>
+   </ul></div>
+ </div>
+
+ <div class="tw" style="margin-top:20px"><table><thead><tr><th>인스타그램 최근 피드 56개</th><th>보이는 것</th></tr></thead><tbody>
+  <tr><td>가장 많은 유형</td><td>O-FRIENDS 크리에이터 협업 릴스 · 하울 (공식 게시물은 14개 정도)</td></tr>
+  <tr><td>잘하는 점</td><td>"600원 마스크팩"처럼 <b>가격이 숫자로 바로 보임</b> · 한·영·일 3개 언어</td></tr>
+  <tr><td>반응</td><td>좋아요 숨김 · 댓글을 확인한 공식 게시물 8개 중 <b>6개가 댓글 0개</b></td></tr>
+  <tr><td>비어 있는 것</td><td>리뷰 속 걱정(정품·유통기한·할인 체감)을 풀어 주는 콘텐츠가 <b>거의 없음</b></td></tr>
+ </tbody></table></div>
+
+ <div class="take">결론: 오프뷰티는 <b>"싸다"는 건 잘 알리고 있지만, "믿고 사도 된다"는 아직 말하지 않고 있습니다.</b> 그리고 공고에 있는 틱톡은 거의 비어 있습니다. 제가 5개 브랜드에서 해 온 일, 즉 리뷰 속 망설임에 답하는 콘텐츠가 바로 이 빈자리에 맞는다고 봤습니다.</div>
+ <p class="note">지원자 직접 조사 (2026.11~12) · 구글 리뷰(망원 5.0 · 인사 4.9 · 광장시장 4.8), 네이버 블로그·해외 후기, 인스타그램 @offbeauty.kr. 구글 리뷰 이벤트가 있어 평점은 참고만 했습니다. 매장 수: 데일리안.</p>
+</div></section>
+
+<section class="band" id="price"><div class="wrap">
+ <div class="aisle"><span class="no">AISLE 01-2</span><span class="tx">가격 비교</span></div>
+ <h2>"생각보다 덜 싸다"는 어디와 비교해서 나올까</h2>
+ <p class="lead2">손님이 실제로 비교하는 곳과 같은 제품 4개를 나란히 놓았습니다. 오프뷰티 가격은 아직 방문 전이라 <b>블로그 후기 가격</b>으로 먼저 계산했습니다.</p>
+ <div class="pkey">
+  <div><span>올리브영 세일가와 비교</span><b>틴트 2종 모두 3,400~3,800원 더 쌈</b></div>
+  <div><span>온라인 최저가와 비교</span><b>4개 중 2개 더 쌈 · 1개 거의 같음 · 1개 1,100원 더 비쌈</b></div>
+  <div><span>그래서</span><b>"덜 싸다"는 온라인 최저가와 견줄 때 나옵니다 → 정가·세일가를 함께 보여 주기 <a href="#sian1">시안 1</a> · <a href="#sian4">시안 4</a></b></div>
+ </div>
+ <div class="tw pcmp"><table><thead><tr><th>제품</th><th>오프뷰티<br>매장가</th><th>오프뷰티<br>후기 가격 (참고)</th><th>올리브영 온라인</th><th>다이소</th><th>온라인 최저가</th><th>후기 가격<br>vs 최저가</th></tr></thead><tbody>
+  <tr><td><b>롬앤 더 쥬시 래스팅 틴트</b><small>3.5g</small></td><td><span class="tbd">방문 후</span></td><td>6,000원<small>성수 · 10월</small></td><td><s>13,000</s> 세일 9,400원</td><td>없음<small>비슷한 틴트: 플레이101 물광톡 3,000원</small></td><td>5,730~8,600원<small>쿠팡 · 컬러마다 다름</small></td><td class="d eq">+270원<small>거의 같음</small></td></tr>
+  <tr><td><b>메리몽드 체리하트 메가 틴트</b><small>5g</small></td><td><span class="tbd">방문 후</span></td><td>7,000원<small>광장시장 · 9월</small></td><td><s>15,000</s> 세일 10,800원</td><td>없음<small>비슷한 틴트: 딘토 플럼핑 립틴트 5,000원</small></td><td>7,900원<small>다나와 · 배송비 별도</small></td><td class="d lo">−900원</td></tr>
+  <tr><td><b>리더스 쿨링 진정 패드 리필</b><small>130ml · 80매 · 후기 표기 "테카 쿨링 패드 리필"</small></td><td><span class="tbd">방문 후</span></td><td>8,000원<small>성수 · 10월</small></td><td>검색 결과 없음</td><td>같은 브랜드 다른 패드<small>60매 5,000원</small></td><td>9,440원<small>쿠팡 · 와우 회원만 무료배송</small></td><td class="d lo">−1,440원<small>1매 100원 vs 118원</small></td></tr>
+  <tr><td><b>AHC 캡처 솔루션 카밍 앰플</b><small>50ml</small></td><td><span class="tbd">방문 후</span></td><td>11,000원<small>성수 · 10월</small></td><td>검색 결과 없음</td><td>같은 브랜드 다른 세럼<small>25ml 5,000원</small></td><td>9,900원<small>쿠팡 · 무료배송</small></td><td class="d hi">+1,100원<small>더 비쌈 · 1ml 220원 vs 198원</small></td></tr>
+ </tbody></table></div>
+ <p class="note">지원자 직접 조사 · 올리브영몰 · 다이소몰 · 쿠팡 · 다나와 2026.12.04 확인. 후기 가격은 네이버 블로그(성수 메가팩토리점 10월, 광장시장점 9월)라 매장·시기에 따라 다를 수 있고, 매장가를 채우면 다시 계산합니다. 다이소 칸은 다른 제품이라 감을 잡는 용도입니다. 리더스 공식몰 리필은 9,800원 + 배송비 3,000원.</p>
+</div></section>
+
+<section class="band violet" id="idea"><div class="wrap">
+ <div class="aisle"><span class="no">AISLE 02</span><span class="tx">제안</span></div>
+ <h2>찾은 문제 4개, 이렇게 풀었습니다</h2>
+ <p class="lead2">아래 시안 8개는 모두 이 4가지 문제에 대한 답입니다. 시안 이름을 누르면 바로 이동합니다.</p>
+ <div class="prop pmap">
+  <div class="box"><span class="pq">"생각보다 덜 싸다"</span><h3>얼마나 싼지 한눈에</h3><p>정가 합계로 득템을 보여 주고, 할인율이 <b>낱개 기준</b>이라는 걸 매대에서 바로 알려 줍니다.</p><div class="pgo"><a href="#sian1">시안 1 득템 레시피</a><a href="#sian4">시안 4 매대 POP</a><a href="#price">가격 비교 ↑</a></div></div>
+  <div class="box"><span class="pq">"정품 맞아? 유통기한은?"</span><h3>사기 전에 먼저 답하기</h3><p>유통기한 읽는 법과 물건을 사 오는 방식을 쉬운 말로. 지도 소개글과 리뷰 답글에서도 같은 답을.</p><div class="pgo"><a href="#sian2">시안 2 믿고 사는 법</a><a href="#sian8">시안 8 지도 정비안</a></div></div>
+  <div class="box"><span class="pq">"틱톡 팔로워 28명"</span><h3>매대만 찍어 0부터</h3><p>얼굴 없이 매대와 손으로, 첫 3초 질문형 자막. 4주 동안 요일별 형식을 비교합니다.</p><div class="pgo"><a href="#sian3">시안 3 매장 숏폼 A/B</a><a href="#sian5">시안 5 틱톡 4주 운영표</a></div></div>
+  <div class="box"><span class="pq">"공식 게시물 댓글 0개"</span><h3>손님이 직접 올리게</h3><p>이미 함께하는 크리에이터와 매장 손님이 득템을 올리고, 공식 계정이 다시 소개합니다.</p><div class="pgo"><a href="#sian6">시안 6 O-FRIENDS 브리프</a><a href="#sian7">시안 7 #오늘의득템</a></div></div>
+ </div>
+ <p class="note">지원자의 아이디어이며 오프뷰티 공식 자료가 아닙니다.</p>
+</div></section>
+
+<section class="band" id="recipe"><div class="wrap">
+ <div class="aisle"><span class="no">AISLE 03</span><span class="tx">오프뷰티 시안</span></div>
+ <h2>오프뷰티를 위해 직접 만든 것</h2>
+ <div class="sian" id="sian1">
+  <div class="sx"><h3 class="sub3"><span>시안 1</span>"이번 주 득템 레시피" 캐러셀</h3>
+  <p class="muted">오프뷰티 입점 브랜드(롬앤 · 조선미녀 · 메디필)의 대표 제품으로 만들었습니다. 표지는 정가 합계로 '득템' 감각을, 5장은 리뷰 속 걱정(유통기한 · 할인율 기준 · 매장별 차이)에 답합니다. ‹ › 버튼이나 점을 눌러 넘겨 보세요.</p>
+  <p class="note">정가 · 제품 사진: 각 브랜드 공식몰 (2026.12.03 확인). 세 브랜드는 오프뷰티 입점 브랜드로 보도되었으나(서울파이낸스), 이 제품의 재고와 매장가는 매장에서 확인해 노란 점선 칸을 채울 예정입니다. 지원용 시안이며 오프뷰티 공식 콘텐츠가 아닙니다.</p></div>
+  <div class="sv"><div class="viewer">
+ <button class="nav prev" type="button" aria-label="이전 장">‹</button>
+ <div class="row" tabindex="0" role="region" aria-label="득템 레시피 캐러셀, 좌우로 넘기기">
+ <!-- 1 cover -->
+ <div class="fr"><section class="s cv">
+  <div class="hdr"><span class="lg">OFF<b>%</b> RECIPE</span><span class="pg">01 / 06</span></div>
+  <div class="ey">WEEKLY PICK · VOL.1</div>
+  <h2>이번 주<br><em>득템 레시피</em></h2>
+  <p class="sb">정가로는 3만 2천 원어치,<br>오프뷰티에선 얼마?</p>
+  <div class="stk">틴트·선크림<br>·마스크</div>
+  <div class="rc"><div class="l"><span>롬앤 틴트</span><span>13,000</span></div><div class="l"><span>조선미녀 선크림</span><span>18,000</span></div><div class="l"><span>메디필 마스크</span><span>1,600</span></div><hr><div class="l t"><span>정가 합계</span><span>32,600원</span></div></div>
+  <div class="ft"><span>지원자 제안 시안</span><span>옆으로 넘기기 →</span></div>
+ </section></div>
+
+ <!-- 2 recipe -->
+ <div class="fr"><section class="s rp">
+  <div class="hdr"><span class="lg">OFF<b>%</b> RECIPE</span><span class="pg">02 / 06</span></div>
+  <div class="no">RECIPE 01 · LIP</div>
+  <h2>롬앤 더 쥬시 래스팅 틴트</h2>
+  <div class="cat">립 틴트 · 롬앤 대표 제품</div>
+  <div class="tag">
+   <div class="was">공식몰 정가</div>
+   <div class="now">13,000<small>원</small></div>
+   <div class="ph"><img src="https://cafe24.poxo.com/ec01/romand/6aDrbsrpgztyixM+aENnH1D89vbvN874SJZ0smDxiaa/k9zGF5hClK+Cdcc6Crl70h/a8RobAiR24eeOO4zRMg==/_/web/product/extra/big/202605/3f5f6b5d6a54b08344a5ae68cac03b7f.jpg" alt="롬앤 더 쥬시 래스팅 틴트 제품 사진" loading="lazy" referrerpolicy="no-referrer"><span class="cr">사진: 롬앤 공식몰</span></div>
+   <div class="why"><span class="chk">물광 립 스테디셀러</span></div>
+   <div class="bc"></div>
+  </div>
+  <div class="rcp">
+   <div><b>조리법</b><span>입술 안쪽에 먼저 바르고 바깥으로 펴 발라요</span></div>
+   <div><b>이런 분께</b><span>촉촉하게 반짝이는 립을 찾는 분</span></div>
+   <div><b>체크</b><span>컬러가 많아요. 매대에서 <b style="background:none;color:var(--r);padding:0">호수 이름</b>부터 확인</span></div>
+  </div>
+  <div class="ft"><span>오프뷰티가: <span class="tbd">매장가·날짜</span></span><span>→</span></div>
+ </section></div>
+
+ <!-- 3 recipe -->
+ <div class="fr"><section class="s rp">
+  <div class="hdr"><span class="lg">OFF<b>%</b> RECIPE</span><span class="pg">03 / 06</span></div>
+  <div class="no">RECIPE 02 · SUN</div>
+  <h2>조선미녀 맑은쌀선크림</h2>
+  <div class="cat">선크림 · SPF50+ PA++++</div>
+  <div class="tag">
+   <div class="was">공식몰 정가</div>
+   <div class="now">18,000<small>원</small></div>
+   <div class="ph"><img src="https://beautyofjoseon.co.kr/web/product/big/202606/66f2f2e117451a010b00ea5620a4f215.jpg" alt="조선미녀 맑은쌀선크림 제품 사진" loading="lazy" referrerpolicy="no-referrer"><span class="cr">사진: 조선미녀 공식몰</span></div>
+   <div class="why"><span class="chk">매일 바르는 소모품</span></div>
+   <div class="bc"></div>
+  </div>
+  <div class="rcp">
+   <div><b>조리법</b><span>스킨케어 마지막 단계, 외출 전에 넉넉히</span></div>
+   <div><b>이런 분께</b><span>매일 바를 선크림을 쟁여 두고 싶은 분</span></div>
+   <div><b>체크</b><span>뒷면 <b style="background:none;color:var(--r);padding:0">유통기한</b>을 보고, 다 쓸 수 있는 개수만 담기</span></div>
+  </div>
+  <div class="ft"><span>오프뷰티가: <span class="tbd">매장가·날짜</span></span><span>→</span></div>
+ </section></div>
+
+ <!-- 4 recipe -->
+ <div class="fr"><section class="s rp">
+  <div class="hdr"><span class="lg">OFF<b>%</b> RECIPE</span><span class="pg">04 / 06</span></div>
+  <div class="no">RECIPE 03 · MASK</div>
+  <h2>메디필 물톡스 PDRN 히알 수분 마스크</h2>
+  <div class="cat">시트 마스크 · 25ml 1매</div>
+  <div class="tag">
+   <div class="was">공식몰 정가</div>
+   <div class="now">1,600<small>원</small></div>
+   <div class="ph"><img src="https://medipeel.co.kr/web/product/big/202510/9e924575caa0cbef52f12cd8dcc12de0.jpg" alt="메디필 물톡스 PDRN 히알 수분 마스크 제품 사진" loading="lazy" referrerpolicy="no-referrer"><span class="cr">사진: 메디필 공식몰</span></div>
+   <div class="why"><span class="chk">낱개로 담기 좋은 값</span></div>
+   <div class="bc"></div>
+  </div>
+  <div class="rcp">
+   <div><b>조리법</b><span>세안·토너 후 붙였다가 떼고, 남은 에센스는 두드려 흡수</span></div>
+   <div><b>이런 분께</b><span>매일 한 장씩 부담 없이 쓰고 싶은 분</span></div>
+   <div><b>체크</b><span>할인율이 <b style="background:none;color:var(--r);padding:0">낱개 기준인지 묶음 기준인지</b> 가격표 확인</span></div>
+  </div>
+  <div class="ft"><span>오프뷰티가: <span class="tbd">매장가·날짜</span></span><span>→</span></div>
+ </section></div>
+
+ <!-- 5 tips -->
+ <div class="fr"><section class="s tp">
+  <div class="hdr"><span class="lg">OFF<b>%</b> RECIPE</span><span class="pg">05 / 06</span></div>
+  <h2>담기 전에<br>이것만 체크!</h2>
+  <p class="lead">득템을 진짜 득템으로 만드는 3가지</p>
+  <div class="tips">
+   <div class="tip"><span class="n">01</span><div><h3>유통기한 먼저</h3><p>임박 상품은 그만큼 싸요. 다 쓸 수 있는 기간인지 뒷면 날짜부터 봐요.</p></div></div>
+   <div class="tip"><span class="n">02</span><div><h3>할인율은 낱개? 묶음?</h3><p>가격표의 할인율이 낱개 기준인지 묶음 기준인지 한 번 더 확인해요.</p></div></div>
+   <div class="tip"><span class="n">03</span><div><h3>매장마다 달라요</h3><p>재고와 행사는 매장마다 달라요. 가기 전에 매장 행사 공지를 확인해요.</p></div></div>
+  </div>
+  <div class="ft"><span>오프뷰티 후기에서 가장 많이 나온 질문으로 골랐어요</span><span>→</span></div>
+ </section></div>
+
+ <!-- 6 cta -->
+ <div class="fr"><section class="s ct">
+  <div class="hdr"><span class="lg">OFF<b>%</b> RECIPE</span><span class="pg">06 / 06</span></div>
+  <h2>저장해 두고<br><em>매장에서 꺼내 보기</em></h2>
+  <div class="list"><div class="l"><span>□ 롬앤 더 쥬시 래스팅 틴트</span><span>13,000</span></div><div class="l"><span>□ 조선미녀 맑은쌀선크림</span><span>18,000</span></div><div class="l"><span>□ 메디필 물톡스 마스크 1매</span><span>1,600</span></div><div class="l" style="font-weight:900;border-top:.3cqw dashed var(--ink);margin-top:1cqw;padding-top:1cqw"><span>정가 합계</span><span>32,600원</span></div><div class="l" style="font-weight:900;color:var(--v)"><span>오프뷰티 합계</span><span><span class="tbd">매장가</span></span></div></div>
+  <div class="btns"><button type="button" class="svb" data-key="ob-recipe-vol1" aria-pressed="false"><span class="ic" aria-hidden="true">🔖</span><span class="lb">저장하기</span></button><a class="o" href="https://map.naver.com/p/search/%EC%98%A4%ED%94%84%EB%B7%B0%ED%8B%B0" target="_blank" rel="noopener">📍 가까운 매장 찾기 ↗</a></div><div class="toast" role="status" aria-live="polite"></div>
+  <p class="src">정가는 각 브랜드 공식몰 기준(2026.12.03)이에요. 오프뷰티 가격은 매장과 재고에 따라 달라요.</p>
+  <div class="ft"><span>다음 주 Vol.2에서 만나요</span><span>OFF%</span></div>
+ </section></div>
+</div>
+ <button class="nav next" type="button" aria-label="다음 장">›</button>
+</div>
+<div class="dots" role="tablist" aria-label="장 선택"></div></div>
+ </div>
+
+ <div class="ab tr">
+  <div class="sian" id="sian2">
+  <div class="sx"><h3 class="sub3"><span>시안 2</span>"믿고 사는 법" 안내 카드</h3>
+  <p class="muted">분석 결론(“싸다”는 알리지만 “믿고 사도 된다”는 말하지 않는다)에 대한 답입니다. 리뷰 속 망설임 세 가지(정품 · 유통기한 · 할인율)를 Q&amp;A 5장으로 풀었습니다.</p>
+  <p class="note">'오프뷰티가 직접 매입' · '유통기한 1년 이상 90%'는 언론 보도(서울파이낸스 · 데일리안 등) 기준이며, 노란 점선 칸은 게시 전 오프뷰티 확인이 필요한 부분입니다. 지원용 시안이며 오프뷰티 공식 콘텐츠가 아닙니다.</p></div>
+  <div class="sv"><div class="viewer">
+  <button class="nav prev" type="button" aria-label="이전 장">‹</button>
+  <div class="row" tabindex="0" role="region" aria-label="믿고 사는 법 캐러셀, 좌우로 넘기기">
+  <div class="fr"><section class="s cv">
+   <div class="hdr"><span class="lg">OFF<b>%</b> GUIDE</span><span class="pg">01 / 05</span></div>
+   <div class="ey">TRUST GUIDE · 믿고 사는 법</div>
+   <h2>이 가격,<br><em>왜 이렇게<br>싸요?</em></h2>
+   <p class="sb">담기 전에 궁금했던 3가지,<br>오프뷰티가 먼저 답해요</p>
+   <div class="qs"><span>정품 맞아요?</span><span>유통기한은요?</span><span>할인율 진짜예요?</span></div>
+   <div class="ft"><span>지원자 제안 시안</span><span>옆으로 넘기기 →</span></div>
+  </section></div>
+
+  <div class="fr"><section class="s tp">
+   <div class="hdr"><span class="lg">OFF<b>%</b> GUIDE</span><span class="pg">02 / 05</span></div>
+   <div class="no">Q1 · 정품 맞아요? 왜 싸요?</div>
+   <h2>브랜드에서<br>직접 사 와요</h2>
+   <div class="flow"><div><b>브랜드</b>재고·리뉴얼 전 상품</div><i>→</i><div class="o"><b>오프뷰티</b>직접 매입</div><i>→</i><div><b>매장</b>최대 90% 할인</div></div>
+   <p class="lead">중간 유통을 줄인 만큼 가격을 낮춰요. 이런 상품이 들어와요.</p>
+   <div class="chips"><span>패키지가 바뀌기 전 상품</span><span>행사가 끝나고 남은 기획 상품</span><span>브랜드 재고 상품</span></div>
+   <div class="ft"><span>출처: 언론 보도 · 게시 전 <span class="tbd">매입 경로 공식 확인</span></span><span>→</span></div>
+  </section></div>
+
+  <div class="fr"><section class="s tp">
+   <div class="hdr"><span class="lg">OFF<b>%</b> GUIDE</span><span class="pg">03 / 05</span></div>
+   <div class="no">Q2 · 유통기한은요?</div>
+   <h2>뒷면 날짜,<br>이렇게 읽어요</h2>
+   <div class="lbls">
+    <div class="lbl"><span class="k">사용기한</span><b>2027.06.30</b><p>→ <em>이 날까지</em> 써요</p></div>
+    <div class="lbl"><span class="k">제조일</span><b>2025.06.30</b><span class="pao">12M</span><p>→ 제조일만 있으면 <em>개봉 후 사용기간</em> 표시(12M = 12개월)를 함께 봐요</p></div>
+   </div>
+   <div class="call">언론 보도 기준 <b>유통기한 1년 이상 남은 상품이 90% 이상</b> <span class="tbd">공식 수치 확인</span><br>임박 상품은 더 싸요. 다 쓸 수 있는 기간인지 먼저 계산해요.</div>
+   <div class="ft"><span>날짜는 예시예요</span><span>→</span></div>
+  </section></div>
+
+  <div class="fr"><section class="s tp">
+   <div class="hdr"><span class="lg">OFF<b>%</b> GUIDE</span><span class="pg">04 / 05</span></div>
+   <div class="no">Q3 · 할인율 진짜예요?</div>
+   <h2>가격표는<br>이 순서로 봐요</h2>
+   <div class="pt"><span class="ex2">예시 가격표</span><div class="nm">클렌징폼 150ml</div><div class="w"><span class="c">1</span>정가 <s>18,000원</s></div><div class="d"><span class="c">2</span><em>70%</em> <b>5,400원</b></div><div class="u"><span class="c">3</span>1개 기준</div></div>
+   <div class="steps">
+    <div><span class="c">1</span><p><b>정가</b> · 브랜드 공식 판매가인지 봐요</p></div>
+    <div><span class="c">2</span><p><b>할인율</b> · 낱개 정가에서 얼마나 내렸는지예요</p></div>
+    <div><span class="c">3</span><p><b>기준</b> · 묶음이면 1개당 가격으로 나눠 봐요</p></div>
+   </div>
+   <div class="ft"><span>후기에서 가장 헷갈려 한 부분이에요</span><span>→</span></div>
+  </section></div>
+
+  <div class="fr"><section class="s ct">
+   <div class="hdr"><span class="lg">OFF<b>%</b> GUIDE</span><span class="pg">05 / 05</span></div>
+   <h2>담기 전<br><em>30초 체크</em></h2>
+   <div class="list"><div class="l"><span>□ 사용기한 · 개봉 후 사용기간</span></div><div class="l"><span>□ 할인율 기준 (낱개 · 묶음)</span></div><div class="l"><span>□ 포장 씰 · 뜯김 없는지</span></div><div class="l"><span>□ 궁금하면 직원에게 “어디서 왔어요?”</span></div></div>
+   <div class="btns"><button type="button" class="svb" data-key="ob-trust-guide" aria-pressed="false"><span class="ic" aria-hidden="true">🔖</span><span class="lb">저장하기</span></button><a class="o" href="https://www.instagram.com/offbeauty.kr/" target="_blank" rel="noopener">하이라이트 '믿고 사는 법' ↗</a></div><div class="toast" role="status" aria-live="polite"></div>
+   <p class="src">인스타 하이라이트에 고정하고, 같은 내용을 매대 POP로도 걸어 둘 수 있어요.</p>
+   <div class="ft"><span>지원자 제안 시안</span><span>OFF%</span></div>
+  </section></div>
+  </div>
+  <button class="nav next" type="button" aria-label="다음 장">›</button>
+  </div>
+  <div class="dots" role="tablist" aria-label="장 선택"></div></div>
+ </div>
+</div>
+ <div class="ab" id="sian3">
+  <h3 class="sub3"><span>시안 3</span>매장 숏폼 A/B · 같은 영상, 첫 자막만 다르게</h3>
+  <p class="muted">오프뷰티 매장 진열대를 담은 10초 세로 영상입니다. 화면은 같고 첫 자막만 바꿔, 어떤 말이 더 오래 보게 만드는지 비교하려고 만들었습니다.</p>
+  <div class="abv">
+   <figure><span class="abl">A</span><video src="offbeauty_media/offbeauty_a.mp4#t=0.5" controls playsinline muted loop preload="metadata"></video><figcaption><b>입고 알림형</b>"오프뷰티 입고, 클럽 파우더"<small>제품 이름을 먼저 · 이미 아는 사람을 부르기</small></figcaption></figure>
+   <figure><span class="abl b">B</span><video src="offbeauty_media/offbeauty_b.mp4#t=0.5" controls playsinline muted loop preload="metadata"></video><figcaption><b>질문형</b>"직구로 보던 이 파우더, 여기에도?"<small>'인터넷이 더 싸다'는 후기에 답하기 · 보물찾기 재미</small></figcaption></figure>
+  </div>
+  <p class="note">비교할 지표: 3초 시청률 · 끝까지 본 비율 · 저장 수. 인스타 릴스와 틱톡에 같은 조건으로 올려 확인할 계획입니다. <a href="#sian5" style="color:var(--y)">→ 시안 5 틱톡 운영표의 월요일 형식으로 이어집니다 ↓</a></p>
+ </div>
+
+ <div class="ab more2" id="sian4">
+  <h3 class="sub3"><span>시안 4</span>매대 POP · 한국어 + 영어</h3>
+  <p class="muted">문제: 리뷰에서 <b>"최대 90%" 표시가 헷갈린다</b>는 말이 반복됨. 할인 스티커가 박스가 아니라 낱개에 붙어 있어서.</p>
+  <div class="popw2">
+   <div class="pop2">
+    <div class="p2top"><span class="brandk">OFF BEAUTY</span><h4>낱개 기준이에요,<br>박스 아니에요!</h4><p>Per item, not per box!</p></div>
+    <div class="p2mid">
+     <figure><svg viewBox="0 0 160 130" aria-hidden="true"><path d="M8 34 L28 12 H152 L132 34Z" fill="#f1ead8" stroke="#1d1433" stroke-width="3" stroke-linejoin="round"/><rect x="14" y="34" width="118" height="90" rx="5" fill="#e8dcc4" stroke="#1d1433" stroke-width="3"/><rect x="34" y="62" width="78" height="28" rx="4" fill="#fff" stroke="#1d1433" stroke-width="2.5"/><text x="73" y="81" text-anchor="middle" font-size="12" font-weight="700" fill="#1d1433" font-family="Pretendard,sans-serif">스티커 없음</text></svg><figcaption><b>박스</b>Box</figcaption></figure>
+     <span class="vs">vs</span>
+     <figure><svg viewBox="0 0 110 150" aria-hidden="true"><rect x="38" y="4" width="34" height="22" rx="3" fill="#5a2be0" stroke="#1d1433" stroke-width="3"/><path d="M28 26 H82 Q94 26 94 40 V140 Q94 146 88 146 H22 Q16 146 16 140 V40 Q16 26 28 26Z" fill="#fff" stroke="#1d1433" stroke-width="3"/><circle cx="72" cy="62" r="30" fill="#ffe14a" stroke="#1d1433" stroke-width="3"/><text x="72" y="70" text-anchor="middle" font-size="20" font-weight="900" fill="#1d1433" font-family="Archivo Black,sans-serif">OO%</text></svg><figcaption><b>낱개 1개</b>Single item<span class="pr">정가 OO원 → OO원</span></figcaption></figure>
+    </div>
+    <div class="p2msg"><b>스티커는 붙어 있는 그 제품 하나의 할인이에요</b><span>The sticker is for that one item.</span></div>
+    <div class="p2bot">
+     <div><b>헷갈리면 직원에게<br>물어봐요!</b><span>Not sure? Ask our staff!</span></div>
+     <div class="r"><b>득템했다면 #오늘의득템</b><span>Got a deal? #OFFBEAUTYhaul</span></div>
+     <svg class="qr" viewBox="-1 -1 23 23" aria-hidden="true" shape-rendering="crispEdges"><rect x="-1" y="-1" width="23" height="23" fill="#fff"/><g fill="#1d1433"><rect x="0" y="0" width="7" height="7"/><rect x="1" y="1" width="5" height="5" fill="#fff"/><rect x="2" y="2" width="3" height="3"/><rect x="14" y="0" width="7" height="7"/><rect x="15" y="1" width="5" height="5" fill="#fff"/><rect x="16" y="2" width="3" height="3"/><rect x="0" y="14" width="7" height="7"/><rect x="1" y="15" width="5" height="5" fill="#fff"/><rect x="2" y="16" width="3" height="3"/><rect x="8" y="0" width="1" height="1"/><rect x="9" y="0" width="1" height="1"/><rect x="11" y="0" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="11" y="1" width="1" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="11" y="4" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="11" y="5" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="11" y="6" width="1" height="1"/><rect x="12" y="6" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="10" y="7" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1"/><rect x="11" y="8" width="1" height="1"/><rect x="12" y="8" width="1" height="1"/><rect x="14" y="8" width="1" height="1"/><rect x="16" y="8" width="1" height="1"/><rect x="0" y="9" width="1" height="1"/><rect x="9" y="9" width="1" height="1"/><rect x="14" y="9" width="1" height="1"/><rect x="15" y="9" width="1" height="1"/><rect x="17" y="9" width="1" height="1"/><rect x="19" y="9" width="1" height="1"/><rect x="20" y="9" width="1" height="1"/><rect x="0" y="10" width="1" height="1"/><rect x="2" y="10" width="1" height="1"/><rect x="3" y="10" width="1" height="1"/><rect x="4" y="10" width="1" height="1"/><rect x="6" y="10" width="1" height="1"/><rect x="7" y="10" width="1" height="1"/><rect x="12" y="10" width="1" height="1"/><rect x="13" y="10" width="1" height="1"/><rect x="14" y="10" width="1" height="1"/><rect x="17" y="10" width="1" height="1"/><rect x="18" y="10" width="1" height="1"/><rect x="19" y="10" width="1" height="1"/><rect x="20" y="10" width="1" height="1"/><rect x="2" y="11" width="1" height="1"/><rect x="3" y="11" width="1" height="1"/><rect x="4" y="11" width="1" height="1"/><rect x="5" y="11" width="1" height="1"/><rect x="12" y="11" width="1" height="1"/><rect x="17" y="11" width="1" height="1"/><rect x="18" y="11" width="1" height="1"/><rect x="19" y="11" width="1" height="1"/><rect x="0" y="12" width="1" height="1"/><rect x="1" y="12" width="1" height="1"/><rect x="2" y="12" width="1" height="1"/><rect x="3" y="12" width="1" height="1"/><rect x="4" y="12" width="1" height="1"/><rect x="5" y="12" width="1" height="1"/><rect x="6" y="12" width="1" height="1"/><rect x="7" y="12" width="1" height="1"/><rect x="8" y="12" width="1" height="1"/><rect x="9" y="12" width="1" height="1"/><rect x="10" y="12" width="1" height="1"/><rect x="13" y="12" width="1" height="1"/><rect x="14" y="12" width="1" height="1"/><rect x="15" y="12" width="1" height="1"/><rect x="16" y="12" width="1" height="1"/><rect x="17" y="12" width="1" height="1"/><rect x="9" y="13" width="1" height="1"/><rect x="10" y="13" width="1" height="1"/><rect x="11" y="13" width="1" height="1"/><rect x="12" y="13" width="1" height="1"/><rect x="14" y="13" width="1" height="1"/><rect x="15" y="13" width="1" height="1"/><rect x="18" y="13" width="1" height="1"/><rect x="20" y="13" width="1" height="1"/><rect x="12" y="14" width="1" height="1"/><rect x="13" y="14" width="1" height="1"/><rect x="14" y="14" width="1" height="1"/><rect x="18" y="14" width="1" height="1"/><rect x="19" y="14" width="1" height="1"/><rect x="13" y="15" width="1" height="1"/><rect x="15" y="15" width="1" height="1"/><rect x="16" y="15" width="1" height="1"/><rect x="17" y="15" width="1" height="1"/><rect x="18" y="15" width="1" height="1"/><rect x="19" y="15" width="1" height="1"/><rect x="9" y="16" width="1" height="1"/><rect x="13" y="16" width="1" height="1"/><rect x="14" y="16" width="1" height="1"/><rect x="15" y="16" width="1" height="1"/><rect x="16" y="16" width="1" height="1"/><rect x="17" y="16" width="1" height="1"/><rect x="11" y="17" width="1" height="1"/><rect x="17" y="17" width="1" height="1"/><rect x="19" y="17" width="1" height="1"/><rect x="9" y="18" width="1" height="1"/><rect x="10" y="18" width="1" height="1"/><rect x="13" y="18" width="1" height="1"/><rect x="14" y="18" width="1" height="1"/><rect x="15" y="18" width="1" height="1"/><rect x="18" y="18" width="1" height="1"/><rect x="9" y="19" width="1" height="1"/><rect x="11" y="19" width="1" height="1"/><rect x="12" y="19" width="1" height="1"/><rect x="17" y="19" width="1" height="1"/><rect x="20" y="19" width="1" height="1"/><rect x="8" y="20" width="1" height="1"/><rect x="9" y="20" width="1" height="1"/><rect x="10" y="20" width="1" height="1"/><rect x="12" y="20" width="1" height="1"/><rect x="13" y="20" width="1" height="1"/><rect x="14" y="20" width="1" height="1"/><rect x="16" y="20" width="1" height="1"/><rect x="20" y="20" width="1" height="1"/></g></svg>
+    </div>
+   </div>
+   <dl class="spec">
+    <div><dt>형태</dt><dd>A4 세로 · 매대 위에 세우는 판<small>위 한국어, 아래 영어 · 친근한 말투</small></dd></div>
+    <div><dt>매장</dt><dd>명동스퀘어 · 인사점 · 청계광장시장점<small>외국인 손님이 많은 매장</small></dd></div>
+    <div><dt>놓는 곳</dt><dd>할인 스티커 많은 매대마다 + 계산대 옆</dd></div>
+    <div><dt>빈칸</dt><dd>할인율 OO%, 가격 OO원<small>실제 숫자는 매장에서 채움</small></dd></div>
+    <div><dt>연결</dt><dd>QR → @offbeauty.kr<small>시안 7 #오늘의득템 참여로 이어짐</small></dd></div>
+   </dl>
+  </div>
+  <p class="note">개인 포트폴리오 시안입니다. 오프뷰티 공식 자료가 아니며, QR은 자리 표시용입니다.</p>
+ </div>
+
+ <div class="ab more2" id="sian5">
+  <h3 class="sub3"><span>시안 5</span>틱톡 4주 운영표 · 팔로워 28명에서 시작 <small style="font-size:.6em;opacity:.7;font-weight:600">2026.12.03 기준</small></h3>
+  <p class="muted">목표는 팔로워 수가 아니라 <b>반응 좋은 형식 찾기</b>. 얼굴 없이 매대와 손으로 찍고, 요일마다 형식을 고정해 4주 동안 비교합니다. 첫 3초는 질문형 자막.</p>
+  <div class="cal">
+   <div class="ch"></div><div class="ch">월 · 오늘의 입고<small>9초 · 매대 훑기 → 가격표</small></div><div class="ch">수 · 만 원 장바구니<small>15초 · 빈 바구니 → 영수증</small></div><div class="ch">금 · 이거 진짜?<small>12초 · 질문 → 뒷면·가격표로 답</small></div>
+   <div class="wk">1주<small>선케어 · 클렌징</small></div><div>"선크림 매대, 오늘 뭐 들어왔게?"</div><div>"만 원이면 클렌징 몇 개 담길까?"</div><div>"이 선크림, 유통기한 괜찮을까?"</div>
+   <div class="wk">2주<small>립 · 메이크업</small></div><div>"이 틴트가 여기 있다고?"</div><div>"만 원으로 풀메 가능?"</div><div>"할인율 90%, 진짜 90%일까?"</div>
+   <div class="wk">3주<small>K-뷰티 기념품</small></div><div>"외국인 손님이 제일 많이 집는 건?"<i>What do tourists grab first?</i></div><div>"만 원으로 선물 세트 만들 수 있을까?"<i>A gift set for ₩10,000?</i></div><div>"면세점보다 쌀까?"<i>Cheaper than duty-free?</i></div>
+   <div class="wk">4주<small>바스켓데이 예고</small></div><div>"바스켓데이, 언제 가야 할까?"</div><div>"바구니 하나에 몇 개까지 들어갈까?"</div><div>"바스켓데이 전에 꼭 볼 것은?"</div>
+  </div>
+  <div class="rule"><span><b>모든 영상</b>첫 3초 질문 자막 · 가격표 노출 · 마지막에 "저장해 두고 매장에서 꺼내 보기"</span><span><b>매주 기록</b>3초 시청률 · 끝까지 본 비율 · 저장 수</span><span><b>4주 뒤</b>가장 높은 형식을 주 2회로 늘리기</span></div>
+  <div class="trial">
+   <video src="offbeauty_media/offbeauty_b.mp4#t=0.5" controls playsinline muted loop preload="metadata" aria-label="월요일 오늘의 입고 형식 시범 영상"></video>
+   <div>
+    <span class="tg2">월 · 오늘의 입고 시범판</span>
+    <p>오프뷰티 매대 10초 · 얼굴 없이 매대만 · 첫 3초 질문형 자막<br><b>"직구로 보던 이 파우더, 여기에도?"</b></p>
+    <p class="sm">시안 3의 B안 영상입니다. 매장 재방문 때 1주차 장면표(맑은쌀선크림 9초)대로 다시 찍어 교체할 예정입니다.</p>
+    <a href="#sian3">시안 3에서 A/B 비교 보기 ↑</a>
+   </div>
+  </div>
+ </div>
+
+ <div class="ab more2" id="sian6">
+  <h3 class="sub3"><span>시안 6</span>O-FRIENDS 크리에이터 브리프 · "만 원 루틴"</h3>
+  <p class="muted">이미 함께하는 크리에이터에게 보낼 한 장짜리 안내서. 목표는 영상을 본 사람이 매장에 오게 하는 것입니다.</p>
+  <div class="brief">
+   <div class="bh"><span class="lg2">OFF<b>%</b> × O-FRIENDS</span><b>미션: 만 원으로 내 루틴 완성하기</b>
+    <div class="bchips"><span>만 원 상품권 (카톡)</span><span>드롭스토어 1곳</span><span>스킨케어 3개 이상</span><span>합계 만 원 안</span></div>
+   </div>
+   <div class="bg">
+    <div><h4>꼭 찍어 주세요 <small>· 15~20초</small></h4><ul><li><b>시작 3초 안</b> 가격표</li><li>영수증 합계 <b>"총 0,000원"</b></li><li>매장 손등 → 집에서 얼굴</li><li>마지막: 매장 이름 자막</li></ul></div>
+    <div><h4>꼭 지켜 주세요</h4><ul><li><b>#광고</b> 첫 화면 + 캡션 첫 줄</li><li>"무조건 정품", 효과 장담 X</li><li>제일 싼 제품 <b>유통기한</b> 한 컷</li></ul></div>
+    <div><h4>일정</h4><ul class="tl2"><li><b>D+0</b>매장 촬영</li><li><b>D+3</b>초안 공유</li><li><b>D+7</b>업로드</li><li><b>D+14</b>리그램</li><li><b>D+21</b>숫자 점검</li></ul></div>
+   </div>
+   <div class="bend"><span>영상 끝 자막</span><b>"이 영상 보여 주고 @offbeauty.kr 팔로우하면 샘플 1개 (14일간)"</b></div>
+  </div>
+  <p class="note">개인 포트폴리오 시안입니다. 오프뷰티 공식 자료가 아닙니다.</p>
+ </div>
+ <div class="ab more2" id="sian7">
+  <h3 class="sub3"><span>시안 7</span>#오늘의득템 손님 참여 캠페인</h3>
+  <p class="muted">문제: 댓글을 확인한 공식 게시물 <b>8개 중 6개가 댓글 0개</b>. 손님이 직접 득템을 올리고, 매주 득템 레시피 카드로 소개합니다.</p>
+  <div class="brief fold">
+   <div class="bh"><span class="lg2">OFF<b>%</b> × #오늘의득템</span><b>이번 주 득템, 자랑해 주세요</b>
+    <div class="bchips"><span>매장 다녀온 누구나</span><span>4주 운영</span><span>매주 3명 소개</span><span>#OFFBEAUTYhaul 영어 참여 OK</span></div>
+   </div>
+   <div class="mkey">
+    <div><span>참여</span><b>득템 사진에 #오늘의득템 + 공식 게시물에 댓글</b></div>
+    <div><span>보상</span><b>매주 3명 추첨 · 다음 방문 때 쓰는 할인 쿠폰</b></div>
+    <div><span>볼 숫자</span><b>댓글 수 · #오늘의득템 게시물 수 · 쿠폰 사용 수</b></div>
+   </div>
+   <details class="mmore">
+    <summary><span class="op">자세히 보기</span><span class="cl">접기</span> · 참여 방법 · 추첨 규칙 · 주차별 테마 · 운영 원칙</summary>
+   <div class="bg bg4">
+    <div><h4>참여 방법</h4><ol class="steps2"><li>장바구니나 영수증 찍어 <b>내 피드</b>에<small>#오늘의득템 + @offbeauty.kr</small></li><li>그 주 공식 게시물에 <b>댓글</b><small>"참여했어요 + 제일 득템한 제품 하나"</small></li></ol><p class="fn">영수증은 카드번호 가리고 올려 주세요</p></div>
+    <div><h4>보상·추첨</h4><ul><li>1·2번을 <b>모두</b> 한 사람 중에서 테마별 추첨</li><li><b>다음 방문 때 쓰는 할인 쿠폰</b></li><li>한 사람은 4주 동안 1번만</li><li>DM 답 없으면 한 번 더 연락, 그래도 없으면 다시 추첨</li></ul></div>
+    <div><h4>운영 일정 <small>· 매주 반복</small></h4><ul class="tl2"><li><b>월</b>테마 게시물 올리기</li><li><b>일</b>참여 마감 · 3명 추첨</li><li><b>월</b>레시피 카드 + DM 발표</li></ul><p class="wks"><b>1주</b> 만 원 이하 · <b>2주</b> 스킨케어<br><b>3주</b> 메이크업 · <b>4주</b> 외국인 득템 (한·영)</p></div>
+    <div><h4>볼 숫자</h4><ul><li>공식 게시물 <b>댓글 수</b></li><li>#오늘의득템 <b>게시물 수</b></li><li><b>쿠폰 사용 수</b> (다시 온 손님)</li></ul></div>
+   </div>
+   <div class="bend"><span>운영 원칙</span><b>모든 댓글에 답글 · 손님 사진은 뽑힌 사람에게 DM으로 허락 받고 사용</b></div>
+   </details>
+  </div>
+  <p class="note">개인 포트폴리오 시안입니다. 오프뷰티 공식 자료가 아니며, 쿠폰 금액·기간은 정해지지 않았습니다.</p>
+ </div>
+
+ <div class="ab more2" id="sian8">
+  <h3 class="sub3"><span>시안 8</span>지도 정비안 · 구글 + 네이버</h3>
+  <p class="muted">관광객이 많은 매장은 <b>지도에서 먼저</b> 만납니다. 구글 지도에 나오는 오프뷰티 서울 매장 18곳을 직접 열어 보고, 고칠 곳을 정리했습니다.</p>
+  <div class="brief mapb">
+   <div class="bh"><span class="lg2">OFF<b>%</b> × MAP</span><b>지도에서 "가 볼 이유"까지 보이게</b>
+    <div class="bchips"><span>구글 18곳 직접 확인 (2026.12.03)</span><span>리뷰 키워드 1위 "가격"</span><span>구글 = 외국인 · 네이버 = 한국 손님</span></div>
+   </div>
+   <div class="mkey">
+    <div><span>지금</span><b>이름 표기 제각각 · 영업시간 빈 곳 6곳 · 소개글은 1곳뿐 (확인한 4곳 중)</b></div>
+    <div><span>구글 · 외국인</span><b>이름 통일 + 매장마다 영어 소개글 + "가격" 리뷰에 답글</b></div>
+    <div><span>네이버 · 한국 손님</span><b>대표 키워드 + 주 1회 소식 + 리뷰 답글 3종</b></div>
+   </div>
+   <details class="mmore">
+    <summary><span class="op">자세히 보기</span><span class="cl">접기</span> · 지금 상태 · 정비 순서 · 영어 소개글 예시</summary>
+   <div class="bg bg4">
+    <div><h4>지금 구글 지도</h4><ul>
+     <li><b>매장 이름 표기가 제각각</b><small>"off beauty" · "광장시장점(OFF BEAUTY)" · "청계광장점 (OFF BEAUTY)"</small></li>
+     <li><b>영업시간이 안 보이는 곳 6곳</b><small>홍대점은 "영업시간 추가" 상태</small></li>
+     <li><b>소개글은 청계광장점만</b><small>확인한 4곳 기준 · 청계광장점은 웹사이트 칸이 비어 있음</small></li>
+     <li><b>영어 설명 부족</b><small>광장시장점 리뷰: "영어로 된 설명은 많이 부족합니다"</small></li>
+     <li><b>리뷰 키워드 1위 "가격"</b><small>명동 81 · 인사 42 · 광장시장 37</small></li>
+    </ul></div>
+    <div><h4>구글 정비 <small>· 외국인 손님</small></h4><ol class="steps2">
+     <li>이름 한 형식으로<small>"오프뷰티 OO점 OFF BEAUTY"</small></li>
+     <li>빈 영업시간 · 웹사이트 채우기</li>
+     <li>매장마다 <b>영어 소개글</b><small>청계광장점 글을 틀로 쓰기</small></li>
+     <li>대표 사진 순서<small>가격표 매대 → 보라 박스 → 매장 입구</small></li>
+     <li>"가격" 리뷰에 답글<small>할인율은 낱개 기준 (시안 4 POP와 같은 말)</small></li>
+    </ol></div>
+    <div><h4>네이버 정비 <small>· 한국 손님</small></h4><ol class="steps2">
+     <li>대표 키워드 정리<small>예: 명동 화장품 할인 · K뷰티 아울렛 · 마스크팩</small></li>
+     <li>소개글 첫 줄에 망설임 답<small>할인 기준 · 유통기한 확인 방법</small></li>
+     <li><b>소식</b> 주 1회<small>틱톡 월요일 "오늘의 입고"를 그대로 활용</small></li>
+     <li>리뷰 답글 3종<small>가격 · 유통기한 · 정품 문의</small></li>
+    </ol><p class="fn">네이버 지도는 이번에 열어 보지 못해, 지금 상태는 매장 방문 때 확인합니다</p></div>
+    <div class="enc"><h4>영어 소개글 예시 <small>· 명동스퀘어점</small></h4>
+     <div class="encard"><b>OFF BEAUTY Myeongdong Square</b>
+      <p>K-beauty outlet · up to <span class="tbd">OO</span>% off retail prices.</p>
+      <p>✓ Discounts are per item, not per box.<br>✓ Not sure about expiry dates? Ask our staff.<br>✓ Open daily 10:00–23:00</p>
+      <p>Tax refund: <span class="tbd">확인</span></p>
+     </div>
+     <p class="fn">영업시간은 구글 지도 표기 그대로 · 할인율 · 면세는 공식 확인 후</p></div>
+   </div>
+   <div class="bend"><span>볼 숫자</span><b>구글 "경로 요청 · 전화 · 웹사이트 클릭" · 네이버 "유입 키워드 · 저장 수" · 매달 1번 비교</b></div>
+   </details>
+  </div>
+  <p class="note">개인 포트폴리오 시안입니다. 오프뷰티 공식 자료가 아닙니다. 구글 지도는 2026.12.03 직접 확인한 내용이며, 평점·리뷰 수·키워드 수는 그날 기준입니다.</p>
+ </div>
+</div></section>
+
+<section class="band alt" id="lessons"><div class="wrap">
+ <div class="aisle"><span class="no">AISLE 04</span><span class="tx">연결</span></div>
+ <h2>오프뷰티의 빈자리 ↔ 이미 해 본 것</h2>
+ <div class="lessons">
+  <div class="box lesson"><span class="n">01</span><h3>"생각보다 덜 싸다"</h3>
+   <p class="from">오프뷰티 리뷰: 할인 체감이 들쭉날쭉, 가격표가 헷갈림</p>
+   <p class="apply">→ 해 본 것: 메노킨 '1ml당 가격 대신 루틴 한 단계를 줄이는 값', 휩드 80g · 아비브 50ml 미니</p></div>
+  <div class="box lesson"><span class="n">02</span><h3>"정품 맞아? 유통기한은?"</h3>
+   <p class="from">오프뷰티 리뷰: 정품이 찜찜해 안 산다, 유통기한 꼭 확인</p>
+   <p class="apply">→ 해 본 것: 메노킨 정품 판매처 안내 · 휩드 리뉴얼 불안에 답한 시안</p></div>
+  <div class="box lesson"><span class="n">03</span><h3>"모르는 브랜드가 많다"</h3>
+   <p class="from">오프뷰티 리뷰: 외국인 손님이 둘러만 보고 빈손으로</p>
+   <p class="apply">→ 해 본 것: 아비브 매장 POP·QR 고르는 법, 캐러셀 자동화</p></div>
+  <div class="box lesson"><span class="n">04</span><h3>틱톡 28명 · 댓글 0개</h3>
+   <p class="from">오프뷰티 SNS: 틱톡 방치, 공식 게시물 반응이 적음</p>
+   <p class="apply">→ 해 본 것: 허스텔러 릴스 → 틱톡 9초 버전, 첫 3초 훅 A/B, 참여형 투표</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="brands"><div class="wrap">
+ <div class="aisle"><span class="no">AISLE 05</span><span class="tx">근거 · 브랜드 5곳</span></div>
+ <h2>이 시안의 근거 · 5개 브랜드에서 해 온 일</h2>
+
+ <div class="shelf">
+  <article class="brand b2">
+   <div class="in">
+    <span class="loc2">SHELF A-01</span>
+    <div class="hd"><h3>넘버즈인</h3><span class="role">AI 광고 영상</span></div>
+    <p class="q">"핵심 장면이 너무 늦게 나온다"</p>
+    <div class="nums"><div class="num"><b>8/8</b>광고 핵심 장면이 15초 이후</div><div class="num"><b>5편</b>첫 3초를 당긴 숏폼</div></div>
+    <p>경쟁 5개 브랜드 메타 광고를 비교한 뒤, 제형 장면을 3초 안으로 당기고 첫 자막만 바꾼 A/B를 만들었습니다.</p>
+    <div class="to"><span class="tg">오프뷰티에서</span><span><b>가격을 첫 3초 안에</b> 보여 주는 숏폼</span></div>
+    <a class="more" href="https://qorrkdud.github.io/works/numbuzin/portfolio.html" target="_blank" rel="noopener">원본 포트폴리오 ↗</a>
+   </div>
+   <div class="show media">
+    <figure><video src="https://qorrkdud.github.io/works/numbuzin/texture_a.mp4#t=0.5" controls playsinline muted loop preload="metadata"></video><figcaption><b>A · 질문형</b>"Curious about the texture?"</figcaption></figure>
+    <figure><video src="https://qorrkdud.github.io/works/numbuzin/texture_b.mp4#t=0.5" controls playsinline muted loop preload="metadata"></video><figcaption><b>B · 안내형</b>"See the texture up close."</figcaption></figure>
+   </div>
+  </article>
+
+  <article class="brand b2">
+   <div class="in">
+    <span class="loc2">SHELF A-02</span>
+    <div class="hd"><h3>아비브</h3><span class="role">AI 콘텐츠 크리에이터</span></div>
+    <p class="q">"순한데, 이걸로 다 씻길까?"</p>
+    <div class="nums"><div class="num"><b>22%</b>불만 1위 세정력</div><div class="num"><b>20%</b>불만 2위 향 · 광고엔 없음</div></div>
+    <p>리뷰 803건과 광고 328개를 비교해, 광고가 답하지 않던 세정감·향에 답하는 숏폼과 매장 POP를 만들었습니다.</p>
+    <div class="to"><span class="tg">오프뷰티에서</span><span>매대에서 바로 읽히는 <b>POP·QR 안내</b></span></div>
+    <a class="more" href="https://qorrkdud.github.io/works/abib/portfolio.html" target="_blank" rel="noopener">원본 포트폴리오 ↗</a>
+   </div>
+   <div class="show media">
+    <figure><video src="https://qorrkdud.github.io/works/hersteller/site/assets/abib_a.mp4" poster="https://qorrkdud.github.io/works/hersteller/site/assets/abib_a_poster.jpg" controls playsinline muted loop preload="none"></video><figcaption><b>숏폼 · 12초</b>"순한 폼, 이걸로 다 지워질까?"</figcaption></figure>
+    <div class="ad" style="background:var(--y)"><span class="br">Abib · 매장 진열대 POP</span><div class="hl">향료 무첨가,<br><em>어성초 향 그대로.</em></div><span class="sb">처음엔 낯설 수 있어요<br>QR → 피부 고민별 클렌저 가이드</span><span class="ct" style="background:#fff">QR로 고르는 법 보기</span><span class="why">향 불만이 매장 구매 후기에 많다는 가설에서 출발</span></div>
+   </div>
+  </article>
+
+  <article class="brand b2">
+   <div class="in">
+    <span class="loc2">SHELF B-01</span>
+    <div class="hd"><h3>휩드</h3><span class="role">콘텐츠 마케터</span></div>
+    <p class="q">"다 순하다는데, 내 피부엔 맞을까?"</p>
+    <div class="nums"><div class="num"><b>1.1만 건</b>7개 채널 리뷰</div><div class="num"><b>30% · 28%</b>불만 1·2위 트러블·자극</div></div>
+    <p>처음 가설('비건 의심')이 틀렸음을 리뷰로 확인하고, 망설임마다 답하는 광고 시안을 만들었습니다.</p>
+    <div class="to"><span class="tg">오프뷰티에서</span><span><b>실패 비용 낮추기</b>, 리뉴얼 전 상품 안내</span></div>
+    <a class="more" href="https://qorrkdud.github.io/works/whipped/portfolio.html" target="_blank" rel="noopener">원본 포트폴리오 ↗</a>
+   </div>
+   <div class="show ads">
+    <div class="ad"><span class="br">WHIPPED</span><div class="hl">130g 부담되면<br><em>80g 작은 사이즈</em>부터 써 봐.</div><span class="sb">실패해도 괜찮잖아</span><span class="ct">80g 보기 →</span><span class="why">"맞을지 모르겠어" → 사은품 대신 실패 비용을 낮춤</span></div>
+    <div class="ad"><span class="br">WHIPPED</span><div class="hl">너 전에 쓰던 휩드,<br>휘핑을 300번에서<br><em>500번으로</em> 늘렸대</div><span class="ct">달라진 점 보기 →</span><span class="why">"바뀌었으면 어떡하지?" → 바뀐 점을 숨기지 않고 좋아진 점으로</span></div>
+   </div>
+  </article>
+
+  <article class="brand b2 mk">
+   <div class="in">
+    <span class="loc2">SHELF B-02</span>
+    <div class="hd"><h3>메노킨</h3><span class="role">국내 마케팅</span></div>
+    <p class="q">"1ml당 가장 비싼데, 왜 사야 하지?"</p>
+    <div class="nums"><div class="num"><b>266원</b>1ml당 · 경쟁 5개 중 최고</div><div class="num"><b>11건</b>쿠팡 가품·냄새 언급</div></div>
+    <p>리뷰 1,134건에서 찾은 '아침 30초' 쓰임으로 가격을 설득하고, 가품 걱정에 답하는 정품 안내를 만들었습니다.</p>
+    <div class="to"><span class="tg">오프뷰티에서</span><span>"왜 이 가격?" · <b>"정품 맞아요?"</b>에 먼저 답하기</span></div>
+    <a class="more" href="https://qorrkdud.github.io/works/claude/menokin-portfolio/index.html" target="_blank" rel="noopener">원본 포트폴리오 ↗</a>
+   </div>
+   <div class="show media">
+    <div class="ad"><span class="br">가격 설득 카피</span><div class="hl">아침 크림 단계,<br>여러 겹 대신 <em>한 펌프</em></div><span class="sb">1ml당 가격 대신 '루틴 한 단계를 줄이는 값'으로</span><span class="why">근거: '크림 대신' 리뷰 9건 · '아침·화장 전' 36%</span></div>
+    <figure><img src="https://qorrkdud.github.io/works/claude/menokin-portfolio/media/16_9d4011c2c5.jpg" alt="정품 판매처 안내 시안" loading="lazy"><figcaption><b>정품 판매처 안내</b>쿠팡 배너 · 인스타 하이라이트</figcaption></figure>
+   </div>
+  </article>
+
+  <article class="brand b2">
+   <div class="in">
+    <span class="loc2">SHELF C-01</span>
+    <div class="hd"><h3>허스텔러</h3><span class="role">마케팅 인턴</span></div>
+    <p class="q">"써 본 사람은 계속 쓰는데, 아는 사람이 적다"</p>
+    <div class="nums"><div class="num"><b>61%</b>리뷰 731건 중 '속건조 해결'</div><div class="num"><b>0/49</b>공식 인스타 에센스 노출</div></div>
+    <p>크리에이터 22명 3티어 시딩을 연락부터 리그램까지 설계하고, 진행 상황을 한 시트에서 관리하게 만들었습니다.</p>
+    <div class="to"><span class="tg">오프뷰티에서</span><span>시딩·체험단을 <b>누락 없이 운영</b></span></div>
+    <a class="more" href="https://qorrkdud.github.io/works/hersteller/site/index.html" target="_blank" rel="noopener">원본 포트폴리오 ↗</a>
+   </div>
+   <div class="show">
+    <div class="tl"><div><b>D+0</b>찾기·연락</div><div><b>D+7</b>발송·손편지</div><div><b>D+21</b>팔로업·광고 표기</div><div><b>D+35</b>리그램·점검</div></div>
+    <div class="media wide"><figure><img src="https://qorrkdud.github.io/works/hersteller/site/assets/seeding/sheet_list.png" alt="시딩 관리 구글 시트" loading="lazy"><figcaption><b>시딩 관리 시트 (직접 제작)</b>22명의 연락·발송·업로드·리그램을 드롭다운과 색으로 관리 · 계정은 예시</figcaption></figure></div>
+   </div>
+  </article>
+ </div>
+ <p class="note">AI로 만든 영상·이미지는 모두 지원용 시안이며 실제 브랜드 광고가 아닙니다. 수치는 지원자가 직접 수집·분류한 결과입니다 (2026.11).</p>
+</div></section>
+
+<section class="band alt" id="works"><div class="wrap">
+ <div class="aisle"><span class="no">AISLE 06</span><span class="tx">직접 만든 도구</span></div>
+ <h2>매주 올릴 수 있는 이유 · 직접 만든 도구</h2>
+ <p class="lead2">시안 1·5처럼 매주 올리는 콘텐츠는 만드는 속도가 중요합니다. 반복 작업을 줄이려고 직접 만들어 쓰고 있는 도구입니다.</p>
+ <div class="grid tools">
+  <article class="work"><img src="https://qorrkdud.github.io/works/cardnews/2026-12-02_01_cover.png" alt="뷰티 카드뉴스 표지" loading="lazy">
+   <div class="in"><h3>카드뉴스 자동 생성 봇</h3><p>신상 수집부터 카드 이미지까지 1편 약 20분</p>
+   <p class="use">→ <a href="#sian1">시안 1</a> 득템 레시피의 신상·가격 정리를 매주 빠르게</p>
+   <a class="btn" href="https://qorrkdud.github.io/#cardnews">보기 →</a></div></article>
+  <article class="work"><img src="https://qorrkdud.github.io/works/carousel/01_cover_A.png" alt="캐러셀 표지 A" loading="lazy">
+   <div class="in"><h3>캐러셀 자동화 도구</h3><p>제품명만 넣으면 표지 A/B·본문·영상 프롬프트</p>
+   <p class="use">→ <a href="#sian1">시안 1</a> 캐러셀 표지 A/B와 <a href="#sian5">시안 5</a> 틱톡 첫 자막 후보를 한 번에</p>
+   <a class="btn" href="https://qorrkdud.github.io/#carousel">보기 →</a></div></article>
+ </div>
+</div></section>
+
+<section class="band" id="plan"><div class="wrap">
+ <div class="aisle"><span class="no">AISLE 07</span><span class="tx">입사 후</span></div>
+ <h2>입사 전부터 3개월까지</h2>
+ <div class="todo" id="todo">
+  <h3>입사 전, 매장에서 채울 칸 <small>빈칸 12곳 · 추측으로 채우지 않았습니다</small></h3>
+  <div class="tkey">
+   <a href="#price"><b>8</b>매장가 · 제품 6개</a>
+   <a href="#sian2"><b>2</b>공식 확인</a>
+   <a href="#sian8"><b>2</b>할인율 · 택스리펀</a>
+   <a href="#sian3"><b>+</b>직접 찍고 올려 보기</a>
+  </div>
+  <details class="tmore"><summary><span class="op">항목 자세히 보기</span><span class="cl">접기</span></summary>
+  <div class="tg">
+   <div class="tc"><h4><b>8</b>매장가 · 제품 6개</h4><ul>
+    <li>롬앤 더 쥬시 래스팅 틴트 3.5g <i>호수 확인</i></li>
+    <li>조선미녀 맑은쌀선크림 <i>유통기한</i></li>
+    <li>메디필 물톡스 마스크 1매 <i>낱개·묶음</i></li>
+    <li>메리몽드 체리하트 메가 틴트 5g</li>
+    <li>리더스 쿨링 진정 패드 리필 80매</li>
+    <li>AHC 캡처 솔루션 카밍 앰플 50ml</li>
+   </ul><p class="to">→ <a href="#sian1">시안 1</a> 합계 · <a href="#price">가격 비교</a> 다시 계산</p></div>
+   <div class="tc"><h4><b>2</b>공식 확인</h4><ul>
+    <li>상품을 사 오는 경로 <i>언론 보도 → 공식 표현</i></li>
+    <li>"유통기한 1년 이상 남은 상품 90% 이상" 수치</li>
+   </ul><p class="to">→ <a href="#sian2">시안 2</a> 믿고 사는 법</p></div>
+   <div class="tc"><h4><b>2</b>지도 · 명동스퀘어</h4><ul>
+    <li>최대 할인율 OO%</li>
+    <li>택스리펀 가능 여부</li>
+    <li class="x">네이버 지도 지금 상태</li>
+    <li class="x">청계광장(시장)점 정확한 매장 이름</li>
+   </ul><p class="to">→ <a href="#sian8">시안 8</a> 지도 정비안 · <a href="#sian4">시안 4</a></p></div>
+   <div class="tc"><h4><b>+</b>직접 찍고 해 보기</h4><ul>
+    <li class="x">매대·가격표 사진으로 공식몰 사진 바꾸기</li>
+    <li class="x">1주차 장면표대로 매장 영상 다시 찍기</li>
+    <li class="x">A/B 영상 실제로 올려 3초 시청률·저장 수 보기</li>
+    <li class="x">매대 POP A4로 뽑아 크기 확인</li>
+   </ul><p class="to">→ <a href="#sian3">시안 3</a> · <a href="#sian5">시안 5</a> · <a href="#sian4">시안 4</a></p></div>
+  </div>
+  </details>
+ </div>
+
+ <p class="lead2"><b>쉬운 것부터, 준비가 필요한 것은 나중에.</b> 한 달에 한 단계씩 쌓습니다.</p>
+ <div class="mo">
+  <div class="box"><div class="mh"><span class="en">M1</span><h3>바로 고치기</h3></div><p class="why">돈이 거의 안 들고, 리뷰 속 헷갈림을 바로 줄입니다. 매장을 돌며 팔리는 이유도 익힙니다.</p><ul><li><a href="#sian8"><b>8</b>지도 정비</a><span>영업시간·소개글 빈 매장부터</span></li><li><a href="#sian4"><b>4</b>매대 POP</a><span>외국인 손님 많은 3개 매장</span></li><li><a href="#sian3"><b>3</b>숏폼 A/B</a><span>어떤 첫 자막이 통하는지 시험</span></li></ul></div>
+  <div class="box"><div class="mh"><span class="en">M2</span><h3>매주 올리기</h3></div><p class="why">M1에서 고른 자막으로, 손님이 사기 전에 묻는 것에 답합니다.</p><ul><li><a href="#sian1"><b>1</b>득템 레시피</a><span>매주 캐러셀</span></li><li><a href="#sian2"><b>2</b>믿고 사는 법</a><span>공식 확인 후 고정 게시물</span></li><li><a href="#sian5"><b>5</b>틱톡 4주</a><span>요일별 형식 비교</span></li></ul></div>
+  <div class="box"><div class="mh"><span class="en">M3</span><h3>함께 키우기</h3></div><p class="why">올릴 거리가 쌓인 뒤, 크리에이터와 손님이 직접 올리게 합니다.</p><ul><li><a href="#sian6"><b>6</b>O-FRIENDS 브리프</a><span>시딩 캠페인 하나를 기획부터 결과까지</span></li><li><a href="#sian7"><b>7</b>#오늘의득템</a><span>매대 POP의 QR에서 참여로</span></li></ul></div>
+ </div>
+
+
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+ <div class="receipt">
+  <h2>RECEIPT</h2>
+  <p class="c">함께 일하고 싶습니다<br>2026.12 · 뷰티 마케팅 담당자 지원</p>
+  <hr>
+  <div class="l"><span>이름</span><span>백가영</span></div>
+  <div class="l"><span>이메일</span><span>qorrkdud1217@naver.com</span></div>
+  <div class="l"><span>포트폴리오</span><span><a href="https://qorrkdud.github.io">qorrkdud.github.io</a></span></div>
+  <div class="l"><span>인스타그램</span><span>@weekly.beauty.recipe</span></div>
+  <hr>
+  <div class="l"><span>브랜드 프로젝트</span><span>5곳</span></div>
+  <div class="l"><span>리뷰 분석</span><span>약 1.4만 건</span></div>
+  <div class="l"><span>AI 숏폼</span><span>27편</span></div>
+  <div class="l"><span>시딩 기획</span><span>22명</span></div>
+  <hr>
+  <div class="l tot"><span>입사 가능일</span><span>2027.01.07~</span></div>
+  <div class="bc" aria-hidden="true"></div>
+  <p class="c">THANK YOU · 오늘도 득템하세요</p>
+ </div>
+ <p class="note">이 포트폴리오의 제안은 지원자 개인의 아이디어이며, 오프뷰티(큐앤드비인터내셔날)의 공식 자료가 아닙니다. 회사 정보는 위에 적은 기사와 사람인 채용공고(2026.11.06 게시)를 기준으로 했습니다.<br>AI로 만든 결과물과 브랜드 소재는 모두 지원용 시안이며 실제 브랜드 광고가 아닙니다.</p>
+</div></footer>
+
+
+
+
+<script>
+document.querySelectorAll('#recipe .viewer').forEach(v=>{
+const row=v.querySelector('.row'),cards=[...row.querySelectorAll('.fr')],prev=v.querySelector('.prev'),next=v.querySelector('.next'),dots=v.nextElementSibling;
+const smooth=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+const go=i=>{i=Math.max(0,Math.min(cards.length-1,i));row.scrollTo({left:i*row.clientWidth,behavior:smooth});};
+const cur=()=>Math.round(row.scrollLeft/row.clientWidth);
+cards.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-label',(i+1)+'번째 장');b.onclick=()=>go(i);dots.appendChild(b);});
+const sync=()=>{const i=cur();[...dots.children].forEach((d,j)=>d.setAttribute('aria-selected',j===i));prev.disabled=i===0;next.disabled=i===cards.length-1;};
+prev.onclick=()=>go(cur()-1);next.onclick=()=>go(cur()+1);
+row.addEventListener('scroll',()=>requestAnimationFrame(sync),{passive:true});
+row.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1);}if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1);}});
+sync();});
+</script>
+<script>
+document.querySelectorAll('#recipe .svb').forEach(b=>{
+ const k=b.dataset.key,lb=b.querySelector('.lb'),toast=b.closest('.s').querySelector('.toast');let tm;
+ const get=()=>{try{return localStorage.getItem(k)==='1'}catch(e){return false}};
+ const set=v=>{try{v?localStorage.setItem(k,'1'):localStorage.removeItem(k)}catch(e){}};
+ const show=v=>{b.setAttribute('aria-pressed',v);lb.textContent=v?'저장됨':'저장하기';};
+ show(get());
+ b.addEventListener('click',()=>{const v=!get();set(v);show(v);toast.textContent=v?'저장했어요 · 매장에서 꺼내 보세요':'저장을 취소했어요';toast.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>toast.classList.remove('on'),1800);});
+});
+</script>
+<script>
+(function(){if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+document.documentElement.classList.add('js-mo');
+var sel='.band>.wrap>h2,.facts>.box,.two>.card,.take,#idea .pmap>.box,#recipe .sian,#recipe .ab,#lessons .box,#brands .b2,#works .box,#plan .box,#plan .todo,#price .pkey,#price .pcmp';
+var els=[].slice.call(document.querySelectorAll(sel));
+els.forEach(function(el){el.classList.add('rv');var sib=[].slice.call(el.parentNode.children).filter(function(c){return c.matches(sel)});var i=sib.indexOf(el);if(i>0)el.style.setProperty('--d',Math.min(i,5)*0.08+'s')});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+els.forEach(function(el){if(el.getBoundingClientRect().top<innerHeight)el.classList.add('in');else io.observe(el)});
+})();
+</script>
+</body>
+</html>
