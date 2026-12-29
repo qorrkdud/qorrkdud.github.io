@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>테스트 · 전성분 분석기</title>
+  <style>
+    body { font-family: "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; margin: 32px; line-height: 1.6; color: #1f1d1a; }
+    h1 { font-size: 1.4rem; margin: 0 0 4px; }
+    #status { font-weight: 700; margin: 12px 0 20px; }
+    .pass { color: #2e7d4f; }
+    .fail { color: #c0392b; }
+    li { margin: 2px 0; font-size: 0.925rem; }
+    code { background: #f3f1ed; padding: 1px 5px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>전성분 분석기 테스트</h1>
+  <p>ingredients.json이나 analyzer.js를 고친 뒤 이 페이지를 새로 고쳐 모든 항목이 통과하는지 확인하세요. <a href="../">분석기로 돌아가기</a></p>
+  <p id="status">테스트 중…</p>
+  <ol id="results"></ol>
+
+  <script type="module">
+    import { parseIngredients, buildIndex, analyze } from '../analyzer.js';
+
+    // [전성분 글, 나뉜 성분 이름들]
+    const PARSE = [
+      ['정제수, 글리세린, 1,2-헥산다이올', ['정제수', '글리세린', '1,2-헥산다이올']],
+      ['전성분: 정제수, 글리세린', ['정제수', '글리세린']],
+      ['[전성분] 정제수,글리세린.', ['정제수', '글리세린']],
+      ['정제수\n글리세린\n부틸렌글라이콜', ['정제수', '글리세린', '부틸렌글라이콜']],
+      ['정제수, 향료(리모넨, 리날룰), 글리세린', ['정제수', '향료', '글리세린']],
+      ['정제수, 나이아신아마이드(5%), 아데노신', ['정제수', '나이아신아마이드', '아데노신']],
+      ['정제수, 나이아신아마이드 5%, 아데노신', ['정제수', '나이아신아마이드', '아데노신']],
+      ['Water, Glycerin, Niacinamide', ['Water', 'Glycerin', 'Niacinamide']],
+      ['정제수 ， 글리세린 、 판테놀', ['정제수', '글리세린', '판테놀']],
+    ];
+
+    // [전성분 글, 반드시 찾아야 하는 성분 id]
+    const SHOULD_FIND = [
+      ['나이아신아마이드', 'f-niacinamide'],
+      ['알부틴', 'f-arbutin'],
+      ['아데노신', 'f-adenosine'],
+      ['레티놀', 'f-retinol'],
+      ['에칠헥실메톡시신나메이트', 'f-ehmc'],
+      ['에틸헥실메톡시신나메이트', 'f-ehmc'],
+      ['Ethylhexyl Methoxycinnamate', 'f-ehmc'],
+      ['살리실릭애씨드', 'f-salicylic-acid'],
+      ['살리실릭애시드', 'f-salicylic-acid'],
+      ['알파-비사보롤', 'f-alpha-bisabolol'],
+      ['알파 비사보롤', 'f-alpha-bisabolol'],
+      ['비오틴', 'f-biotin'],
+      ['바이오틴', 'f-biotin'],
+      ['치오글라이콜릭애씨드', 'f-thioglycolic-acid'],
+      ['다이에칠헥실부타미도트리아존', 'f-iscotrizinol'],
+      ['디에틸헥실부타미도트라이아존', 'f-iscotrizinol'],
+      ['리모넨', 'a-limonene'],
+      ['Limonene', 'a-limonene'],
+      ['시트로넬롤', 'a-citronellol'],
+      ['시트로넬올', 'a-citronellol'],
+      ['헥실신남알', 'a-hexyl-cinnamal'],
+      ['헥실신나몰', 'a-hexyl-cinnamal'],
+      ['이소유제놀', 'a-isoeugenol'],
+      ['아이소유제놀', 'a-isoeugenol'],
+      ['벤질알콜', 'a-benzyl-alcohol'],
+      ['메틸 2-옥티노에이트', 'a-methyl-2-octynoate'],
+      ['알파-이소메칠이오논', 'a-alpha-isomethyl-ionone'],
+      ['부틸페닐메칠프로피오날', 'a-lilial'],
+      ['향료(리모넨, 리날룰)', 'a-linalool'],
+      ['참나무이끼추출물', 'a-oakmoss'],
+      ['Evernia Prunastri (Oakmoss) Extract', 'a-oakmoss'],
+      ['페녹시에탄올', 'r-phenoxyethanol'],
+      ['메틸파라벤', 'r-parabens'],
+      ['메칠파라벤', 'r-parabens'],
+      ['이소부틸파라벤', 'r-parabens'],
+      ['포타슘소르베이트', 'r-sorbates'],
+      ['클로로페네신', 'r-chlorphenesin'],
+      ['메틸이소치아졸리논', 'r-mit'],
+      ['우레아', 'r-urea'],
+      ['하이드로퀴논', 'b-hydroquinone'],
+      ['히드로퀴논', 'b-hydroquinone'],
+      ['레티노익애씨드', 'b-tretinoin'],
+      ['폼알데하이드', 'b-formaldehyde'],
+    ];
+
+    // 이름이 비슷하지만 고시 원료·알레르기 성분이 아닌 것
+    const SHOULD_NOT_FIND = [
+      '알파-알부틴',
+      '비사보롤',
+      '판테놀',
+      '멘톨',
+      '테트라헥실데실아스코베이트',
+      '소듐아스코빌글루코사이드',
+      '닥나무뿌리추출물',
+      '스페인감초뿌리추출물',
+      '하이드로제네이티드레티놀',
+      '레티날',
+      '폴리시트로넬올',
+      '다이하이드로시트로넬올',
+      '정제수',
+      '글리세린',
+      '향료',
+      '1,2-헥산다이올',
+      '토코페릴아세테이트',
+      '하이드록시에틸우레아',
+      '에틸헥실글리세린',
+      '다이소듐이디티에이',
+      '페닐트라이메티콘',
+      '소듐보레이트',
+    ];
+
+    // [전성분 글, 정확히 이 id들만]
+    const EXACT = [
+      ['헥실신남알', ['a-hexyl-cinnamal']],
+      ['아밀신남알', ['a-amyl-cinnamal']],
+      ['신남알', ['a-cinnamal']],
+      ['참나무이끼추출물', ['a-oakmoss']],
+      ['나무이끼추출물', ['a-treemoss']],
+      ['아밀신나밀알코올', ['a-amylcinnamyl-alcohol']],
+      ['벤질알코올', ['a-benzyl-alcohol', 'r-benzyl-alcohol']],
+      ['살리실릭애씨드', ['f-salicylic-acid', 'r-salicylates']],
+      ['벤질살리실레이트', ['a-benzyl-salicylate']],
+      ['에칠헥실살리실레이트', ['f-ethylhexyl-salicylate']],
+      ['레티놀', ['f-retinol']],
+      ['정제수, 나이아신아마이드, 아데노신, 리모넨', ['f-niacinamide', 'f-adenosine', 'a-limonene']],
+    ];
+
+    const results = [];
+    const add = (ok, msg) => results.push({ ok, msg });
+    const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+
+    try {
+      const data = await (await fetch('../ingredients.json', { cache: 'no-cache' })).json();
+      const ids = data.entries.map((e) => e.id);
+      add(new Set(ids).size === ids.length, '성분 id가 겹치지 않음');
+      add(data.entries.every((e) => data.groups[e.group]), '모든 성분의 group이 정의돼 있음');
+      add(data.entries.filter((e) => e.group === 'functional').every((e) => data.functionalCategories[e.category]), '모든 기능성 성분의 효능 종류가 정의돼 있음');
+      add(data.entries.every((e) => (e.sources || []).every((s) => data.sources[s])), '모든 근거 키가 정의돼 있음');
+      const allergens = data.entries.filter((e) => e.group === 'allergen').length;
+      add(allergens === 25, `알레르기 유발 성분은 25종 (지금 ${allergens}종)`);
+
+      // 서로 다른 성분이 같은 이름(정규화 후)을 쓰지 않는지
+      const index = buildIndex(data.entries);
+      const clashes = [...index.entries()].filter(([, list]) => new Set(list.map((e) => e.group)).size < list.length).map(([k, list]) => `${k}: ${list.map((e) => e.id).join(', ')}`);
+      add(clashes.length === 0, `같은 묶음 안에서 이름이 겹치는 성분 없음${clashes.length ? ` (${esc(clashes.join(' / '))})` : ''}`);
+
+      for (const [text, want] of PARSE) {
+        const got = parseIngredients(text).map((i) => i.name);
+        const ok = got.length === want.length && want.every((w, i) => got[i] === w);
+        add(ok, `"${esc(text.replace(/\n/g, '⏎'))}" → ${want.length}개로 나뉨${ok ? '' : ` (실제: ${esc(got.join(' | '))})`}`);
+      }
+
+      const run = (text) => analyze(parseIngredients(text), index).map((h) => h.entry.id);
+
+      for (const [text, id] of SHOULD_FIND) {
+        const got = run(text);
+        add(got.includes(id), `"${esc(text)}" → <code>${id}</code>${got.includes(id) ? '' : ` (실제: ${got.join(', ') || '없음'})`}`);
+      }
+      for (const text of SHOULD_NOT_FIND) {
+        const got = run(text);
+        add(got.length === 0, `"${esc(text)}" → 잡지 않음${got.length ? ` (실제: ${got.join(', ')})` : ''}`);
+      }
+      for (const [text, want] of EXACT) {
+        const got = [...new Set(run(text))];
+        const ok = got.length === want.length && want.every((id) => got.includes(id));
+        add(ok, `"${esc(text)}" → ${want.map((id) => `<code>${id}</code>`).join(', ')}만${ok ? '' : ` (실제: ${got.join(', ') || '없음'})`}`);
+      }
+
+      // 모든 성분이 자기 대표 이름으로 잡히는지
+      const missed = data.entries.filter((e) => !run(e.names[0]).includes(e.id)).map((e) => e.id);
+      add(missed.length === 0, `모든 성분이 대표 이름으로 잡힘${missed.length ? ` (안 잡힘: ${missed.join(', ')})` : ''}`);
+    } catch (err) {
+      add(false, `테스트 실행 실패: ${esc(err.message)}`);
+    }
+
+    const failed = results.filter((r) => !r.ok);
+    const status = document.getElementById('status');
+    status.textContent = failed.length ? `실패 ${failed.length}개 / 전체 ${results.length}개` : `모두 통과 (${results.length}개)`;
+    status.className = failed.length ? 'fail' : 'pass';
+    document.getElementById('results').innerHTML = [...failed, ...results.filter((r) => r.ok)]
+      .map((r) => `<li class="${r.ok ? 'pass' : 'fail'}">${r.ok ? '통과' : '실패'} · ${r.msg}</li>`)
+      .join('');
+    window.__testSummary = { total: results.length, failed: failed.map((r) => r.msg) };
+  </script>
+</body>
+</html>
