@@ -1,0 +1,23 @@
+{
+  "notice": "가상 예시 데이터예요. 실제 계정 숫자가 아니에요.",
+  "posts": [
+    { "date": "2026-11-03", "format": "reel", "hook": "토너 패드, 닦는 순서가 반대였다면?", "topic": "토너 패드", "reach": 4200, "views": 6100, "hook3": 38, "saves": 96, "shares": 31, "likes": 210, "comments": 12 },
+    { "date": "2026-11-05", "format": "carousel", "hook": "크림 발라도 당긴다면", "topic": "보습 크림", "reach": 2800, "views": 4100, "saves": 210, "shares": 34, "likes": 180, "comments": 10 },
+    { "date": "2026-11-07", "format": "reel", "hook": "세럼 3방울, 진짜 이유가 있어요", "topic": "세럼", "reach": 5100, "views": 7400, "hook3": 46, "saves": 140, "shares": 44, "likes": 260, "comments": 18 },
+    { "date": "2026-11-10", "format": "carousel", "hook": "피부타입별 각질 관리 레시피", "topic": "각질", "reach": 3200, "views": 4900, "saves": 260, "shares": 48, "likes": 200, "comments": 14 },
+    { "date": "2026-11-12", "format": "reel", "hook": "선크림 바르고 밀린다면", "topic": "선크림", "reach": 3600, "views": 5000, "hook3": 34, "saves": 88, "shares": 20, "likes": 170, "comments": 9 },
+    { "date": "2026-11-14", "format": "carousel", "hook": "세안 후 따갑다면", "topic": "클렌저", "reach": 2500, "views": 3700, "saves": 190, "shares": 30, "likes": 150, "comments": 8 },
+    { "date": "2026-11-19", "format": "reel", "hook": "립밤의 정체, 알고 보니 바셀린?", "topic": "립밤", "reach": 6800, "views": 9900, "hook3": 51, "saves": 150, "shares": 70, "likes": 330, "comments": 25 },
+    { "date": "2026-11-21", "format": "carousel", "hook": "보습 크림 고르는 순서", "topic": "보습 크림", "reach": 3000, "views": 4500, "saves": 240, "shares": 40, "likes": 190, "comments": 11 },
+    { "date": "2026-11-26", "format": "reel", "hook": "올리브영 세일 1위 3개만", "topic": "세일", "reach": 4400, "views": 6200, "hook3": 41, "saves": 120, "shares": 35, "likes": 240, "comments": 14 },
+    { "date": "2026-11-28", "format": "carousel", "hook": "겨울 바디 각질 챙기기", "topic": "바디 스크럽", "reach": 2700, "views": 3900, "saves": 205, "shares": 29, "likes": 160, "comments": 9 },
+    { "date": "2026-12-03", "format": "reel", "hook": "클렌징 오일, 왜 손이 말라야 할까", "topic": "클렌징 오일", "reach": 3900, "views": 5600, "hook3": 40, "saves": 101, "shares": 27, "likes": 200, "comments": 11 },
+    { "date": "2026-12-05", "format": "carousel", "hook": "신상 쿠션 4종 비교", "topic": "쿠션", "reach": 3500, "views": 5200, "saves": 150, "shares": 45, "likes": 230, "comments": 20 },
+    { "date": "2026-12-10", "format": "reel", "hook": "각질 제거, 몰랐던 순서", "topic": "각질", "reach": 5600, "views": 8100, "hook3": 48, "saves": 160, "shares": 52, "likes": 290, "comments": 16 },
+    { "date": "2026-12-12", "format": "carousel", "hook": "레티놀 처음이라면", "topic": "레티놀", "reach": 3300, "views": 4800, "saves": 280, "shares": 52, "likes": 240, "comments": 17 },
+    { "date": "2026-12-17", "format": "reel", "hook": "건조한 날 미스트 쓸 때", "topic": "미스트", "reach": 3100, "views": 4300, "hook3": 33, "saves": 70, "shares": 15, "likes": 150, "comments": 7 },
+    { "date": "2026-12-19", "format": "carousel", "hook": "올영에 온 겨울 한정 세트", "topic": "홀리데이 세트", "reach": 3800, "views": 5600, "saves": 130, "shares": 60, "likes": 260, "comments": 22 },
+    { "date": "2026-12-24", "format": "reel", "hook": "크리스마스 립 컬러 5가지", "topic": "립", "reach": 4700, "views": 6600, "hook3": 42, "saves": 110, "shares": 40, "likes": 250, "comments": 13 },
+    { "date": "2026-12-26", "format": "carousel", "hook": "건성 블러셔, 뭐부터 바꿀까", "topic": "블러셔", "reach": 2600, "views": 3800, "saves": 170, "shares": 26, "likes": 160, "comments": 9 }
+  ]
+}

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>테스트 · 훅 성과 기록장</title>
+  <style>
+    body { font-family: "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; margin: 32px; line-height: 1.6; color: #1f1d1a; }
+    h1 { font-size: 1.4rem; margin: 0 0 4px; }
+    #status { font-weight: 700; margin: 12px 0 20px; }
+    .pass { color: #2e7d4f; }
+    .fail { color: #c0392b; }
+    li { margin: 2px 0; font-size: 0.925rem; }
+    code { background: #f3f1ed; padding: 1px 5px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>훅 성과 기록장 테스트</h1>
+  <p>hook-types.json이나 tracker.js를 고친 뒤 이 페이지를 새로 고쳐 모든 항목이 통과하는지 확인하세요. <a href="../">기록장으로 돌아가기</a></p>
+  <p id="status">테스트 중…</p>
+  <ol id="results"></ol>
+
+  <script type="module">
+    import { compileTypes, classify, rate, summarize, compare, testDiff, toCSV, fromCSV, MIN_POSTS, parseBotFolders, needsNumbers, readyDate } from '../tracker.js';
+
+    // @weekly.beauty.recipe에 실제로 올린 카드뉴스 표지 문구와 기대하는 유형
+    const REAL_HOOKS = [
+      ['피부가 당기고 예민한 날', 'empathy'],
+      ['각질, 내 피부엔 몇 번', 'question'],
+      ['건조한 겨울, 뭐 선물하지', 'question'],
+      ['크림 발라도 당긴다면', 'empathy'],
+      ['세안 후 따갑고 붉다면', 'empathy'],
+      ['입술이 푸석해 보인다면', 'empathy'],
+      ['피지·각질, 붙였다 떼 볼까', 'question'],
+      ['크리스마스까지 매일 하나씩', 'other'],
+      ['머리 말리기, 귀찮다면', 'empathy'],
+      ['찬 바람에 예민해졌다면', 'empathy'],
+      ['푸석·칙칙한 겨울 피부라면', 'empathy'],
+      ['쿠션 고민, 올영 1위부터', 'number'],
+      ['겨울 바디 각질, 얼굴처럼 챙기기', 'howto'],
+      ['건성인데 블러셔가 밀린다면', 'empathy'],
+      ['건조·예민 피부, 장벽 루틴 레시피', 'howto'],
+      ['푸석한 손상모, 젤리 헤어팩 레시피', 'howto'],
+      ['건조한 겨울 몸, 금목서 보습 레시피', 'howto'],
+      ['올영에 온 해리포터 콜라보', 'news'],
+      ['레티놀 처음이라면', 'empathy'],
+      ['딸기라떼 로션 분홍색의 정체', 'reveal'],
+    ];
+
+    // 그 밖의 문구
+    const MORE_HOOKS = [
+      ['이 토너, 왜 다들 두 번 바를까?', 'question'],
+      ['선크림 3가지 비교', 'number'],
+      ['7일 동안 써 본 결과', 'number'],
+      ['알고 보니 순서가 문제였어요', 'reveal'],
+      ['드디어 나온 겨울 한정 쿠션', 'news'],
+      ['각질 관리 하는 법', 'howto'],
+      ['피부 좋아지는 습관', 'other'],
+      ['', 'other'],
+    ];
+
+    const results = [];
+    const add = (ok, msg) => results.push({ ok, msg });
+    const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+    const near = (a, b) => a !== null && Math.abs(a - b) < 1e-9;
+
+    try {
+      const data = await (await fetch('../hook-types.json', { cache: 'no-cache' })).json();
+      const types = data.types;
+      const compiled = compileTypes(types);
+      add(types[types.length - 1].key === 'other' && types.at(-1).patterns.length === 0, '마지막 유형은 패턴 없는 "기타"');
+      add(new Set(types.map((t) => t.key)).size === types.length, '유형 key가 겹치지 않음');
+      for (const t of types) add(classify(t.example, compiled).key === t.key, `${esc(t.label)} 예시 "${esc(t.example)}"가 자기 유형으로 분류됨`);
+
+      let realOk = 0;
+      for (const [hook, want] of [...REAL_HOOKS, ...MORE_HOOKS]) {
+        const got = classify(hook, compiled).key;
+        if (got === want && REAL_HOOKS.some(([h]) => h === hook)) realOk += 1;
+        add(got === want, `"${esc(hook)}" → <code>${want}</code>${got === want ? '' : ` (실제: ${got})`}`);
+      }
+      add(realOk === REAL_HOOKS.length, `실제 표지 문구 ${REAL_HOOKS.length}개 중 ${realOk}개를 맞게 분류`);
+
+      // 비율
+      const reel = { format: 'reel', reach: 1000, views: 2000, hook3: 40, saves: 50, shares: 10 };
+      const car = { format: 'carousel', reach: 800, views: 1200, hook3: 40, saves: 80, shares: null };
+      add(near(rate(reel, 'hook3'), 0.4), '릴스 3초 재생률 40 → 0.4');
+      add(near(rate(reel, 'saves'), 0.05), '저장률은 도달 대비 (50/1000)');
+      add(rate(car, 'hook3') === null, '카드뉴스는 3초 재생률을 계산하지 않음');
+      add(rate(car, 'shares') === null, '빈 숫자는 비율을 내지 않음');
+      add(rate({ format: 'reel', reach: 0, saves: 5 }, 'saves') === null, '도달 0이면 비율을 내지 않음');
+
+      // 유형별 요약: 합쳐서 계산, 적은 유형은 1위 제외
+      const P = (type, reach, saves, format = 'carousel') => ({ type, format, reach, views: reach, saves, shares: 1 });
+      const posts = [
+        P('empathy', 1000, 80), P('empathy', 1000, 60), P('empathy', 2000, 100),
+        P('howto', 1000, 50), P('howto', 1000, 50), P('howto', 1000, 50),
+        P('reveal', 100, 50),
+      ];
+      const s = summarize(posts, types, 'all');
+      const emp = s.rows.find((r) => r.key === 'empathy');
+      add(near(emp.saves, 240 / 4000), `저장률은 게시물 평균이 아니라 합계로 (${(emp.saves * 100).toFixed(1)}%)`);
+      add(s.best.saves === 'empathy', `게시물 ${MIN_POSTS}개 미만인 유형(반전 50%)은 1위에서 빠짐`);
+      add(s.rows[0].key === 'reveal' && s.total === 7, '표는 저장률 순서로 정렬, 전체 개수 7');
+      add(summarize(posts, types, 'reel').rows.length === 0, '형식 거르기 (릴스 0개)');
+
+      // 차이 검정
+      add(testDiff({ r: 0.05, n: 4000, x: 200 }, { r: 0.03, n: 4000, x: 120 }) === 'diff', '5% vs 3% (도달 4,000) → 차이 있음');
+      add(testDiff({ r: 0.05, n: 400, x: 20 }, { r: 0.04, n: 400, x: 16 }) === 'chance', '5% vs 4% (도달 400) → 우연일 수 있음');
+      add(testDiff({ r: 0.01, n: 100, x: 1 }, { r: 0.02, n: 100, x: 2 }) === 'few', '건수가 너무 적으면 판단하지 않음');
+
+      // A/B 결론
+      const A = { format: 'reel', reach: 5000, views: 8000, hook3: 50, saves: 250, shares: 60 };
+      const B = { format: 'reel', reach: 5000, views: 8000, hook3: 38, saves: 150, shares: 55 };
+      add(compare(A, B).kind === 'better' && compare(A, B).verdict === 'A안이 나았다', '3초·저장 모두 A가 높으면 "A안이 나았다"');
+      add(compare(A, B, ['올린 시간대']).kind === 'unknown', '다른 조건이 있으면 "아직 모른다"');
+      add(compare(A, { ...B, format: 'carousel' }).kind === 'unknown', '형식이 다르면 비교하지 않음');
+      const C = { format: 'reel', reach: 5000, views: 8000, hook3: 38, saves: 320, shares: 60 };
+      add(compare(A, C).kind === 'split', '3초는 A, 저장은 B가 높으면 "갈렸다"');
+      const D = { format: 'carousel', reach: 500, views: 600, saves: 30, shares: 5 };
+      const E = { format: 'carousel', reach: 500, views: 600, saves: 27, shares: 6 };
+      add(compare(D, E).kind === 'unclear', '차이가 작으면 "차이를 말하기 어렵다"');
+
+      // 카드뉴스 봇 폴더
+      const paths = [
+        'output/caption.txt',
+        'output/2026-12-21_미리보기.png',
+        'output/2026-11-05_뿌리면-크림이-되는-미스트/review.md',
+        'output/2026-11-05_피부가 당기고 예민한 날_에이피뷰티 크림미스트/01.png',
+        'output/2026-11-05_피부가 당기고 예민한 날_에이피뷰티 크림미스트/02.png',
+        'output/2026-11-05_피부가 당기고 예민한 날_에이피뷰티 크림미스트/reel.mp4',
+        'output/2026-11-10_크림 발라도 당긴다면_히알루론산 세럼 레시피/01.png',
+        'output/2026-11-10_크림 발라도 당긴다면_히알루론산 세럼 레시피/caption.txt',
+        'output/2026-12-30_영상만 올린 날/reel.mp4',
+        'output/instagram_세안레시피_한게시물/reel.mp4',
+      ];
+      const bot = parseBotFolders(paths);
+      add(bot.length === 4, `폴더 4곳 중 초안·날짜 없는 폴더는 빼고 기록 4개 (실제: ${bot.length})`);
+      const both = bot.filter((b) => b.date === '2026-11-05');
+      add(both.length === 2 && both.some((b) => b.format === 'carousel') && both.some((b) => b.format === 'reel'), '이미지와 영상이 같이 있으면 카드뉴스·릴스 기록을 하나씩');
+      const c = bot.find((b) => b.date === '2026-11-10');
+      add(c && c.hook === '크림 발라도 당긴다면' && c.topic === '히알루론산 세럼 레시피' && c.format === 'carousel', '폴더 이름에서 날짜·표지 문구·주제를 나눔');
+      const r = bot.find((b) => b.date === '2026-12-30');
+      add(r && r.format === 'reel' && r.hook === '영상만 올린 날' && r.topic === '', '영상만 있으면 릴스, 주제가 없으면 빈칸');
+      add(parseBotFolders(['C:\\bot\\output\\2026-12-01_레티놀 처음이라면_세럼\\01.png'])[0]?.hook === '레티놀 처음이라면', '윈도 경로(\\)도 읽음');
+      add(needsNumbers({ reach: null, saves: null }) && !needsNumbers({ reach: 100 }), '숫자가 하나도 없으면 "숫자 적기"로 표시');
+      add(readyDate('2026-12-30') === '2027-01-01', '숫자 적을 날은 올린 날 + 2일 (해 넘김 포함)');
+
+      // CSV 왕복
+      const rows = [
+        { id: '1', date: '2026-12-01', format: 'reel', hook: '쉼표, "따옴표" 문구', type: 'question', topic: '토너', reach: 1200, views: 2000, hook3: 41.5, saves: 30, shares: 4, likes: 90, comments: 3 },
+        { id: '2', date: '2026-12-02', format: 'carousel', hook: '크림 발라도 당긴다면', type: 'empathy', topic: '', reach: 900, views: 1300, hook3: null, saves: 70, shares: 9, likes: 80, comments: 2 },
+      ];
+      const back = fromCSV(toCSV(rows, types), types, compiled);
+      add(back.length === 2 && back[0].hook === rows[0].hook && back[0].hook3 === 41.5, 'CSV로 내보냈다 불러와도 문구(쉼표·따옴표 포함)와 숫자가 그대로');
+      add(back[1].format === 'carousel' && back[1].type === 'empathy' && back[1].hook3 === null, 'CSV 형식·유형·빈칸이 그대로');
+      const loose = fromCSV('날짜,형식,훅,도달,저장\n2026-12-03,카드뉴스,레티놀 처음이라면,"1,200",88\n', types, compiled);
+      add(loose.length === 1 && loose[0].reach === 1200 && loose[0].type === 'empathy' && loose[0].typeAuto, '유형 칸이 없으면 문구로 추천, "1,200" 같은 숫자도 읽음');
+    } catch (err) {
+      add(false, `테스트 실행 실패: ${esc(err.message)}`);
+    }
+
+    const failed = results.filter((r) => !r.ok);
+    const status = document.getElementById('status');
+    status.textContent = failed.length ? `실패 ${failed.length}개 / 전체 ${results.length}개` : `모두 통과 (${results.length}개)`;
+    status.className = failed.length ? 'fail' : 'pass';
+    document.getElementById('results').innerHTML = [...failed, ...results.filter((r) => r.ok)]
+      .map((r) => `<li class="${r.ok ? 'pass' : 'fail'}">${r.ok ? '통과' : '실패'} · ${r.msg}</li>`)
+      .join('');
+    window.__testSummary = { total: results.length, failed: failed.map((r) => r.msg) };
+  </script>
+</body>
+</html>
