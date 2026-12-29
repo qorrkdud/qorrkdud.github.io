@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>리뷰 키워드 분석기</title>
+  <meta name="description" content="화장품 리뷰를 붙여 넣거나 CSV로 올리면 좋은 점과 불만 키워드를 세어 순위로 보여 주고, 실제 리뷰 문장을 모아 줍니다.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>리뷰 키워드 분석기</h1>
+      <p class="lede">리뷰에서 손님이 자주 말한 좋은 점과 불만을 세고, 그 말이 나온 문장을 모아 줘요.</p>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <p id="sampleBanner" class="banner" hidden>
+      지금 보이는 결과는 <b>가상 예시 리뷰 48개</b>예요. 1단계에서 내 리뷰를 넣으면 바뀌어요.
+    </p>
+
+    <section class="panel" aria-labelledby="in-label">
+      <div class="panel-head">
+        <h2 id="in-label"><span class="step-no">1</span> 리뷰 넣기</h2>
+        <div class="tabs" role="tablist" aria-label="넣는 방법">
+          <button type="button" role="tab" class="tab" data-mode="paste" aria-selected="true">붙여 넣기</button>
+          <button type="button" role="tab" class="tab" data-mode="csv" aria-selected="false">CSV 파일</button>
+        </div>
+      </div>
+
+      <div id="mode-paste">
+        <textarea id="pasteBox" rows="6" placeholder="리뷰를 붙여 넣으세요. 한 줄에 리뷰 하나, 여러 줄짜리 리뷰는 빈 줄로 나눠요.&#10;&#10;예)&#10;촉촉하고 순해요. 벌써 세 통째예요&#10;바르고 30분 지나면 다시 당겨요"></textarea>
+        <div class="row-actions">
+          <button id="runPaste" type="button" class="btn primary big">분석하기</button>
+          <button id="fillExample" type="button" class="btn">예시 리뷰 채우기</button>
+          <span class="meta-inline">별점은 CSV로 올릴 때만 읽어요.</span>
+          <button id="backSample" type="button" class="btn small ghost" hidden>예시 리뷰로 되돌리기</button>
+        </div>
+      </div>
+
+      <div id="mode-csv" hidden>
+        <label class="drop" id="drop">
+          <input id="csvFile" type="file" accept=".csv,.tsv,.txt,text/csv" hidden>
+          <b>CSV 파일 고르기</b>
+          <span>쇼핑몰 관리자 화면에서 내려받은 리뷰 파일을 올려요. 여기로 끌어다 놓아도 돼요.</span>
+          <span>리뷰·내용·후기 칸과 별점·평점 칸을 알아서 찾아요. 엑셀 파일(xlsx)은 'CSV로 저장'한 뒤 올려 주세요.</span>
+        </label>
+        <p class="example-line">올릴 파일이 없나요? <a href="sample-toner.csv" download="가상예시_진정토너_리뷰.csv">예시 CSV 받기</a> (가상의 진정 토너 리뷰 24개, 별점 포함) → 받은 파일을 위 칸에 올려 보세요.</p>
+      </div>
+      <p id="inMsg" class="in-msg" aria-live="polite"></p>
+    </section>
+  </div>
+
+  <section class="wrap" aria-labelledby="res-label">
+    <div class="panel">
+      <div class="panel-head">
+        <h2 id="res-label"><span class="step-no">2</span> 결과 보기 <span id="resMeta" class="sub"></span></h2>
+        <div class="tabs" role="tablist" aria-label="별점 거르기" id="ratingTabs">
+          <button type="button" role="tab" class="tab" data-filter="all" aria-selected="true">전체</button>
+          <button type="button" role="tab" class="tab" data-filter="high" aria-selected="false">4~5점</button>
+          <button type="button" role="tab" class="tab" data-filter="low" aria-selected="false">1~3점</button>
+        </div>
+      </div>
+      <div id="headline" class="headline"></div>
+      <div class="ranks">
+        <div>
+          <h3 class="rank-title good">좋은 점</h3>
+          <ol id="goodList" class="rank"></ol>
+        </div>
+        <div>
+          <h3 class="rank-title bad">불만</h3>
+          <ol id="badList" class="rank"></ol>
+        </div>
+      </div>
+      <p class="meta">%는 리뷰 중 그 말을 한 리뷰의 비율이에요. "안 당겨요", "끈적임 없이"처럼 부정한 말은 세지 않아요. 줄을 누르면 아래에 실제 문장이 나와요.</p>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="sent-label">
+    <div class="panel">
+      <div class="panel-head">
+        <h2 id="sent-label"><span class="step-no">3</span> <span id="sentTitle">리뷰 문장</span> <span id="sentCount" class="sub"></span></h2>
+        <button id="copySent" type="button" class="btn small">문장 모두 복사</button>
+      </div>
+      <ul id="sentList" class="sentences"></ul>
+      <p class="meta">문장을 직접 읽어 보고 키워드가 맞게 잡혔는지 확인하세요. 손님이 쓴 말 그대로가 훅 문구의 좋은 재료예요.</p>
+    </div>
+  </section>
+
+  <section class="wrap more">
+    <details class="panel" id="noneBox">
+      <summary>키워드를 못 찾은 리뷰 <span id="noneCount"></span></summary>
+      <ul id="noneList" class="sentences plain"></ul>
+      <p class="meta">여기 자주 보이는 말이 있으면 keywords.json에 더하면 돼요.</p>
+    </details>
+    <details class="panel">
+      <summary>키워드 사전 보기</summary>
+      <div id="dict" class="dict"></div>
+    </details>
+  </section>
+
+  <footer class="wrap site-footer">
+    <p>키워드 <span id="kwCount">-</span>개 · 기준 버전 <span id="kwVersion">-</span> · <a href="keywords.json">keywords.json 보기</a> · <a href="tests/">테스트</a> · 리뷰는 이 브라우저에서만 분석하고 어디에도 보내지 않아요.</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
