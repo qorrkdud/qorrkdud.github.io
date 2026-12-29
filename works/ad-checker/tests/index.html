@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>규칙 테스트 · 화장품 광고 문구 검사기</title>
+  <style>
+    body { font-family: "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; margin: 32px; line-height: 1.6; color: #1f1d1a; }
+    h1 { font-size: 1.4rem; margin: 0 0 4px; }
+    #status { font-weight: 700; margin: 12px 0 20px; }
+    .pass { color: #2e7d4f; }
+    .fail { color: #c0392b; }
+    li { margin: 2px 0; font-size: 0.925rem; }
+    code { background: #f3f1ed; padding: 1px 5px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>규칙 테스트</h1>
+  <p>rules.json을 고친 뒤 이 페이지를 새로 고쳐 모든 항목이 통과하는지 확인하세요. <a href="../">검사기로 돌아가기</a></p>
+  <p id="status">테스트 중…</p>
+  <ol id="results"></ol>
+
+  <script type="module">
+    import { compileRules, findMatches } from '../checker.js';
+
+    // [문구, 반드시 걸려야 하는 규칙 id]
+    const SHOULD_MATCH = [
+      ['피부를 치료하는 크림', 'disease-treat'],
+      ['바르는 약처럼 순해요', 'disease-medicine'],
+      ['습진 걱정 끝', 'disease-names'],
+      ['항염 성분을 담았어요', 'disease-inflammation'],
+      ['트러블 예방 크림', 'disease-prevent'],
+      ['여드름을 싹 없애 줘요', 'acne-cure'],
+      ['흉터 개선에 좋아요', 'scar'],
+      ['피부 재생 크림', 'body-regenerate'],
+      ['진피층까지 전달돼요', 'body-dermis'],
+      ['피부 면역력을 높여요', 'body-immune'],
+      ['디톡스 클렌저', 'body-detox'],
+      ['지방 분해 크림', 'body-slimming'],
+      ['발모 효과가 있어요', 'body-hair'],
+      ['피부과 전문의가 추천한 크림', 'medical-doctor'],
+      ['바르는 보톡스', 'medical-procedure'],
+      ['최고의 보습력', 'exag-superlative'],
+      ['기적의 크림', 'exag-miracle'],
+      ['효과 보장', 'exag-guarantee'],
+      ['부작용 없는 크림', 'exag-safe'],
+      ['기미까지 싹 제거해요', 'exag-remove-spot'],
+      ['주름을 없애 줘요', 'exag-remove-wrinkle'],
+      ['노화 방지 세럼', 'exag-aging'],
+      ['미백 세럼', 'func-whitening'],
+      ['주름 개선 크림', 'func-wrinkle'],
+      ['SPF50 선크림', 'func-uv'],
+      ['탈모 샴푸', 'func-hairloss'],
+      ['아토피 피부용 로션', 'disease-atopy'],
+      ['가려움 개선 크림', 'func-itch'],
+      ['여드름 피부도 OK', 'func-acne'],
+      ['튼살 크림', 'func-stretch'],
+      ['피부 장벽 강화', 'func-barrier'],
+      ['보습력 2배 높은 크림', 'proof-number'],
+      ['주름 개선 효과 95%', 'proof-number'],
+      ['24시간 보습 지속', 'proof-period'],
+      ['단 7일 만에 달라져요', 'proof-period'],
+      ['인체적용시험 완료', 'proof-clinical'],
+      ['피부과 테스트 완료', 'proof-dermatest'],
+      ['저자극 토너', 'proof-low-irritation'],
+      ['항균 핸드워시', 'proof-antibacterial'],
+      ['콜라겐 생성을 도와요', 'proof-collagen'],
+      ['모공 축소 토너', 'proof-effects'],
+      ['피부 속 깊이 침투해요', 'proof-penetration'],
+      ['유기농 화장품', 'claim-natural'],
+      ['식약처 인증 완료', 'claim-mfds'],
+      ['줄기세포 크림', 'claim-stemcell'],
+      ['올리브영 1위', 'claim-rank'],
+      ['즉시 촉촉해져요', 'claim-absolute'],
+      ['타사 제품보다 촉촉해요', 'claim-compare'],
+      // 2025.1 · 2026.11 지침 개정으로 늘어난 금지 표현
+      ['사마귀·쥐젖 고민 끝', 'disease-names'],
+      ['질염 걱정 없는 여성청결제', 'disease-names'],
+      ['헤르페스 케어', 'disease-names'],
+      ['모낭충까지 잡는 클렌저', 'disease-names'],
+      ['근육 이완 마사지 오일', 'body-immune'],
+      ['피부나이 10년 감소', 'skin-age'],
+      ['피부나이 -3살', 'skin-age'],
+      ['5세 어려짐', 'skin-age'],
+      ['이중턱 개선 크림', 'body-face-shape'],
+      ['중안부 축소 효과', 'body-face-shape'],
+      ['피부과전용 앰플', 'medical-exclusive'],
+      ['약국용 크림', 'medical-exclusive'],
+      ['병원 전용 라인', 'medical-exclusive'],
+      ['의료기기 수준의 홈케어', 'medical-device'],
+      ['마이크로니들 패치', 'usage-needle'],
+      ['MTS처럼 흡수', 'usage-needle'],
+      ['이너케어 젤', 'usage-needle'],
+      ['엑소좀 앰플', 'human-derived'],
+      ['ECM 크림', 'human-derived'],
+      ['고기능성 펩타이드 원료', 'claim-high-grade'],
+      ['나이아신아마이드 50000ppm', 'claim-ppm'],
+      // 대한화장품협회 광고자문 해설서 2025 대조로 고치거나 늘어난 규칙
+      ['즉시 주름이 사라져요', 'exag-instant'],
+      ['즉각적인 화이트닝 효과', 'exag-instant'],
+      ['튼살 제거 크림', 'stretch-remove'],
+      ['먹을 수 있을 만큼 순한 크림', 'usage-scope'],
+      ['여성크림', 'usage-scope'],
+      ['無 스테로이드 연고 크림', 'claim-banned-free'],
+      ['무파라벤 로션', 'claim-free'],
+      ['항산화 앰플', 'proof-anti-aging'],
+      ['안티에이징 세럼', 'proof-anti-aging'],
+      ['피부노화지수 개선', 'proof-anti-aging'],
+      ['항알레르기 효과', 'disease-inflammation'],
+      ['유익균 균형을 지켜요', 'body-immune'],
+      ['가슴 탄력 크림', 'body-slimming'],
+      ['V라인으로 만들어 줘요', 'body-face-shape'],
+      ['카복시 효과', 'medical-procedure'],
+      ['하이포알러제닉 테스트 완료', 'proof-dermatest'],
+      ['0억 세포 앰플', 'claim-stemcell'],
+      ['명현현상이 있을 수 있어요', 'exag-safe'],
+      ['빠지는 모발을 줄여요', 'func-hairloss'],
+      ['천연유래지수 98%', 'claim-natural'],
+      ['체내 노폐물 배출', 'body-detox'],
+      // 실제 캡션 시험 뒤 예외를 넣은 규칙이 진짜 광고 문구는 계속 잡는지
+      ['DNA를 활성화하는 앰플', 'body-regenerate'],
+      ['가려움이 생기면 이 크림을 발라 주세요', 'func-itch'],
+      ['7일 만에 주름이 옅어져요', 'proof-period'],
+      ['탈모 고민 샴푸', 'func-hairloss'],
+      ['자외선을 차단해 주는 크림', 'func-uv'],
+      ['나이아신아마이드 50,000ppm 함유', 'claim-ppm'],
+    ];
+
+    // 아무 규칙도 걸리면 안 되는 문구
+    const SHOULD_PASS = [
+      '촉촉한 보습감이 오래가는 수분 크림이에요. 끈적임 없이 산뜻하게 흡수돼요.',
+      '재생 플라스틱 용기를 썼어요.',
+      '진피 추출물이 들어 있어요.',
+      '영상 재생 버튼을 눌러 주세요.',
+      '건조한 피부에 수분을 채워 촉촉하게',
+      '피부 진정에 도움을 주는 수분 앰플',
+      '화상 회의 중에도 촉촉한 피부',
+      '11위 안에 든 제품',
+      '식물 엑소좀 함유',
+      '우유 엑소좀 크림',
+      '백선피추출물 함유',
+      '인체 유래 성분 무첨가',
+      '유해 물질 속에 넣지 않았어요',
+      '히알루론산 10,000ppm(1%) 함유',
+      '피부를 맑고 화사하게 브라이트닝 케어',
+      '메이크업으로 기미를 가려 줘요',
+      '식물줄기세포 함유',
+      '피부 노폐물과 모공 속 노폐물을 깨끗하게',
+      '상쾌감 있는 쿨링 젤',
+      '은은한 나무 향료',
+      '피부에 탄력을 부여해요',
+      '시술 후 예민해진 피부를 진정',
+      'OO 대학교와 공동개발한 크림',
+      // 실제 인스타 캡션에서 엉뚱하게 걸렸던 표현 (정보 전달·주의 문구)
+      '붉어짐·가려움이 생기면 사용을 멈추세요.',
+      '세안부터 선크림, 밤 마무리까지 루틴 한 바퀴',
+      '사전 출시 물량이 24분 만에 품절됐대요',
+      '식물성 PDRN(식물에서 얻은 DNA 성분)',
+      '그대로 두면 탈모·탈색의 원인이 될 수 있다고 주의사항에 적혀 있어요',
+      '상자엔 주름개선 기능성 주성분은 아데노신이라고 적혀 있어요',
+      '아침엔 자외선 차단제를 꼭 챙겨요',
+      '10,000ppm = 1%라서, 50,000ppm은 5%예요',
+      '이 로션의 미백 기능성은 나이아신아마이드로 인증받았어요',
+    ];
+
+    // [문구, 남아야 하는 규칙 id 목록(정확히 이것만)] — 겹칠 때 금지·긴 표현이 이기는지 확인
+    const EXACT = [
+      ['여드름 치료', ['acne-cure']],
+      ['기미 제거', ['exag-remove-spot']],
+      ['주름 제거', ['exag-remove-wrinkle']],
+      ['피부과 임상 완료', ['proof-dermatest']],
+      ['즉시 주름 개선', ['exag-instant']],
+      ['튼살로 인한 붉은 선을 엷게', ['func-stretch']],
+    ];
+
+    // [문구, 화면에 보여야 하는 걸린 표현 목록] — 어간에서 잘리지 않고 어절 끝까지 보이는지 확인
+    const DISPLAY = [
+      ['부작용 없는 크림', ['부작용 없는']],
+      ['기미까지 싹 제거해 줘요', ['기미까지 싹 제거해']],
+      ['피부과 전문의가 추천한 크림', ['피부과 전문의가 추천한']],
+      ['살이 빠지는 크림', ['살이 빠지는']],
+      ['주름 개선 효과 95%를 확인', ['주름 개선', '효과 95%를']],
+      ['재생 크림, 저자극.', ['재생', '저자극']],
+      ['피부나이 10년 감소!', ['피부나이 10년 감소']],
+    ];
+
+    const results = [];
+    const add = (ok, msg) => results.push({ ok, msg });
+    const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+
+    try {
+      const data = await (await fetch('../rules.json', { cache: 'no-cache' })).json();
+
+      // 규칙 파일 구조
+      add(data.rules.length === 60, `규칙 수는 60개 (지금 ${data.rules.length}개)`);
+      const ids = data.rules.map((r) => r.id);
+      const dup = ids.filter((id, i) => ids.indexOf(id) !== i);
+      add(dup.length === 0, `규칙 id가 겹치지 않음 ${dup.length ? '(겹침: ' + dup.join(', ') + ')' : ''}`);
+      for (const r of data.rules) {
+        const problems = [];
+        if (!data.levels[r.level]) problems.push(`없는 level "${r.level}"`);
+        if (!data.categories[r.category]) problems.push(`없는 category "${r.category}"`);
+        for (const s of r.sources || []) if (!data.sources[s]) problems.push(`없는 source "${s}"`);
+        if (!r.title || !r.why) problems.push('title 또는 why가 비어 있음');
+        if (!r.fix?.length) problems.push('fix가 비어 있음');
+        if (!r.patterns?.length) problems.push('patterns가 비어 있음');
+        if (problems.length) add(false, `<code>${r.id}</code>: ${problems.join(', ')}`);
+      }
+
+      const rules = compileRules(data.rules); // 패턴이 잘못되면 여기서 오류
+      add(true, '모든 패턴이 정규식으로 바뀜');
+
+      const covered = new Set();
+      for (const [text, id] of SHOULD_MATCH) {
+        const got = findMatches(text, rules).map((m) => m.rule.id);
+        const ok = got.includes(id);
+        if (ok) covered.add(id);
+        add(ok, `"${esc(text)}" → <code>${id}</code>${ok ? '' : ` (실제: ${got.join(', ') || '없음'})`}`);
+      }
+      const missing = ids.filter((id) => !covered.has(id));
+      add(missing.length === 0, `모든 규칙에 걸리는 예시가 있음 ${missing.length ? '(빠짐: ' + missing.join(', ') + ')' : ''}`);
+
+      for (const text of SHOULD_PASS) {
+        const got = findMatches(text, rules);
+        add(got.length === 0, `"${esc(text)}" → 걸리지 않음${got.length ? ` (실제: ${got.map((m) => `${m.rule.id}「${esc(m.text)}」`).join(', ')})` : ''}`);
+      }
+
+      for (const [text, want] of EXACT) {
+        const got = findMatches(text, rules).map((m) => m.rule.id);
+        const ok = got.length === want.length && want.every((id) => got.includes(id));
+        add(ok, `"${esc(text)}" → ${want.map((id) => `<code>${id}</code>`).join(', ')}만${ok ? '' : ` (실제: ${got.join(', ') || '없음'})`}`);
+      }
+
+      for (const [text, want] of DISPLAY) {
+        const got = findMatches(text, rules).map((m) => m.text);
+        const ok = got.length === want.length && want.every((w, i) => got[i] === w);
+        add(ok, `"${esc(text)}" → 「${want.map(esc).join('」, 「')}」로 보임${ok ? '' : ` (실제: 「${got.map(esc).join('」, 「')}」)`}`);
+      }
+    } catch (err) {
+      add(false, `테스트 실행 실패: ${esc(err.message)}`);
+    }
+
+    const failed = results.filter((r) => !r.ok);
+    const status = document.getElementById('status');
+    status.textContent = failed.length ? `실패 ${failed.length}개 / 전체 ${results.length}개` : `모두 통과 (${results.length}개)`;
+    status.className = failed.length ? 'fail' : 'pass';
+    document.getElementById('results').innerHTML = [...failed, ...results.filter((r) => r.ok)]
+      .map((r) => `<li class="${r.ok ? 'pass' : 'fail'}">${r.ok ? '통과' : '실패'} · ${r.msg}</li>`)
+      .join('');
+    window.__testSummary = { total: results.length, failed: failed.map((r) => r.msg) };
+  </script>
+</body>
+</html>
