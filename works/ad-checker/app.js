@@ -11,6 +11,7 @@ const SAMPLE = `피부과 전문의가 추천한 진정 크림이에요!
 let data = null;
 let rules = [];
 let lastGroups = [];
+const openRules = new Set(); // 펼쳐 둔 카드는 다시 검사해도 펼친 채로 둔다
 
 function escapeHtml(s) {
   return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -33,6 +34,7 @@ function render() {
   renderSummary(text, matches);
   renderHighlight(text, matches);
   renderFindings(groups);
+  syncExpandButton();
   $('copy').disabled = groups.length === 0;
 }
 
@@ -50,9 +52,9 @@ function renderSummary(text, matches) {
     return;
   }
   const parts = [];
-  if (block) parts.push(`<span class="count block">금지 ${block}곳</span>`);
-  if (check) parts.push(`<span class="count check">조건부 ${check}곳</span>`);
-  el.innerHTML = parts.join('') + '<span>표시된 부분을 누르면 설명으로 이동해요.</span>';
+  if (block) parts.push(`<button type="button" class="count block" data-level="block" title="첫 금지 카드로 이동">금지 ${block}곳</button>`);
+  if (check) parts.push(`<button type="button" class="count check" data-level="check" title="첫 조건부 카드로 이동">조건부 ${check}곳</button>`);
+  el.innerHTML = parts.join('') + '<span>표시된 부분이나 숫자를 누르면 설명으로 이동해요.</span>';
 }
 
 function renderHighlight(text, matches) {
@@ -79,29 +81,48 @@ function renderFindings(groups) {
   list.innerHTML = groups
     .map(({ rule, words }) => {
       const wordItems = [...words.entries()]
-        .map(([w, n]) => `<li><button type="button" class="word" data-rule="${rule.id}">${escapeHtml(w)}${n > 1 ? `<small>×${n}</small>` : ''}</button></li>`)
+        .map(([w, n]) => `<button type="button" class="word" data-rule="${rule.id}" title="문장에서 위치 보기">${escapeHtml(w)}${n > 1 ? `<small>×${n}</small>` : ''}</button>`)
         .join('');
-      const fixes = rule.fix.map((f) => `<li>${escapeHtml(f)}</li>`).join('');
+      const [firstFix, ...moreFixes] = rule.fix;
+      const more = moreFixes.length
+        ? `<p class="fix-label">다른 표현</p><ul class="fix">${moreFixes.map((f) => `<li>${escapeHtml(f)}</li>`).join('')}</ul>`
+        : '';
       const sources = rule.sources.map((s) => escapeHtml(data.sources[s] || s)).join(' · ');
       return `<li class="finding ${rule.level}" id="rule-${rule.id}">
-        <div class="finding-head">
-          <span class="badge ${rule.level}">${levelLabel(rule.level)}</span>
-          <h3>${escapeHtml(rule.title)}</h3>
-          <span class="category">${escapeHtml(data.categories[rule.category] || '')}</span>
-        </div>
-        <ul class="words" aria-label="걸린 표현">${wordItems}</ul>
-        <p>${escapeHtml(rule.why)}</p>
-        <p class="fix-label">이렇게 바꿔 보세요</p>
-        <ul class="fix">${fixes}</ul>
-        <p class="sources">근거: ${sources}</p>
+        <details${openRules.has(rule.id) ? ' open' : ''} data-rule="${rule.id}">
+          <summary>
+            <div class="swap">
+              <span class="badge ${rule.level}">${levelLabel(rule.level)}</span>
+              <span class="from">${wordItems}</span>
+              <span class="arrow" aria-label="이렇게 바꿔 보세요">→</span>
+              <span class="to">${escapeHtml(firstFix || '')}</span>
+            </div>
+            <div class="finding-sub">${escapeHtml(rule.title)} <span class="more">· 이유 보기</span></div>
+          </summary>
+          <div class="finding-body">
+            <p>${escapeHtml(rule.why)}</p>
+            ${more}
+            <p class="sources">근거: ${sources}</p>
+          </div>
+        </details>
       </li>`;
     })
     .join('');
 }
 
+function syncExpandButton() {
+  const all = document.querySelectorAll('#findings details');
+  const btn = $('expand');
+  btn.disabled = all.length === 0;
+  const allOpen = all.length > 0 && [...all].every((d) => d.open);
+  btn.textContent = allOpen ? '모두 접기' : '모두 펼치기';
+}
+
 function focusFinding(ruleId) {
   const card = document.getElementById(`rule-${ruleId}`);
   if (!card) return;
+  const details = card.querySelector('details');
+  if (details && !details.open) details.open = true;
   card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   card.classList.remove('flash');
   void card.offsetWidth; // 애니메이션을 다시 시작하기 위해
@@ -165,13 +186,49 @@ async function init() {
   $('sample').addEventListener('click', () => { $('input').value = SAMPLE; render(); $('input').focus(); });
   $('clear').addEventListener('click', () => { $('input').value = ''; render(); $('input').focus(); });
 
+  // 넓은 화면에서는 결과 칸이 지금 보이는 화면 아래 끝에 딱 맞게 끝나도록 높이를 맞춘다.
+  // 그래서 페이지를 내리지 않아도 결과 칸 안에서 카드를 모두 볼 수 있다.
+  const wide = window.matchMedia('(min-width: 861px)');
+  const resultPanel = document.querySelector('.panel.result');
+  let fitQueued = false;
+  const fitResult = () => {
+    fitQueued = false;
+    if (!wide.matches) { resultPanel.style.maxHeight = ''; return; }
+    const top = Math.max(resultPanel.getBoundingClientRect().top, 12);
+    resultPanel.style.maxHeight = `${Math.max(360, window.innerHeight - top - 12)}px`;
+  };
+  const queueFit = () => { if (!fitQueued) { fitQueued = true; requestAnimationFrame(fitResult); } };
+  window.addEventListener('resize', queueFit);
+  window.addEventListener('scroll', queueFit, { passive: true });
+  wide.addEventListener('change', queueFit);
+  queueFit();
+
+  $('summary').addEventListener('click', (e) => {
+    const chip = e.target.closest('button.count');
+    if (!chip) return;
+    const first = document.querySelector(`#findings .finding.${chip.dataset.level}`);
+    if (first) focusFinding(first.id.replace(/^rule-/, ''));
+  });
   $('highlight').addEventListener('click', (e) => {
     const mark = e.target.closest('mark');
     if (mark) focusFinding(mark.dataset.rule);
   });
   $('findings').addEventListener('click', (e) => {
     const word = e.target.closest('.word');
-    if (word) focusMarks(word.dataset.rule);
+    if (word) {
+      e.preventDefault(); // 표현 칩을 눌렀을 때 카드가 접히거나 펼쳐지지 않게
+      focusMarks(word.dataset.rule);
+    }
+  });
+  $('findings').addEventListener('toggle', (e) => {
+    const d = e.target;
+    if (d.open) openRules.add(d.dataset.rule); else openRules.delete(d.dataset.rule);
+    syncExpandButton();
+  }, true);
+  $('expand').addEventListener('click', () => {
+    const all = [...document.querySelectorAll('#findings details')];
+    const open = !all.every((d) => d.open);
+    all.forEach((d) => { d.open = open; });
   });
 
   $('copy').addEventListener('click', async () => {
