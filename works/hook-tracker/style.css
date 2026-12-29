@@ -29,7 +29,7 @@ section.wrap { margin-top: 20px; }
 .banner {
   margin: 0 0 16px; padding: 10px 14px; border-radius: 10px;
   background: var(--warn-bg); color: #6b4300; font-size: 0.925rem;
-  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  display: block;
 }
 
 .layout { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
@@ -138,3 +138,48 @@ td { padding: 8px; border-bottom: 1px solid #f0ede8; vertical-align: middle; }
 .need { display: inline-block; font-size: 0.75rem; font-weight: 700; color: #9a4d12; background: #fdf0e6; border-radius: 999px; padding: 1px 8px; white-space: nowrap; }
 .need.wait { color: var(--muted); background: #f1efeb; font-weight: 500; }
 .post-table tr.pending td.hook { color: var(--muted); }
+
+/* ── 단순한 화면 (1·2·3단계) ── */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 12px; }
+@media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
+.steps li { display: flex; gap: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+.steps li:first-child { border-color: var(--accent); }
+.step-no { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 0.95rem; }
+.steps b { font-size: 1rem; }
+.steps p { margin: 2px 0 10px; font-size: 0.875rem; color: var(--muted); }
+.steps p b { color: var(--text); font-size: inherit; }
+.btn.big { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; font-size: 0.95rem; padding: 9px 16px; }
+.btn.big:hover { filter: brightness(1.2); }
+
+.sum-table th small { font-weight: 400; }
+.insight .card b { font-size: 1.02rem; }
+
+.post-table td { padding: 6px 8px; }
+.post-table td.date { font-size: 0.85rem; line-height: 1.5; }
+.post-table td.hook small { display: block; font-weight: 400; font-size: 0.8rem; color: var(--muted); }
+.post-table td.na { color: #c9c4bd; text-align: center; }
+.cell-num { width: 84px; font: inherit; font-size: 0.95rem; text-align: right; padding: 5px 8px; border: 1px solid var(--line); border-radius: 7px; background: #fcfbf9; font-variant-numeric: tabular-nums; }
+.cell-num:focus { outline: 2px solid var(--accent); border-color: transparent; background: #fff; }
+.cell-num:placeholder-shown { background: #fff8ec; border-color: #f1d08f; }
+.cell-num::placeholder { color: #c08a3a; font-size: 0.8rem; }
+.cell-type { font: inherit; font-size: 0.825rem; padding: 3px 6px; border: 1px solid transparent; border-radius: 7px; background: #eef3ec; color: #3d5a36; cursor: pointer; }
+.cell-type:hover { border-color: #b9cdb3; }
+.del { border: 0; background: none; color: #b8b2aa; font-size: 1.2rem; cursor: pointer; padding: 0 4px; line-height: 1; }
+.del:hover { color: #c0392b; }
+
+.more { display: grid; gap: 10px; }
+.more details.panel { padding: 0; }
+.more summary { cursor: pointer; padding: 14px 18px; font-weight: 700; font-size: 0.95rem; list-style: none; }
+.more summary::-webkit-details-marker { display: none; }
+.more summary::before { content: '+'; display: inline-block; width: 18px; color: var(--muted); }
+.more details[open] summary::before { content: '−'; }
+.more details > :not(summary) { margin-left: 18px; margin-right: 18px; }
+.more details[open] { padding-bottom: 16px; }
+.add-form { display: grid; grid-template-columns: 160px 140px 1fr 150px auto; gap: 10px; align-items: end; }
+.add-form .wide { grid-column: 1 / -1; }
+.add-form label.wide { grid-column: 3 / 4; grid-row: 1; }
+@media (max-width: 860px) { .add-form { grid-template-columns: 1fr 1fr; } .add-form label.wide { grid-column: 1 / -1; grid-row: auto; } }
+.add-form label { margin: 0; }
+.ab-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.ab-pick label { font-size: 0.875rem; font-weight: 600; }
+.ab-pick select { display: block; width: 100%; margin-top: 4px; font: inherit; font-size: 0.9rem; padding: 7px 8px; border: 1px solid var(--line); border-radius: 8px; background: #fcfbf9; }

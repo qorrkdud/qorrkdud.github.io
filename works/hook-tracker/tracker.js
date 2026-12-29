@@ -56,7 +56,8 @@ export function rate(post, metricKey) {
 function counted(post, metricKey) {
   const m = METRICS.find((x) => x.key === metricKey);
   const r = rate(post, metricKey);
-  const n = num(post[m.base]);
+  // 3초 재생률의 바탕 수는 조회수, 조회수를 안 적었으면 도달로 대신한다
+  const n = num(post[m.base]) || (m.base === 'views' ? num(post.reach) : null);
   if (r === null || !n) return null;
   return { r, n, x: r * n };
 }
